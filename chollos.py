@@ -1,0 +1,519 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Bot de chollos de Amazon (amazon.es) -> canal de Telegram.
+
+Se ejecuta cada 30 minutos desde GitHub Actions. En cada ejecución:
+  1. Si toca (cada 2 h, o más espaciado si no hay ofertas) busca bajadas reales
+     de precio con Keepa y las guarda en una cola.
+  2. Si toca publicar, coge la mejor oferta de la cola, revalida el precio,
+     redacta el post y lo envía a Telegram con tu enlace de afiliado.
+
+Si no hay nada que publicar, no gasta nada (ni IA ni Keepa).
+"""
+import bisect
+import gzip
+import html
+import json
+import math
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+# =====================  AJUSTES (puedes cambiarlos)  =====================
+DOMINIO_KEEPA = 9                  # 9 = amazon.es
+
+# Categorías que se vigilan (nombre tal y como aparece en amazon.es)
+CATEGORIAS = [
+    "Hogar y cocina", "Electrónica", "Moda", "Juguetes y juegos",
+    "Bricolaje y herramientas", "Informática", "Videojuegos", "Iluminación",
+    "Belleza", "Salud y cuidado personal", "Deportes y aire libre", "Coche y moto",
+]                                  # bicicletas y patines están dentro de Deportes
+
+DESCUENTO_MIN = 35                 # % mínimo de bajada sobre su precio habitual
+PRECIO_MIN = 15                    # euros: por debajo no compensa la comisión
+PRECIO_MAX = 1500                  # euros
+RATING_MIN = 4.0                   # estrellas mínimas del producto
+RESENAS_MIN = 100                  # reseñas mínimas del producto
+EXIGIR_MARCA = True                # descarta productos sin marca (más riesgo de falsificación)
+
+# "Que interese a la gente"
+VENTAS_MES_MIN = 100               # compras estimadas el último mes (dato de Amazon vía Keepa)
+RANGO_VENTAS_MAX = 50000           # si Keepa no tiene compras/mes, se exige este ranking como máximo
+USAR_MEJORES_VENDIDOS = True       # consulta los "más vendidos" de cada categoría 1 vez al día
+
+# "Sin variaciones de precio extrañas" (se miran los últimos 90 días)
+MAX_OSCILACIONES = 6               # nº máximo de cambios bruscos (>=10 %) de un día a otro
+ESTABILIDAD_MIN = 0.5              # al menos esta fracción de días cerca del precio habitual
+
+# Vendedor
+VENDEDOR_PCT_MIN = 95              # % valoración positiva mínima
+VENDEDOR_VALORACIONES_MIN = 100    # nº mínimo de valoraciones
+
+# Ritmo
+MAX_CANDIDATOS = 40                # productos que se analizan en cada búsqueda
+MAX_POSTS_DIA = 10                 # tope de seguridad (no hay mínimo)
+MIN_MINUTOS_ENTRE_POSTS = 60       # separación mínima entre posts
+REPETIR_DIAS = 7                   # no repetir un producto en estos días
+HORA_INICIO, HORA_FIN = 10, 24     # publica de 10:00 a 00:00 (hora de Madrid)
+SCAN_MIN_MINUTOS = 120             # búsqueda cada 2 h cuando hay ofertas
+SCAN_MAX_MINUTOS = 360             # si no hay ofertas, se espacia hasta 6 h
+CADUCA_COLA_HORAS = 12             # una oferta no publicada en 12 h se descarta
+MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
+# ==========================================================================
+
+ZONA = ZoneInfo("Europe/Madrid")
+RUTA_ESTADO = "data/estado.json"
+
+KEEPA_KEY = os.environ.get("KEEPA_KEY", "")
+TAG = os.environ.get("AMAZON_TAG", "")
+TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+TG_CHAT = os.environ.get("TELEGRAM_CHAT", "")
+ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+
+
+# ----------------------------- utilidades ---------------------------------
+def _texto(raw):
+    if raw[:2] == b"\x1f\x8b":  # Keepa responde comprimido
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace")
+
+
+def http(url, datos=None, cabeceras=None):
+    cuerpo = None
+    cab = dict(cabeceras or {})
+    if datos is not None:
+        cuerpo = json.dumps(datos).encode("utf-8")
+        cab["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=cuerpo, headers=cab)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("HTTP %s en %s: %s" % (e.code, url.split("?")[0].split("/bot")[0], _texto(e.read())[:300]))
+    return json.loads(_texto(raw))
+
+
+def minutos_desde(iso, ahora):
+    return (ahora - datetime.fromisoformat(iso)).total_seconds() / 60
+
+
+# ------------------------------- Keepa ------------------------------------
+KEEPA_EPOCH_MIN = 21564000         # Keepa cuenta minutos desde 2011-01-01
+_AVISOS = set()
+
+
+def resolver_categorias(e):
+    """Busca (una sola vez) el número interno de cada categoría en Keepa."""
+    if e.get("categorias"):
+        return
+    ids = {}
+    for nombre in CATEGORIAS:
+        try:
+            url = "https://api.keepa.com/search?" + urllib.parse.urlencode({
+                "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "type": "category", "term": nombre})
+            cats = http(url).get("categories") or {}
+        except Exception as err:
+            print("No pude buscar la categoría %s: %s" % (nombre, err))
+            continue
+        for cid, c in cats.items():
+            if (c.get("parent") in (0, None)) and nombre.lower() in (c.get("name") or "").lower():
+                ids[nombre] = int(c.get("catId", cid))
+                break
+        else:
+            print("Categoría no encontrada en Keepa: %s" % nombre)
+    if ids:
+        e["categorias"] = ids
+    print("Categorías vigiladas: %s" % ", ".join(ids) if ids else "Sin categorías: se buscará en todo Amazon.")
+
+
+def actualizar_mejores(e, ahora):
+    """Una vez al día guarda la lista de los más vendidos de cada categoría."""
+    mv = e.get("mejores") or {}
+    if not USAR_MEJORES_VENDIDOS or not e.get("categorias"):
+        return
+    if mv.get("fecha") and minutos_desde(mv["fecha"], ahora) < 24 * 60:
+        return
+    asins = set()
+    for nombre, cid in e["categorias"].items():
+        try:
+            url = "https://api.keepa.com/bestsellers?" + urllib.parse.urlencode({
+                "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "category": cid})
+            asins.update((http(url).get("bestSellersList") or {}).get("asinList") or [])
+        except Exception as err:
+            print("Más vendidos no disponibles ahora (%s): %s" % (nombre, err))
+            break
+    if asins:
+        e["mejores"] = {"fecha": ahora.isoformat(), "asins": sorted(asins)}
+        print("Más vendidos actualizados: %d productos." % len(asins))
+
+
+def keepa_ofertas(ids_categorias):
+    """Pide a Keepa los productos con mayor bajada de precio, los más vendidos primero."""
+    seleccion = {
+        "page": 0,
+        "domainId": DOMINIO_KEEPA,
+        "priceTypes": [1],                                   # precio de producto NUEVO
+        "deltaPercentRange": [DESCUENTO_MIN, 100],
+        "currentRange": [PRECIO_MIN * 100, PRECIO_MAX * 100],
+        "salesRankRange": [1, RANGO_VENTAS_MAX],
+        "minRating": int(RATING_MIN * 10),
+        "dateRange": 3,                                      # comparar con los últimos 90 días
+        "sortType": 3,                                       # los más vendidos primero
+        "isRangeEnabled": True,
+        "isFilterEnabled": True,
+        "hasReviews": True,
+        "filterErotic": True,
+        "singleVariation": True,
+    }
+    if ids_categorias:
+        seleccion["includeCategories"] = list(ids_categorias)
+    r = http("https://api.keepa.com/deal?" + urllib.parse.urlencode({"key": KEEPA_KEY}), seleccion)
+    lista = (r.get("deals") or {}).get("dr") or []
+    print("Keepa: %d ofertas preseleccionadas (tokens restantes: %s)" % (len(lista), r.get("tokensLeft")))
+    return [d["asin"] for d in lista if d.get("asin")]
+
+
+def keepa_productos(asins):
+    url = "https://api.keepa.com/product?" + urllib.parse.urlencode({
+        "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "asin": ",".join(asins),
+        "stats": 180, "rating": 1, "buybox": 1, "history": 1,
+    })
+    return http(url).get("products") or []
+
+
+def keepa_vendedores(ids):
+    if not ids:
+        return {}
+    url = "https://api.keepa.com/seller?" + urllib.parse.urlencode({
+        "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "seller": ",".join(ids),
+    })
+    return http(url).get("sellers") or {}
+
+
+def _v(st, clave, i):
+    arr = st.get(clave) or []
+    return arr[i] if len(arr) > i and arr[i] is not None else -1
+
+
+def serie_diaria(csv, dias=90):
+    """Precio de cada uno de los últimos 90 días (de más antiguo a hoy), sin los días sin precio."""
+    if not csv or len(csv) < 2:
+        return []
+    tiempos, precios = csv[0::2], csv[1::2]
+    ahora_k = int(time.time() / 60) - KEEPA_EPOCH_MIN
+    serie = []
+    for d in range(dias, -1, -1):
+        i = bisect.bisect_right(tiempos, ahora_k - d * 1440) - 1
+        if 0 <= i < len(precios) and precios[i] > 0:
+            serie.append(precios[i])
+    return serie
+
+
+def evaluar(p, vendedores, mejores=frozenset()):
+    """Aplica todos los filtros. Devuelve (oferta, None) o (None, motivo_de_rechazo)."""
+    st = p.get("stats") or {}
+    if not st:
+        return None, "sin datos de precio"
+    if p.get("isAdultProduct"):
+        return None, "producto para adultos"
+    if EXIGIR_MARCA and not p.get("brand"):
+        return None, "producto sin marca"
+
+    # --- Historial de precio NUEVO (tipo 1) ---
+    a30, a90, a180 = (_v(st, k, 1) for k in ("avg30", "avg90", "avg180"))
+    if min(a30, a90, a180) <= 0:
+        return None, "historial insuficiente"
+
+    # --- Precio que paga realmente el cliente: el de la Buy Box ---
+    bb = st.get("buyBoxPrice")
+    if not bb or bb <= 0:
+        return None, "sin Buy Box (nadie lo vende de forma clara)"
+    envio = st.get("buyBoxShipping") or 0
+    actual = bb + (envio if envio > 0 else 0)
+
+    # --- Variaciones extrañas (con el historial día a día) ---
+    csv = p.get("csv") or []
+    serie = serie_diaria(csv[1]) if len(csv) > 1 else []
+    mediana = None
+    if serie:
+        if len(serie) < 45:
+            return None, "historial demasiado corto"
+        orden = sorted(serie)
+        mediana = orden[len(orden) // 2]
+        saltos = sum(1 for x, y in zip(serie, serie[1:]) if abs(y / x - 1) >= 0.10)
+        if saltos > MAX_OSCILACIONES:
+            return None, "precio muy cambiante"
+        cerca = sum(1 for x in serie if abs(x / mediana - 1) <= 0.15) / len(serie)
+        if cerca < ESTABILIDAD_MIN:
+            return None, "sin precio habitual estable"
+    elif "csv" not in _AVISOS:
+        _AVISOS.add("csv")
+        print("AVISO: Keepa no devolvió el historial día a día; se omiten los filtros de estabilidad.")
+
+    # --- Bajada real: contra la referencia MÁS BAJA (evita precios inflados) ---
+    ref = min(a90, a180, mediana or a90)
+    descuento = round((1 - actual / ref) * 100)
+    if descuento < DESCUENTO_MIN:
+        return None, "descuento insuficiente"
+    if a30 > ref * 1.2:
+        return None, "posible subida de precio previa"
+    if a30 < ref * 0.85:
+        return None, "no es una bajada reciente"
+    if not (PRECIO_MIN <= actual / 100 <= PRECIO_MAX):
+        return None, "fuera de rango de precio"
+
+    # --- Producto real y valorado ---
+    rating = _v(st, "current", 16) / 10
+    resenas = _v(st, "current", 17)
+    if rating < RATING_MIN or resenas < RESENAS_MIN:
+        return None, "pocas reseñas o valoración baja"
+
+    # --- Que interese a la gente: ventas, ranking y tendencia ---
+    ventas = p.get("monthlySold")
+    ventas = ventas if (ventas is not None and ventas >= 0) else None
+    rango, rango90 = _v(st, "current", 3), _v(st, "avg90", 3)
+    if ventas is not None:
+        if ventas < VENTAS_MES_MIN:
+            return None, "pocas ventas"
+    elif not (0 < rango <= RANGO_VENTAS_MAX):
+        return None, "poco vendido"
+    tendencia = min(rango90 / rango, 3.0) if rango > 0 and rango90 > 0 else 1.0
+    top = p["asin"] in mejores
+
+    # --- Vendedor: Amazon, o FBA con buena reputación ---
+    vendedor = "Amazon"
+    if not st.get("buyBoxIsAmazon"):
+        sid = st.get("buyBoxSellerId")
+        if not sid:
+            return None, "sin vendedor claro"
+        if not st.get("buyBoxIsFBA"):
+            return None, "vendedor sin FBA"
+        s = vendedores.get(sid) or {}
+        pct, n = s.get("currentRating", -1), s.get("currentRatingCount", -1)
+        if pct < VENDEDOR_PCT_MIN or n < VENDEDOR_VALORACIONES_MIN:
+            return None, "vendedor poco fiable o sin datos"
+        vendedor = s.get("sellerName") or "vendedor verificado"
+
+    imagenes = (p.get("imagesCSV") or "").split(",")
+    imagen = "https://m.media-amazon.com/images/I/" + imagenes[0] if imagenes and imagenes[0] else ""
+    score = (descuento * math.log10(max(ventas or 100, 10)) + rating * 2
+             + 8 * tendencia + (15 if top else 0))
+    return {
+        "asin": p["asin"], "titulo": p.get("title") or p["asin"], "imagen": imagen,
+        "descuento": descuento, "rating": rating, "resenas": resenas, "ventas": ventas,
+        "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor,
+        "score": round(score, 2),
+    }, None
+
+
+def ids_vendedores(prods):
+    ids = set()
+    for p in prods:
+        st = p.get("stats") or {}
+        if st.get("buyBoxSellerId") and not st.get("buyBoxIsAmazon"):
+            ids.add(st["buyBoxSellerId"])
+    return sorted(ids)
+
+
+# ------------------------------- Post -------------------------------------
+def generar_gancho(o):
+    """Una sola llamada a la IA (modelo pequeño). Si falla o no hay clave, se usa plantilla."""
+    if not ANTHROPIC_KEY:
+        return None
+    prompt = (
+        "Escribe UNA frase corta (máximo 140 caracteres) en español de España para un canal de "
+        "chollos, presentando este producto de forma atractiva y natural. Máximo 1 emoji. "
+        "No inventes características, marcas ni cifras que no estén en el título. "
+        "No incluyas precios, enlaces ni hashtags. Devuelve solo la frase.\n\n"
+        "Título: %s\nBajada de precio: %d%%" % (o["titulo"][:200], o["descuento"])
+    )
+    try:
+        r = http("https://api.anthropic.com/v1/messages", {
+            "model": MODELO_IA, "max_tokens": 120,
+            "messages": [{"role": "user", "content": prompt}],
+        }, {"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01"})
+        texto = "".join(b.get("text", "") for b in r.get("content", [])).strip()
+        return texto[:200] or None
+    except Exception as e:  # nunca debe romper la publicación
+        print("IA no disponible, uso plantilla:", e)
+        return None
+
+
+def construir_post(o):
+    link = "https://www.amazon.es/dp/%s?tag=%s" % (o["asin"], TAG)
+    gancho = generar_gancho(o) or "🔥 " + o["titulo"][:90]
+    lineas = [
+        html.escape(gancho),
+        "",
+        "🔻 -%d%% respecto a su precio medio de los últimos meses" % o["descuento"],
+        "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
+    ]
+    if o.get("ventas"):
+        lineas.append("🛒 %d+ compras el último mes" % o["ventas"])
+    if o.get("top"):
+        lineas.append("🏆 Entre los más vendidos de su categoría")
+    lineas += [
+        "🏪 Vendido por %s" % html.escape(o["vendedor"]),
+        "",
+        '👉 <a href="%s">Ver en Amazon</a>' % link,
+        "",
+        "<i>Enlace de afiliado: como afiliado de Amazon obtengo ingresos por compras "
+        "adscritas. El precio puede cambiar.</i>",
+    ]
+    return "\n".join(lineas)
+
+
+def telegram_enviar(o, texto):
+    base = "https://api.telegram.org/bot%s/" % TG_TOKEN
+    if o.get("imagen"):
+        http(base + "sendPhoto", {"chat_id": TG_CHAT, "photo": o["imagen"],
+                                  "caption": texto[:1024], "parse_mode": "HTML"})
+    else:
+        http(base + "sendMessage", {"chat_id": TG_CHAT, "text": texto, "parse_mode": "HTML",
+                                    "disable_web_page_preview": False})
+
+
+# ------------------------------- Estado -----------------------------------
+def cargar():
+    try:
+        with open(RUTA_ESTADO, encoding="utf-8") as f:
+            e = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        e = {}
+    e.setdefault("cola", [])
+    e.setdefault("publicados", {})
+    e.setdefault("ultimo_scan", None)
+    e.setdefault("ultimo_post", None)
+    e.setdefault("intervalo_scan_min", SCAN_MIN_MINUTOS)
+    e.setdefault("dia", {"fecha": "", "n": 0})
+    return e
+
+
+def guardar(e):
+    os.makedirs(os.path.dirname(RUTA_ESTADO), exist_ok=True)
+    with open(RUTA_ESTADO, "w", encoding="utf-8") as f:
+        json.dump(e, f, indent=1, ensure_ascii=False)
+
+
+# ------------------------------- Lógica -----------------------------------
+def escanear(e, ahora):
+    resolver_categorias(e)
+    actualizar_mejores(e, ahora)
+    mejores = set((e.get("mejores") or {}).get("asins", []))
+    ya = set(e["publicados"]) | {o["asin"] for o in e["cola"]}
+    candidatos = [a for a in dict.fromkeys(keepa_ofertas(list((e.get("categorias") or {}).values()))) if a not in ya][:MAX_CANDIDATOS]
+    nuevas, motivos = [], Counter()
+    if candidatos:
+        prods = keepa_productos(candidatos)
+        vend = keepa_vendedores(ids_vendedores(prods))
+        for p in prods:
+            o, motivo = evaluar(p, vend, mejores)
+            if o:
+                o["añadido"] = ahora.isoformat()
+                nuevas.append(o)
+            else:
+                motivos[motivo] += 1
+    e["cola"].extend(nuevas)
+    e["ultimo_scan"] = ahora.isoformat()
+    if nuevas:
+        e["intervalo_scan_min"] = SCAN_MIN_MINUTOS
+    else:  # sin ofertas: buscar cada vez más espaciado
+        e["intervalo_scan_min"] = min(int(e["intervalo_scan_min"] * 1.5), SCAN_MAX_MINUTOS)
+    print("Búsqueda: %d analizados, %d aprobados. Próxima en ~%d min."
+          % (len(candidatos), len(nuevas), e["intervalo_scan_min"]))
+    for m, n in motivos.most_common():
+        print("   rechazados (%d): %s" % (n, m))
+    for o in nuevas:
+        print("   ✔ %s  -%d%%  ventas/mes=%s  tendencia=%.1f%s  %s" % (
+            o["asin"], o["descuento"], o["ventas"], o["tendencia"], " TOP" if o["top"] else "", o["titulo"][:50]))
+
+
+def revalidar(asin, mejores=frozenset()):
+    prods = keepa_productos([asin])
+    if not prods:
+        return None
+    vend = keepa_vendedores(ids_vendedores(prods))
+    o, _ = evaluar(prods[0], vend, mejores)
+    return o
+
+
+def publicar(e, ahora, prueba):
+    local = ahora.astimezone(ZONA)
+    if not (HORA_INICIO <= local.hour < HORA_FIN):
+        print("Fuera de horario de publicación.")
+        return
+    fecha = local.strftime("%Y-%m-%d")
+    if e["dia"]["fecha"] != fecha:
+        e["dia"] = {"fecha": fecha, "n": 0}
+    if e["dia"]["n"] >= MAX_POSTS_DIA:
+        print("Tope diario alcanzado.")
+        return
+    if e["ultimo_post"] and minutos_desde(e["ultimo_post"], ahora) < MIN_MINUTOS_ENTRE_POSTS:
+        print("Aún es pronto para el siguiente post.")
+        return
+
+    e["cola"] = [o for o in e["cola"]
+                 if minutos_desde(o["añadido"], ahora) < CADUCA_COLA_HORAS * 60]
+    for _ in range(3):
+        if not e["cola"]:
+            print("Cola vacía: nada que publicar.")
+            return
+        e["cola"].sort(key=lambda x: x["score"], reverse=True)
+        viejo = e["cola"][0]
+        o = revalidar(viejo["asin"], set((e.get("mejores") or {}).get("asins", [])))
+        if not o:
+            print("Descartado (el precio ya no es chollo): %s" % viejo["asin"])
+            e["cola"].pop(0)
+            continue
+        texto = construir_post(o)
+        if prueba:
+            print("\n===== MODO PRUEBA: este post se habría publicado =====\n%s\n=====\n" % texto)
+            return
+        telegram_enviar(o, texto)
+        e["cola"].pop(0)
+        e["publicados"][o["asin"]] = ahora.isoformat()
+        e["ultimo_post"] = ahora.isoformat()
+        e["dia"]["n"] += 1
+        print("Publicado: %s (-%d%%)" % (o["asin"], o["descuento"]))
+        return
+
+
+def main():
+    ahora = datetime.now(timezone.utc)
+    prueba = os.environ.get("MODO_PRUEBA", "1") != "0"
+    forzar = os.environ.get("FORZAR_SCAN") == "1"
+    faltan = [n for n, v in (("KEEPA_KEY", KEEPA_KEY), ("AMAZON_TAG", TAG)) if not v]
+    if not prueba:
+        faltan += [n for n, v in (("TELEGRAM_TOKEN", TG_TOKEN), ("TELEGRAM_CHAT", TG_CHAT)) if not v]
+    if faltan:
+        raise SystemExit("Faltan estos secretos en GitHub: " + ", ".join(faltan))
+
+    print("Modo:", "PRUEBA (no publica)" if prueba else "REAL")
+    e = cargar()
+    e["publicados"] = {a: f for a, f in e["publicados"].items()
+                       if minutos_desde(f, ahora) < 30 * 24 * 60}
+    try:
+        hora = ahora.astimezone(ZONA).hour
+        de_dia = HORA_INICIO - 1 <= hora < HORA_FIN       # de madrugada no se busca
+        toca = forzar or (de_dia and (not e["ultimo_scan"]
+                or minutos_desde(e["ultimo_scan"], ahora) >= e["intervalo_scan_min"] - 10))
+        if toca:
+            try:
+                escanear(e, ahora)
+            except Exception as err:
+                print("ERROR en la búsqueda:", err)
+        else:
+            print("No toca buscar ahora (horario o intervalo).")
+        publicar(e, ahora, prueba)
+    finally:
+        guardar(e)
+
+
+if __name__ == "__main__":
+    main()
