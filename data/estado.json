@@ -1,20 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0B1N5RL1Q",
-   "titulo": "Blink Cámara Outdoor 4 1080p HD, solo cámara adicional",
-   "imagen": "",
-   "descuento": 52,
-   "rating": 4.1,
-   "resenas": 6622,
-   "ventas": 300,
-   "tendencia": 0.66,
-   "top": false,
-   "vendedor": "Amazon",
-   "score": 142.27,
-   "añadido": "2026-12-28T11:00:18.904212+00:00"
-  },
-  {
    "asin": "B0F95TFMSY",
    "titulo": "Blink Cámara Outdoor 2K+ (última gen.) con Sync Module Core",
    "imagen": "",
@@ -209,19 +195,21 @@
   "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00",
   "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00",
   "B0F7ZFWVTC": "2026-12-28T21:18:43.532101+00:00",
-  "B095H9X4K3": "2026-12-28T22:05:38.658746+00:00"
+  "B095H9X4K3": "2026-12-28T22:05:38.658746+00:00",
+  "B0B1N5RL1Q": "2026-12-28T22:50:49.090744+00:00"
  },
  "ultimo_scan": "2026-12-28T19:46:57.482233+00:00",
- "ultimo_post": "2026-12-28T22:05:38.658746+00:00",
+ "ultimo_post": "2026-12-28T22:50:49.090744+00:00",
  "intervalo_scan_min": 180,
  "dia": {
   "fecha": "2026-12-28",
-  "n": 4,
+  "n": 5,
   "marcas": [
    "Amazon",
    "Oral-B",
    "Amazon",
-   "PHILIPS"
+   "PHILIPS",
+   "Blink"
   ]
  },
  "categorias": {
