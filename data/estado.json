@@ -128,6 +128,22 @@
    "añadido": "2026-12-28T11:00:18.904212+00:00"
   },
   {
+   "asin": "B0BGHRQBWM",
+   "titulo": "JACK & JONES Sudadera con capucha para hombre con logotipo, XS",
+   "imagen": "",
+   "marca": "JACK & JONES",
+   "descuento": 39,
+   "rating": 4.6,
+   "resenas": 46723,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "b² Fashion",
+   "minimo90": true,
+   "score": 111.2,
+   "añadido": "2026-12-28T17:17:21.124662+00:00"
+  },
+  {
    "asin": "B0B6GKHS2S",
    "titulo": "Ring Cámara interior (Indoor Camera 2.ª gen.)",
    "imagen": "",
@@ -246,7 +262,7 @@
   }
  ],
  "publicados": {},
- "ultimo_scan": "2026-12-28T16:41:21.930669+00:00",
+ "ultimo_scan": "2026-12-28T17:17:21.124662+00:00",
  "ultimo_post": null,
  "intervalo_scan_min": 120,
  "dia": {
