@@ -1,20 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0DTQ5SVQM",
-   "titulo": "Oral-B iO Radiant White Cabezales de Recambio Originales, Negro, Pack de 6",
-   "imagen": "",
-   "descuento": 40,
-   "rating": 4.7,
-   "resenas": 1318,
-   "ventas": 800,
-   "tendencia": 3.0,
-   "top": true,
-   "vendedor": "Amazon",
-   "score": 164.52,
-   "añadido": "2026-12-28T11:00:18.904212+00:00"
-  },
-  {
    "asin": "B0F7ZFWVTC",
    "titulo": "Amazon Fire TV Stick 4K Plus",
    "imagen": "",
@@ -248,16 +234,18 @@
   }
  ],
  "publicados": {
-  "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00"
+  "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00",
+  "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00"
  },
- "ultimo_scan": "2026-12-28T17:17:21.124662+00:00",
- "ultimo_post": "2026-12-28T18:06:50.357659+00:00",
- "intervalo_scan_min": 120,
+ "ultimo_scan": "2026-12-28T19:46:57.482233+00:00",
+ "ultimo_post": "2026-12-28T19:46:57.482233+00:00",
+ "intervalo_scan_min": 180,
  "dia": {
   "fecha": "2026-12-28",
-  "n": 1,
+  "n": 2,
   "marcas": [
-   "Amazon"
+   "Amazon",
+   "Oral-B"
   ]
  },
  "categorias": {
