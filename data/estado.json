@@ -1,20 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B095H9X4K3",
-   "titulo": "Philips Serie 5000 Afeitadora Eléctrica Hombre, Máquina de Afeitar Barba con recortadora, 27 cuchillas, Cabezal flexible 360º, 50min de uso, En Seco y Húmedo, Recargable, Funda, S5466/18, Azul Negro",
-   "imagen": "",
-   "descuento": 39,
-   "rating": 4.4,
-   "resenas": 9227,
-   "ventas": 1000,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "score": 149.8,
-   "añadido": "2026-12-28T11:00:18.904212+00:00"
-  },
-  {
    "asin": "B0B1N5RL1Q",
    "titulo": "Blink Cámara Outdoor 4 1080p HD, solo cámara adicional",
    "imagen": "",
@@ -222,18 +208,20 @@
  "publicados": {
   "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00",
   "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00",
-  "B0F7ZFWVTC": "2026-12-28T21:18:43.532101+00:00"
+  "B0F7ZFWVTC": "2026-12-28T21:18:43.532101+00:00",
+  "B095H9X4K3": "2026-12-28T22:05:38.658746+00:00"
  },
  "ultimo_scan": "2026-12-28T19:46:57.482233+00:00",
- "ultimo_post": "2026-12-28T21:18:43.532101+00:00",
+ "ultimo_post": "2026-12-28T22:05:38.658746+00:00",
  "intervalo_scan_min": 180,
  "dia": {
   "fecha": "2026-12-28",
-  "n": 3,
+  "n": 4,
   "marcas": [
    "Amazon",
    "Oral-B",
-   "Amazon"
+   "Amazon",
+   "PHILIPS"
   ]
  },
  "categorias": {
