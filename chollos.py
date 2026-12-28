@@ -112,10 +112,24 @@ KEEPA_EPOCH_MIN = 21564000         # Keepa cuenta minutos desde 2011-01-01
 _AVISOS = set()
 
 
+# Nombres alternativos con los que Keepa puede llamar a una categoría
+SINONIMOS = {
+    "Ropa": ["ropa", "moda"],
+    "Zapatos y complementos": ["zapatos", "calzado", "complementos"],
+}
+
+
+def _raices_keepa():
+    url = "https://api.keepa.com/category?" + urllib.parse.urlencode({
+        "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "category": 0})
+    return http(url).get("categories") or {}
+
+
 def resolver_categorias(e):
     """Busca en Keepa el número interno de las categorías que aún no tenemos."""
     ids = e.setdefault("categorias", {})
-    sin = e.setdefault("sin_categoria", [])
+    sin = e.setdefault("sin_categoria_2", [])
+    raices = None
     for nombre in CATEGORIAS:
         if nombre in ids or nombre in sin:
             continue
@@ -131,8 +145,22 @@ def resolver_categorias(e):
                 ids[nombre] = int(c.get("catId", cid))
                 break
         else:
-            sin.append(nombre)
-            print("Categoría no encontrada en Keepa: %s" % nombre)
+            # Respaldo: mirar la lista de categorías principales de Keepa
+            try:
+                if raices is None:
+                    raices = _raices_keepa()
+                    print("Categorías principales en Keepa: %s" % ", ".join(
+                        sorted((c.get("name") or "?") for c in raices.values())))
+                claves = SINONIMOS.get(nombre, [nombre.lower()])
+                for cid, c in raices.items():
+                    if any(k in (c.get("name") or "").lower() for k in claves):
+                        ids[nombre] = int(c.get("catId", cid))
+                        break
+            except Exception as err:
+                print("No pude leer las categorías principales: %s" % err)
+            if nombre not in ids:
+                sin.append(nombre)
+                print("Categoría no encontrada en Keepa: %s" % nombre)
     print("Categorías vigiladas: %s" % (", ".join(ids) if ids else "ninguna (se buscará en todo Amazon)"))
 
 
@@ -415,7 +443,7 @@ def escanear(e, ahora):
     resolver_categorias(e)
     mejores = set((e.get("mejores") or {}).get("asins", []))
     ya = set(e["publicados"]) | {o["asin"] for o in e["cola"]}
-    candidatos = [a for a in dict.fromkeys(keepa_ofertas(list((e.get("categorias") or {}).values()))) if a not in ya][:MAX_CANDIDATOS]
+    candidatos = [a for a in dict.fromkeys(keepa_ofertas(list(dict.fromkeys((e.get("categorias") or {}).values())))) if a not in ya][:MAX_CANDIDATOS]
     nuevas, motivos = [], Counter()
     if candidatos:
         prods = keepa_productos(candidatos)
@@ -489,6 +517,14 @@ def publicar(e, ahora, prueba):
         texto = construir_post(o)
         if prueba:
             print("\n===== MODO PRUEBA: este post se habría publicado =====\n%s\n=====\n" % texto)
+            print("Comprobación del enlace: empieza por /dp/%s?tag= y el identificador tiene %d caracteres y acaba en %s"
+                  % (o["asin"], len(TAG), TAG[-3:]))
+            if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and TG_TOKEN and TG_CHAT:
+                try:  # solo en ejecuciones manuales: comprueba que Telegram funciona
+                    telegram_enviar(o, "🧪 <b>MENSAJE DE PRUEBA</b> (no es una oferta real, puedes borrarlo)\n\n" + texto)
+                    print("Enviado un mensaje de prueba al canal de Telegram.")
+                except Exception as err:
+                    print("ERROR al enviar a Telegram:", err)
             return
         telegram_enviar(o, texto)
         e["cola"].remove(viejo)
