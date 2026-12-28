@@ -186,6 +186,21 @@
    "añadido": "2026-12-28T13:11:22.745323+00:00"
   },
   {
+   "asin": "B0CRZ1SX24",
+   "titulo": "Sparrow Botella Agua Acero Inoxidable 750ml Botella Termica Pajita",
+   "imagen": "",
+   "marca": "Super Sparrow",
+   "descuento": 36,
+   "rating": 4.5,
+   "resenas": 11161,
+   "ventas": null,
+   "tendencia": 2.53,
+   "top": false,
+   "vendedor": "SuperSparrow ES",
+   "score": 101.27,
+   "añadido": "2026-12-28T15:28:13.749174+00:00"
+  },
+  {
    "asin": "B07PLGWTF8",
    "titulo": "Sparrow Botella Agua Deportiva 1 Litro Tritan Cantimplora 1-Click",
    "imagen": "",
@@ -216,7 +231,7 @@
   }
  ],
  "publicados": {},
- "ultimo_scan": "2026-12-28T13:11:22.745323+00:00",
+ "ultimo_scan": "2026-12-28T15:28:13.749174+00:00",
  "ultimo_post": null,
  "intervalo_scan_min": 120,
  "dia": {
