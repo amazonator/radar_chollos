@@ -17,6 +17,7 @@ import html
 import json
 import math
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -30,7 +31,7 @@ DOMINIO_KEEPA = 9                  # 9 = amazon.es
 
 # Categorías que se vigilan (nombre tal y como aparece en amazon.es)
 CATEGORIAS = [
-    "Hogar y cocina", "Electrónica", "Moda", "Juguetes y juegos",
+    "Hogar y cocina", "Electrónica", "Ropa", "Zapatos y complementos", "Juguetes y juegos",
     "Bricolaje y herramientas", "Informática", "Videojuegos", "Iluminación",
     "Belleza", "Salud y cuidado personal", "Deportes y aire libre", "Coche y moto",
 ]                                  # bicicletas y patines están dentro de Deportes
@@ -45,7 +46,10 @@ EXIGIR_MARCA = True                # descarta productos sin marca (más riesgo d
 # "Que interese a la gente"
 VENTAS_MES_MIN = 100               # compras estimadas el último mes (dato de Amazon vía Keepa)
 RANGO_VENTAS_MAX = 50000           # si Keepa no tiene compras/mes, se exige este ranking como máximo
-USAR_MEJORES_VENDIDOS = True       # consulta los "más vendidos" de cada categoría 1 vez al día
+USAR_MEJORES_VENDIDOS = True       # consulta los "más vendidos" de cada categoría
+MEJORES_POR_CATEGORIA = 200        # solo se guardan los 200 primeros de cada categoría
+MEJORES_CADA_DIAS = 7              # se actualiza una vez por semana (gasta muchos tokens de Keepa)
+MAX_POSTS_MARCA_DIA = 1            # no repetir la misma marca más de 1 vez al día
 
 # "Sin variaciones de precio extrañas" (se miran los últimos 90 días)
 MAX_OSCILACIONES = 6               # nº máximo de cambios bruscos (>=10 %) de un día a otro
@@ -109,11 +113,12 @@ _AVISOS = set()
 
 
 def resolver_categorias(e):
-    """Busca (una sola vez) el número interno de cada categoría en Keepa."""
-    if e.get("categorias"):
-        return
-    ids = {}
+    """Busca en Keepa el número interno de las categorías que aún no tenemos."""
+    ids = e.setdefault("categorias", {})
+    sin = e.setdefault("sin_categoria", [])
     for nombre in CATEGORIAS:
+        if nombre in ids or nombre in sin:
+            continue
         try:
             url = "https://api.keepa.com/search?" + urllib.parse.urlencode({
                 "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "type": "category", "term": nombre})
@@ -126,25 +131,25 @@ def resolver_categorias(e):
                 ids[nombre] = int(c.get("catId", cid))
                 break
         else:
+            sin.append(nombre)
             print("Categoría no encontrada en Keepa: %s" % nombre)
-    if ids:
-        e["categorias"] = ids
-    print("Categorías vigiladas: %s" % ", ".join(ids) if ids else "Sin categorías: se buscará en todo Amazon.")
+    print("Categorías vigiladas: %s" % (", ".join(ids) if ids else "ninguna (se buscará en todo Amazon)"))
 
 
 def actualizar_mejores(e, ahora):
-    """Una vez al día guarda la lista de los más vendidos de cada categoría."""
+    """Cada semana guarda los más vendidos (solo los primeros) de cada categoría."""
     mv = e.get("mejores") or {}
     if not USAR_MEJORES_VENDIDOS or not e.get("categorias"):
         return
-    if mv.get("fecha") and minutos_desde(mv["fecha"], ahora) < 24 * 60:
+    if mv.get("fecha") and minutos_desde(mv["fecha"], ahora) < MEJORES_CADA_DIAS * 24 * 60:
         return
     asins = set()
     for nombre, cid in e["categorias"].items():
         try:
             url = "https://api.keepa.com/bestsellers?" + urllib.parse.urlencode({
                 "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "category": cid})
-            asins.update((http(url).get("bestSellersList") or {}).get("asinList") or [])
+            lista = (http(url).get("bestSellersList") or {}).get("asinList") or []
+            asins.update(lista[:MEJORES_POR_CATEGORIA])
         except Exception as err:
             print("Más vendidos no disponibles ahora (%s): %s" % (nombre, err))
             break
@@ -306,6 +311,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
              + 8 * tendencia + (15 if top else 0))
     return {
         "asin": p["asin"], "titulo": p.get("title") or p["asin"], "imagen": imagen,
+        "marca": (p.get("brand") or "").strip(),
         "descuento": descuento, "rating": rating, "resenas": resenas, "ventas": ventas,
         "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor,
         "score": round(score, 2),
@@ -386,6 +392,9 @@ def cargar():
             e = json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         e = {}
+    if len((e.get("mejores") or {}).get("asins", [])) > 20000:
+        print("Aviso: lista de más vendidos demasiado grande; se descarta y se recalculará.")
+        e["mejores"] = {}
     e.setdefault("cola", [])
     e.setdefault("publicados", {})
     e.setdefault("ultimo_scan", None)
@@ -404,7 +413,6 @@ def guardar(e):
 # ------------------------------- Lógica -----------------------------------
 def escanear(e, ahora):
     resolver_categorias(e)
-    actualizar_mejores(e, ahora)
     mejores = set((e.get("mejores") or {}).get("asins", []))
     ya = set(e["publicados"]) | {o["asin"] for o in e["cola"]}
     candidatos = [a for a in dict.fromkeys(keepa_ofertas(list((e.get("categorias") or {}).values()))) if a not in ya][:MAX_CANDIDATOS]
@@ -429,6 +437,7 @@ def escanear(e, ahora):
           % (len(candidatos), len(nuevas), e["intervalo_scan_min"]))
     for m, n in motivos.most_common():
         print("   rechazados (%d): %s" % (n, m))
+    actualizar_mejores(e, ahora)
     for o in nuevas:
         print("   ✔ %s  -%d%%  ventas/mes=%s  tendencia=%.1f%s  %s" % (
             o["asin"], o["descuento"], o["ventas"], o["tendencia"], " TOP" if o["top"] else "", o["titulo"][:50]))
@@ -450,7 +459,7 @@ def publicar(e, ahora, prueba):
         return
     fecha = local.strftime("%Y-%m-%d")
     if e["dia"]["fecha"] != fecha:
-        e["dia"] = {"fecha": fecha, "n": 0}
+        e["dia"] = {"fecha": fecha, "n": 0, "marcas": []}
     if e["dia"]["n"] >= MAX_POSTS_DIA:
         print("Tope diario alcanzado.")
         return
@@ -460,23 +469,31 @@ def publicar(e, ahora, prueba):
 
     e["cola"] = [o for o in e["cola"]
                  if minutos_desde(o["añadido"], ahora) < CADUCA_COLA_HORAS * 60]
+    marcas_hoy = e["dia"].setdefault("marcas", [])
     for _ in range(3):
         if not e["cola"]:
             print("Cola vacía: nada que publicar.")
             return
         e["cola"].sort(key=lambda x: x["score"], reverse=True)
-        viejo = e["cola"][0]
+        elegibles = [x for x in e["cola"]
+                     if not x.get("marca") or marcas_hoy.count(x["marca"]) < MAX_POSTS_MARCA_DIA]
+        if not elegibles:
+            print("Los productos de la cola son de marcas ya publicadas hoy: espero.")
+            return
+        viejo = elegibles[0]
         o = revalidar(viejo["asin"], set((e.get("mejores") or {}).get("asins", [])))
         if not o:
             print("Descartado (el precio ya no es chollo): %s" % viejo["asin"])
-            e["cola"].pop(0)
+            e["cola"].remove(viejo)
             continue
         texto = construir_post(o)
         if prueba:
             print("\n===== MODO PRUEBA: este post se habría publicado =====\n%s\n=====\n" % texto)
             return
         telegram_enviar(o, texto)
-        e["cola"].pop(0)
+        e["cola"].remove(viejo)
+        if o.get("marca"):
+            marcas_hoy.append(o["marca"])
         e["publicados"][o["asin"]] = ahora.isoformat()
         e["ultimo_post"] = ahora.isoformat()
         e["dia"]["n"] += 1
@@ -494,6 +511,9 @@ def main():
     if faltan:
         raise SystemExit("Faltan estos secretos en GitHub: " + ", ".join(faltan))
 
+    if not re.fullmatch(r"[A-Za-z0-9_]+(-[A-Za-z0-9_]+)*-\d{2}", TAG):
+        raise SystemExit("AMAZON_TAG no tiene el formato correcto. Debe ser solo tu identificador, "
+                         "por ejemplo micuenta-21 (sin 'tag=', sin '?' y sin espacios).")
     print("Modo:", "PRUEBA (no publica)" if prueba else "REAL")
     e = cargar()
     e["publicados"] = {a: f for a, f in e["publicados"].items()
