@@ -1,20 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0F7ZFWVTC",
-   "titulo": "Amazon Fire TV Stick 4K Plus",
-   "imagen": "",
-   "descuento": 39,
-   "rating": 4.6,
-   "resenas": 43192,
-   "ventas": 5000,
-   "tendencia": 0.67,
-   "top": false,
-   "vendedor": "Amazon",
-   "score": 158.79,
-   "añadido": "2026-12-28T11:00:18.904212+00:00"
-  },
-  {
    "asin": "B095H9X4K3",
    "titulo": "Philips Serie 5000 Afeitadora Eléctrica Hombre, Máquina de Afeitar Barba con recortadora, 27 cuchillas, Cabezal flexible 360º, 50min de uso, En Seco y Húmedo, Recargable, Funda, S5466/18, Azul Negro",
    "imagen": "",
@@ -235,17 +221,19 @@
  ],
  "publicados": {
   "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00",
-  "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00"
+  "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00",
+  "B0F7ZFWVTC": "2026-12-28T21:18:43.532101+00:00"
  },
  "ultimo_scan": "2026-12-28T19:46:57.482233+00:00",
- "ultimo_post": "2026-12-28T19:46:57.482233+00:00",
+ "ultimo_post": "2026-12-28T21:18:43.532101+00:00",
  "intervalo_scan_min": 180,
  "dia": {
   "fecha": "2026-12-28",
-  "n": 2,
+  "n": 3,
   "marcas": [
    "Amazon",
-   "Oral-B"
+   "Oral-B",
+   "Amazon"
   ]
  },
  "categorias": {
