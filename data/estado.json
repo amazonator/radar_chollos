@@ -228,10 +228,25 @@
    "vendedor": "Amazon",
    "score": 87.94,
    "añadido": "2026-12-28T11:00:18.904212+00:00"
+  },
+  {
+   "asin": "B07MSP52JK",
+   "titulo": "Skechers Mujer Graceful Get Connected Zapatillas, Lavender Mesh, 36 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 35,
+   "rating": 4.6,
+   "resenas": 77231,
+   "ventas": null,
+   "tendencia": 0.8,
+   "top": false,
+   "vendedor": "Amazon",
+   "score": 85.6,
+   "añadido": "2026-12-28T16:41:21.930669+00:00"
   }
  ],
  "publicados": {},
- "ultimo_scan": "2026-12-28T15:28:13.749174+00:00",
+ "ultimo_scan": "2026-12-28T16:41:21.930669+00:00",
  "ultimo_post": null,
  "intervalo_scan_min": 120,
  "dia": {
@@ -250,7 +265,8 @@
   "Belleza": 6198054031,
   "Salud y cuidado personal": 3677430031,
   "Deportes y aire libre": 2454136031,
-  "Coche y moto": 1951051031
+  "Coche y moto": 1951051031,
+  "Ropa": 5512276031
  },
  "mejores": {
   "fecha": "2026-12-28T13:11:22.745323+00:00",
@@ -2459,6 +2475,9 @@
  },
  "sin_categoria": [
   "Ropa",
+  "Zapatos y complementos"
+ ],
+ "sin_categoria_2": [
   "Zapatos y complementos"
  ]
 }
