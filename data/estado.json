@@ -1,20 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0DJGCX6Q2",
-   "titulo": "Amazon Fire TV Stick HD (última generación)",
-   "imagen": "",
-   "descuento": 43,
-   "rating": 4.3,
-   "resenas": 10684,
-   "ventas": 5000,
-   "tendencia": 0.5,
-   "top": false,
-   "vendedor": "Amazon",
-   "score": 171.66,
-   "añadido": "2026-12-28T11:00:18.904212+00:00"
-  },
-  {
    "asin": "B0DTQ5SVQM",
    "titulo": "Oral-B iO Radiant White Cabezales de Recambio Originales, Negro, Pack de 6",
    "imagen": "",
@@ -261,14 +247,18 @@
    "añadido": "2026-12-28T16:41:21.930669+00:00"
   }
  ],
- "publicados": {},
+ "publicados": {
+  "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00"
+ },
  "ultimo_scan": "2026-12-28T17:17:21.124662+00:00",
- "ultimo_post": null,
+ "ultimo_post": "2026-12-28T18:06:50.357659+00:00",
  "intervalo_scan_min": 120,
  "dia": {
   "fecha": "2026-12-28",
-  "n": 0,
-  "marcas": []
+  "n": 1,
+  "marcas": [
+   "Amazon"
+  ]
  },
  "categorias": {
   "Hogar y cocina": 599391031,
