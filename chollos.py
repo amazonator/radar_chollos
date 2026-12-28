@@ -53,7 +53,8 @@ MEJORES_CADA_DIAS = 7              # se actualiza una vez por semana (gasta much
 MAX_POSTS_MARCA_DIA = 1            # no repetir la misma marca más de 1 vez al día
 
 # "Sin variaciones de precio extrañas" (se miran los últimos 90 días)
-MAX_OSCILACIONES = 6               # nº máximo de cambios bruscos (>=10 %) de un día a otro
+SALTO_BRUSCO = 0.15                # un cambio de precio de un día a otro se considera brusco si llega a este %
+MAX_OSCILACIONES = 10              # nº máximo de cambios bruscos permitidos en 90 días
 ESTABILIDAD_MIN = 0.5              # al menos esta fracción de días cerca del precio habitual
 
 # Vendedor
@@ -61,13 +62,16 @@ VENDEDOR_PCT_MIN = 95              # % valoración positiva mínima
 VENDEDOR_VALORACIONES_MIN = 100    # nº mínimo de valoraciones
 
 # Ritmo
-MAX_CANDIDATOS = 40                # productos que se analizan en cada búsqueda
-MAX_POSTS_DIA = 10                 # tope de seguridad (no hay mínimo)
-MIN_MINUTOS_ENTRE_POSTS = 60       # separación mínima entre posts
+MAX_CANDIDATOS = 40                # productos NUEVOS que se analizan en cada búsqueda
+RECORDAR_RECHAZADOS_HORAS = 6      # un producto rechazado no se vuelve a analizar hasta pasado este tiempo
+PAGINAS_MAX = 3                    # páginas de ofertas de Keepa que se pueden pedir (150 productos cada una)
+MAX_POSTS_DIA = 12                 # tope de seguridad (no hay mínimo)
+MIN_MINUTOS_ENTRE_POSTS = 45       # separación mínima entre posts
 REPETIR_DIAS = 7                   # no repetir un producto en estos días
 HORA_INICIO, HORA_FIN = 10, 24     # publica de 10:00 a 00:00 (hora de Madrid)
-SCAN_MIN_MINUTOS = 120             # búsqueda cada 2 h cuando hay ofertas
-SCAN_MAX_MINUTOS = 360             # si no hay ofertas, se espacia hasta 6 h
+BUSQUEDA_INICIO, BUSQUEDA_FIN = 9, 23   # se busca de 9:00 a 23:00 (hora de Madrid)
+SCAN_MIN_MINUTOS = 60              # se busca cada hora
+SCAN_MAX_MINUTOS = 60              # sin espaciado: se busca cada hora aunque no haya ofertas
 CADUCA_COLA_HORAS = 12             # una oferta no publicada en 12 h se descarta
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
@@ -188,10 +192,10 @@ def actualizar_mejores(e, ahora):
         print("Más vendidos actualizados: %d productos." % len(asins))
 
 
-def keepa_ofertas(ids_categorias):
+def keepa_ofertas(ids_categorias, pagina=0):
     """Pide a Keepa los productos con mayor bajada de precio, los más vendidos primero."""
     seleccion = {
-        "page": 0,
+        "page": pagina,
         "domainId": DOMINIO_KEEPA,
         "priceTypes": [1],                                   # precio de producto NUEVO
         "deltaPercentRange": [DESCUENTO_MIN, 100],
@@ -210,7 +214,7 @@ def keepa_ofertas(ids_categorias):
         seleccion["includeCategories"] = list(ids_categorias)
     r = http("https://api.keepa.com/deal?" + urllib.parse.urlencode({"key": KEEPA_KEY}), seleccion)
     lista = (r.get("deals") or {}).get("dr") or []
-    print("Keepa: %d ofertas preseleccionadas (tokens restantes: %s)" % (len(lista), r.get("tokensLeft")))
+    print("Keepa (página %d): %d ofertas preseleccionadas (tokens restantes: %s)" % (pagina + 1, len(lista), r.get("tokensLeft")))
     return [d["asin"] for d in lista if d.get("asin")]
 
 
@@ -282,7 +286,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
             return None, "historial demasiado corto"
         orden = sorted(serie)
         mediana = orden[len(orden) // 2]
-        saltos = sum(1 for x, y in zip(serie, serie[1:]) if abs(y / x - 1) >= 0.10)
+        saltos = sum(1 for x, y in zip(serie, serie[1:]) if abs(y / x - 1) >= SALTO_BRUSCO)
         if saltos > MAX_OSCILACIONES:
             return None, "precio muy cambiante"
         cerca = sum(1 for x in serie if abs(x / mediana - 1) <= 0.15) / len(serie)
@@ -489,7 +493,33 @@ def escanear(e, ahora):
     resolver_categorias(e)
     mejores = set((e.get("mejores") or {}).get("asins", []))
     ya = set(e["publicados"]) | {o["asin"] for o in e["cola"]}
-    candidatos = [a for a in dict.fromkeys(keepa_ofertas(list(dict.fromkeys((e.get("categorias") or {}).values())))) if a not in ya][:MAX_CANDIDATOS]
+    rechazados = e.setdefault("rechazados", {})
+    for a in [a for a, f in rechazados.items() if minutos_desde(f, ahora) >= RECORDAR_RECHAZADOS_HORAS * 60]:
+        del rechazados[a]                       # ya pasó el tiempo: se vuelve a poder analizar
+    ids_cat = list(dict.fromkeys((e.get("categorias") or {}).values()))
+    candidatos, omitidos = [], 0
+    for pagina in range(PAGINAS_MAX):
+        try:
+            lista = keepa_ofertas(ids_cat, pagina)
+        except Exception as err:
+            if pagina == 0:
+                raise
+            print("No pude pedir más páginas de ofertas:", err)
+            break
+        if not lista:
+            break
+        for a in lista:
+            if a in ya or a in candidatos:
+                continue
+            if a in rechazados:
+                omitidos += 1
+                continue
+            candidatos.append(a)
+        if len(candidatos) >= MAX_CANDIDATOS:
+            break
+    candidatos = candidatos[:MAX_CANDIDATOS]
+    if omitidos:
+        print("Se omiten %d productos ya rechazados en las últimas %d horas." % (omitidos, RECORDAR_RECHAZADOS_HORAS))
     nuevas, motivos = [], Counter()
     if candidatos:
         prods = keepa_productos(candidatos)
@@ -501,6 +531,7 @@ def escanear(e, ahora):
                 nuevas.append(o)
             else:
                 motivos[motivo] += 1
+                rechazados[p["asin"]] = ahora.isoformat()
     e["cola"].extend(nuevas)
     e["ultimo_scan"] = ahora.isoformat()
     if nuevas:
@@ -602,7 +633,7 @@ def main():
                        if minutos_desde(f, ahora) < 30 * 24 * 60}
     try:
         hora = ahora.astimezone(ZONA).hour
-        de_dia = HORA_INICIO - 1 <= hora < HORA_FIN       # de madrugada no se busca
+        de_dia = BUSQUEDA_INICIO <= hora < BUSQUEDA_FIN   # fuera de este horario no se busca
         toca = forzar or (de_dia and (not e["ultimo_scan"]
                 or minutos_desde(e["ultimo_scan"], ahora) >= e["intervalo_scan_min"] - 10))
         if toca:
