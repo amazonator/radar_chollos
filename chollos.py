@@ -13,6 +13,7 @@ Si no hay nada que publicar, no gasta nada (ni IA ni Keepa).
 """
 import bisect
 import gzip
+import hashlib
 import html
 import json
 import math
@@ -68,6 +69,7 @@ HORA_INICIO, HORA_FIN = 10, 24     # publica de 10:00 a 00:00 (hora de Madrid)
 SCAN_MIN_MINUTOS = 120             # búsqueda cada 2 h cuando hay ofertas
 SCAN_MAX_MINUTOS = 360             # si no hay ofertas, se espacia hasta 6 h
 CADUCA_COLA_HORAS = 12             # una oferta no publicada en 12 h se descarta
+USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
 # ==========================================================================
 
@@ -274,6 +276,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
     csv = p.get("csv") or []
     serie = serie_diaria(csv[1]) if len(csv) > 1 else []
     mediana = None
+    minimo90 = False
     if serie:
         if len(serie) < 45:
             return None, "historial demasiado corto"
@@ -285,6 +288,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
         cerca = sum(1 for x in serie if abs(x / mediana - 1) <= 0.15) / len(serie)
         if cerca < ESTABILIDAD_MIN:
             return None, "sin precio habitual estable"
+        minimo90 = actual <= min(serie) * 1.03
     elif "csv" not in _AVISOS:
         _AVISOS.add("csv")
         print("AVISO: Keepa no devolvió el historial día a día; se omiten los filtros de estabilidad.")
@@ -341,7 +345,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
         "asin": p["asin"], "titulo": p.get("title") or p["asin"], "imagen": imagen,
         "marca": (p.get("brand") or "").strip(),
         "descuento": descuento, "rating": rating, "resenas": resenas, "ventas": ventas,
-        "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor,
+        "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor, "minimo90": minimo90,
         "score": round(score, 2),
     }, None
 
@@ -379,15 +383,56 @@ def generar_gancho(o):
         return None
 
 
+TITULARES = {   # según la bajada; se elige uno de forma estable por producto
+    50: ["💥 ¡¡MEGA REBAJA!! 💥", "🚨 ¡¡SUPERCHOLLO!! 🚨"],
+    40: ["🔥 ¡¡DESCUENTAZO!! 🔥", "🚨 ¡¡OFERTÓN!! 🚨"],
+    0:  ["⚡ ¡¡OFERTÓN!! ⚡", "🔥 ¡¡CHOLLAZO!! 🔥"],
+}
+
+
+def titulo_corto(t, n=90):
+    t = " ".join(t.split())
+    if len(t) <= n:
+        return t
+    return t[:n].rsplit(" ", 1)[0].rstrip(",.;:-– ") + "…"
+
+
+TITULARES_NORMALES = ["¡¡OFERTÓN!!", "¡¡CHOLLAZO!!", "¡¡SUPEROFERTA!!"]
+FRASES_PRISA = [
+    "⏳ ¡RÁPIDO! HASTA AGOTAR EXISTENCIAS",
+    "🏃 ¡CORRE, LAS OFERTAS NO DURAN PARA SIEMPRE!",
+    "⚡ ¡APROVECHA AHORA, NO TE LO PIERDAS!",
+]
+
+
+def _corto(texto, n=90):
+    texto = " ".join(texto.split())
+    if len(texto) <= n:
+        return texto
+    return texto[:n].rsplit(" ", 1)[0] + "…"
+
+
 def construir_post(o):
     link = "https://www.amazon.es/dp/%s?tag=%s" % (o["asin"], TAG)
-    gancho = generar_gancho(o) or "🔥 " + o["titulo"][:90]
+    var = sum(ord(ch) for ch in o["asin"])            # variedad estable por producto
+    if o["descuento"] >= 50:
+        titular = "¡¡MEGA REBAJA!!"
+    elif o["descuento"] >= 40:
+        titular = "¡¡DESCUENTAZO!!"
+    else:
+        titular = TITULARES_NORMALES[var % len(TITULARES_NORMALES)]
     lineas = [
-        html.escape(gancho),
+        "🚨🔥 <b>%s</b> 🔥🚨" % titular,
         "",
-        "🔻 -%d%% respecto a su precio medio de los últimos meses" % o["descuento"],
-        "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
+        "<b>%s</b>" % html.escape(_corto(o["titulo"])),
     ]
+    gancho = generar_gancho(o) if USAR_IA else None
+    if gancho:
+        lineas += ["", "<i>%s</i>" % html.escape(gancho)]
+    lineas += ["", "💥 <b>¡¡ -%d%% DE DESCUENTO !!</b> 💥" % o["descuento"]]
+    if o.get("minimo90"):
+        lineas.append("📉 Precio mínimo de los últimos 90 días")
+    lineas += ["", "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"])]
     if o.get("ventas"):
         lineas.append("🛒 %d+ compras el último mes" % o["ventas"])
     if o.get("top"):
@@ -395,10 +440,11 @@ def construir_post(o):
     lineas += [
         "🏪 Vendido por %s" % html.escape(o["vendedor"]),
         "",
-        '👉 <a href="%s">Ver en Amazon</a>' % link,
+        "<b>%s</b>" % FRASES_PRISA[var % len(FRASES_PRISA)],
         "",
-        "<i>Enlace de afiliado: como afiliado de Amazon obtengo ingresos por compras "
-        "adscritas. El precio puede cambiar.</i>",
+        '👉 <a href="%s">¡COMPRAR EN AMAZON!</a>' % link,
+        "",
+        "<i>Enlace afiliado. El precio puede cambiar.</i>",
     ]
     return "\n".join(lineas)
 
