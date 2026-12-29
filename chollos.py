@@ -86,7 +86,7 @@ FLASH_MAX_CANDIDATOS = 30          # relámpagas nuevas que se analizan por bús
 
 # Buffer (X y otras redes). Las relámpagas NO se envían a Buffer.
 BUFFER_REDES = ["x"]               # redes a las que se envía: "x", "threads", "facebook", "bluesky"...
-BUFFER_PUBLICAR = False            # False = solo anota en el registro lo que enviaría; True = lo envía de verdad
+BUFFER_PUBLICAR = True             # False = solo anota en el registro lo que enviaría; True = lo envía de verdad
 BUFFER_MAX_DIA = 8                 # máximo de posts al día por red
 BUFFER_MIN_DESCUENTO = 35          # solo se envían a Buffer los chollos con al menos este % (sube la cifra para enviar solo los mejores)
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
