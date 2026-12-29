@@ -83,6 +83,12 @@ FLASH_MIN_ENTRE_POSTS_MIN = 10     # separación mínima entre relámpagas (no c
 FLASH_SCAN_MINUTOS = 30            # cada cuánto se buscan relámpagas
 FLASH_PAGINAS = 2                  # páginas de Keepa (150 ofertas cada una) que se miran por búsqueda
 FLASH_MAX_CANDIDATOS = 30          # relámpagas nuevas que se analizan por búsqueda
+
+# Buffer (X y otras redes). Las relámpagas NO se envían a Buffer.
+BUFFER_REDES = ["x"]               # redes a las que se envía: "x", "threads", "facebook", "bluesky"...
+BUFFER_PUBLICAR = False            # False = solo anota en el registro lo que enviaría; True = lo envía de verdad
+BUFFER_MAX_DIA = 8                 # máximo de posts al día por red
+BUFFER_MIN_DESCUENTO = 35          # solo se envían a Buffer los chollos con al menos este % (sube la cifra para enviar solo los mejores)
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
 # ==========================================================================
@@ -95,6 +101,7 @@ TAG = os.environ.get("AMAZON_TAG", "")
 TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT", "")
 ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+BUFFER_KEY = os.environ.get("BUFFER_API_KEY", "")
 
 
 # ----------------------------- utilidades ---------------------------------
@@ -755,6 +762,133 @@ def publicar_flash(e, ahora, prueba):
         return
 
 
+# --------------------------------- Buffer ---------------------------------
+BUFFER_URL = "https://api.buffer.com"
+SERVICIOS = {          # nombre de la red en nuestros ajustes -> nombre del servicio en Buffer
+    "x": ("twitter", "x"), "threads": ("threads",), "facebook": ("facebook",),
+    "instagram": ("instagram",), "pinterest": ("pinterest",), "bluesky": ("bluesky",),
+    "mastodon": ("mastodon",), "linkedin": ("linkedin",),
+}
+
+
+def buffer_llamar(consulta, variables=None):
+    datos = {"query": consulta}
+    if variables:
+        datos["variables"] = variables
+    r = http(BUFFER_URL, datos, {"Authorization": "Bearer " + BUFFER_KEY, "User-Agent": "Mozilla/5.0"})
+    if r.get("errors"):
+        raise RuntimeError("Buffer: " + "; ".join(str(x.get("message", "?")) for x in r["errors"])[:300])
+    return r.get("data") or {}
+
+
+def buffer_canales(e, ahora):
+    """Averigua (una vez por semana) qué canales tienes conectados en Buffer."""
+    b = e.setdefault("buffer", {})
+    if b.get("canales") is not None and b.get("fecha") and minutos_desde(b["fecha"], ahora) < 7 * 24 * 60:
+        return b["canales"]
+    orgs = ((buffer_llamar("query { account { organizations { id name } } }").get("account") or {})
+            .get("organizations") or [])
+    canales, todos = {}, []
+    for org in orgs:
+        consulta = ("query { channels(input: {organizationId: %s}) { id name displayName service isQueuePaused } }"
+                    % json.dumps(org["id"]))
+        for ch in buffer_llamar(consulta).get("channels") or []:
+            servicio = (ch.get("service") or "").lower()
+            todos.append("%s (%s)" % (ch.get("displayName") or ch.get("name"), servicio))
+            for red, nombres in SERVICIOS.items():
+                if red in BUFFER_REDES and servicio in nombres:
+                    canales.setdefault(red, []).append({"id": ch["id"], "nombre": ch.get("displayName") or ch.get("name")})
+    b["canales"], b["fecha"] = canales, ahora.isoformat()
+    print("Buffer: canales conectados en tu cuenta: %s" % (", ".join(todos) or "ninguno"))
+    for red in BUFFER_REDES:
+        print("Buffer: para %s se usará: %s" % (red, ", ".join(c["nombre"] for c in canales.get(red, [])) or "NINGÚN CANAL"))
+    return canales
+
+
+def buffer_crear_post(canal_id, texto, imagen=None):
+    consulta = ("mutation CreatePost($input: CreatePostInput!) { createPost(input: $input) { "
+                "... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }")
+    entrada = {"channelId": canal_id, "text": texto, "schedulingType": "automatic", "mode": "addToQueue"}
+    if imagen:
+        entrada["assets"] = [{"image": {"url": imagen}}]
+    r = buffer_llamar(consulta, {"input": entrada}).get("createPost") or {}
+    if r.get("message"):
+        raise RuntimeError("Buffer rechazó el post: %s" % r["message"])
+    return (r.get("post") or {}).get("id")
+
+
+def _titular_plano(o):
+    if o["descuento"] >= 50:
+        return "¡¡MEGA REBAJA!!"
+    if o["descuento"] >= 40:
+        return "¡¡DESCUENTAZO!!"
+    return TITULARES_NORMALES[sum(ord(ch) for ch in o["asin"]) % len(TITULARES_NORMALES)]
+
+
+def texto_red(o, red):
+    """Texto plano (sin formato) adaptado a cada red."""
+    link = "https://www.amazon.es/dp/%s?tag=%s" % (o["asin"], TAG)
+    if red == "x":                      # 280 caracteres; un enlace cuenta como 23
+        titulo = _corto(o["titulo"], 70)
+        while True:
+            cuerpo = "\n".join([
+                "🚨 %s -%d%%" % (_titular_plano(o), o["descuento"]),
+                titulo,
+                "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
+                "⏳ ¡Rápido, hasta agotar existencias!",
+                "👉 " + link,
+                "(enlace afiliado)",
+            ])
+            if len(cuerpo) - len(link) + 23 <= 265 or len(titulo) <= 20:
+                return cuerpo
+            titulo = _corto(titulo, len(titulo) - 10)
+    return "\n".join([                  # Threads, Facebook, Bluesky...: algo más largo
+        "🚨🔥 %s 🔥🚨" % _titular_plano(o),
+        "",
+        _corto(o["titulo"], 90),
+        "",
+        "💥 ¡¡ -%d%% DE DESCUENTO !! 💥" % o["descuento"],
+        "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
+        "🏪 Vendido por %s" % o["vendedor"],
+        "",
+        "⏳ ¡Rápido, hasta agotar existencias!",
+        "👉 " + link,
+        "",
+        "Enlace afiliado. El precio puede cambiar.",
+    ])
+
+
+def enviar_buffer(o, e, ahora, solo_registro):
+    if not BUFFER_REDES or not BUFFER_KEY:
+        return
+    canales = buffer_canales(e, ahora)
+    dia = e["dia"].setdefault("buffer", {})
+    for red in BUFFER_REDES:
+        if o["descuento"] < BUFFER_MIN_DESCUENTO:
+            continue
+        if dia.get(red, 0) >= BUFFER_MAX_DIA:
+            print("Buffer: tope diario de %s alcanzado." % red)
+            continue
+        texto = texto_red(o, red)
+        for ch in canales.get(red) or []:
+            if solo_registro:
+                print("\n===== BUFFER (solo registro, no se envía) · %s · %s =====\n%s\n=====\n" % (red, ch["nombre"], texto))
+                continue
+            try:
+                try:
+                    buffer_crear_post(ch["id"], texto, o.get("imagen"))
+                except Exception as err:
+                    if not o.get("imagen"):
+                        raise
+                    print("Buffer: falló con imagen (%s); se reintenta solo con texto." % err)
+                    buffer_crear_post(ch["id"], texto, None)
+                dia[red] = dia.get(red, 0) + 1
+                print("Buffer: enviado a %s (%s)." % (red, ch["nombre"]))
+            except Exception as err:
+                print("ERROR al enviar a Buffer (%s): %s" % (red, err))
+                e.get("buffer", {}).pop("fecha", None)     # por si el canal ha cambiado: se vuelve a consultar
+
+
 def revalidar(asin, mejores=frozenset()):
     prods = keepa_productos([asin])
     if not prods:
@@ -809,6 +943,10 @@ def publicar(e, ahora, prueba):
                     print("Enviado un mensaje de prueba al canal de Telegram.")
                 except Exception as err:
                     print("ERROR al enviar a Telegram:", err)
+            try:
+                enviar_buffer(o, e, ahora, solo_registro=True)
+            except Exception as err:
+                print("ERROR en Buffer:", err)
             return
         telegram_enviar(o, texto)
         e["cola"].remove(viejo)
@@ -818,6 +956,10 @@ def publicar(e, ahora, prueba):
         e["ultimo_post"] = ahora.isoformat()
         e["dia"]["n"] += 1
         print("Publicado: %s (-%d%%)" % (o["asin"], o["descuento"]))
+        try:
+            enviar_buffer(o, e, ahora, solo_registro=not BUFFER_PUBLICAR)
+        except Exception as err:
+            print("ERROR en Buffer:", err)
         return
 
 
@@ -850,6 +992,11 @@ def main():
                 print("ERROR en la búsqueda:", err)
         else:
             print("No toca buscar ahora (horario o intervalo).")
+        if BUFFER_KEY and BUFFER_REDES:
+            try:
+                buffer_canales(e, ahora)           # comprueba la clave y los canales (solo lectura)
+            except Exception as err:
+                print("ERROR al consultar los canales de Buffer:", err)
         try:
             if de_dia or forzar:
                 escanear_flash(e, ahora, forzar)
