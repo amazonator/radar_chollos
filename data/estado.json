@@ -1,5 +1,70 @@
 {
- "cola": [],
+ "cola": [
+  {
+   "asin": "B0CDY4Q6G5",
+   "titulo": "Skechers Mujer Summits At 180147 Zapatillas, Burgundy Synthetic/Mesh/Multi Trim, 36.5 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 46,
+   "rating": 4.6,
+   "resenas": 86057,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 125.2,
+   "añadido": "2026-12-29T11:26:07.542464+00:00"
+  },
+  {
+   "asin": "B0BGHRQBWM",
+   "titulo": "JACK & JONES Sudadera con capucha para hombre con logotipo, XS",
+   "imagen": "",
+   "marca": "JACK & JONES",
+   "descuento": 39,
+   "rating": 4.6,
+   "resenas": 46723,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "b² Fashion",
+   "minimo90": true,
+   "score": 111.2,
+   "añadido": "2026-12-29T11:26:07.542464+00:00"
+  },
+  {
+   "asin": "B0H3T94GJB",
+   "titulo": "Vielit Funda de Almohada de satén tamaño Queen, 4 Piezas, Similar a la",
+   "imagen": "",
+   "marca": "Vielit",
+   "descuento": 41,
+   "rating": 4.3,
+   "resenas": 7288,
+   "ventas": null,
+   "tendencia": 1.24,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 100.49,
+   "añadido": "2026-12-29T11:26:07.542464+00:00"
+  },
+  {
+   "asin": "B0CK3FH8H8",
+   "titulo": "Skechers Go Walk Flex Grand Entry, Zapatillas Mujer, Azul, 43 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 36,
+   "rating": 4.6,
+   "resenas": 16644,
+   "ventas": null,
+   "tendencia": 1.63,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 94.27,
+   "añadido": "2026-12-29T11:26:07.542464+00:00"
+  }
+ ],
  "publicados": {
   "B0DJGCX6Q2": "2026-12-28T18:06:50.357659+00:00",
   "B0DTQ5SVQM": "2026-12-28T19:46:57.482233+00:00",
@@ -7,18 +72,21 @@
   "B095H9X4K3": "2026-12-28T22:05:38.658746+00:00",
   "B0B1N5RL1Q": "2026-12-28T22:50:49.090744+00:00",
   "B0FCFYQXVJ": "2026-12-29T09:44:29.173377+00:00",
-  "B0CK3G729X": "2026-12-29T10:34:11.277079+00:00"
+  "B0CK3G729X": "2026-12-29T10:34:11.277079+00:00",
+  "B0GD6B1R8B": "2026-12-29T11:26:07.542464+00:00"
  },
- "ultimo_scan": "2026-12-29T09:44:29.173377+00:00",
- "ultimo_post": "2026-12-29T10:34:11.277079+00:00",
+ "ultimo_scan": "2026-12-29T11:26:07.542464+00:00",
+ "ultimo_post": "2026-12-29T11:26:07.542464+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 2,
+  "n": 3,
   "marcas": [
    "Levi's",
-   "Skechers"
-  ]
+   "Skechers",
+   "CUTEBEE"
+  ],
+  "buffer": {}
  },
  "categorias": {
   "Hogar y cocina": 599391031,
@@ -2324,6 +2392,55 @@
   "B08YNVSTC6": "2026-12-29T09:44:29.173377+00:00",
   "B07CZK763S": "2026-12-29T09:44:29.173377+00:00",
   "B0D2G5X5T9": "2026-12-29T09:44:29.173377+00:00",
-  "B09PZ88DC1": "2026-12-29T09:44:29.173377+00:00"
- }
+  "B09PZ88DC1": "2026-12-29T09:44:29.173377+00:00",
+  "B0H7K1XGBS": "2026-12-29T11:26:07.542464+00:00",
+  "B0CRZ3THQZ": "2026-12-29T11:26:07.542464+00:00",
+  "B0FS7MLSMF": "2026-12-29T11:26:07.542464+00:00",
+  "B0G1LL2DH9": "2026-12-29T11:26:07.542464+00:00",
+  "B0HP9MTCNZ": "2026-12-29T11:26:07.542464+00:00",
+  "B0DJC53KF1": "2026-12-29T11:26:07.542464+00:00",
+  "B0FT3W9LGJ": "2026-12-29T11:26:07.542464+00:00",
+  "B0HJQW7GY1": "2026-12-29T11:26:07.542464+00:00",
+  "B0HDZ42SXN": "2026-12-29T11:26:07.542464+00:00",
+  "B0FJNL2TDS": "2026-12-29T11:26:07.542464+00:00",
+  "B07PLGWTF8": "2026-12-29T11:26:07.542464+00:00",
+  "B0HKRQCBRP": "2026-12-29T11:26:07.542464+00:00",
+  "B0CZS5QBDM": "2026-12-29T11:26:07.542464+00:00",
+  "B0FKGT1BXC": "2026-12-29T11:26:07.542464+00:00",
+  "B08Y5QRYZR": "2026-12-29T11:26:07.542464+00:00",
+  "B0HTF8TYFD": "2026-12-29T11:26:07.542464+00:00",
+  "B0CJWLHHYB": "2026-12-29T11:26:07.542464+00:00",
+  "B0HCVSRP6W": "2026-12-29T11:26:07.542464+00:00",
+  "B0GSJSJD81": "2026-12-29T11:26:07.542464+00:00",
+  "B0CNK1SVQJ": "2026-12-29T11:26:07.542464+00:00",
+  "B0HKH944BB": "2026-12-29T11:26:07.542464+00:00",
+  "B0FW83X92W": "2026-12-29T11:26:07.542464+00:00",
+  "B07R4LQ6HS": "2026-12-29T11:26:07.542464+00:00",
+  "B0FQB4K577": "2026-12-29T11:26:07.542464+00:00",
+  "B0CB1TGSW1": "2026-12-29T11:26:07.542464+00:00",
+  "B0HN6SYT76": "2026-12-29T11:26:07.542464+00:00",
+  "B0DMDNLJH9": "2026-12-29T11:26:07.542464+00:00",
+  "B0HHDZ95JB": "2026-12-29T11:26:07.542464+00:00",
+  "B003TOAQ9O": "2026-12-29T11:26:07.542464+00:00",
+  "B0H6PVW3PK": "2026-12-29T11:26:07.542464+00:00",
+  "B0FGK5M2BS": "2026-12-29T11:26:07.542464+00:00",
+  "B0FWTP8KMN": "2026-12-29T11:26:07.542464+00:00",
+  "B0C3HXQV12": "2026-12-29T11:26:07.542464+00:00",
+  "B07S9S7X2X": "2026-12-29T11:26:07.542464+00:00",
+  "B0HJGN7PTN": "2026-12-29T11:26:07.542464+00:00"
+ },
+ "buffer": {
+  "canales": {
+   "x": [
+    {
+     "id": "6b329eb1ff36e1dda215dfde",
+     "nombre": "radar_chollos"
+    }
+   ]
+  },
+  "fecha": "2026-12-29T11:26:07.542464+00:00"
+ },
+ "flash_ultimo_scan": "2026-12-29T11:26:07.542464+00:00",
+ "flash_cola": [],
+ "flash_vistos": {}
 }
