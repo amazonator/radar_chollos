@@ -20,6 +20,7 @@ import math
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -52,6 +53,14 @@ MEJORES_POR_CATEGORIA = 200        # solo se guardan los 200 primeros de cada ca
 MEJORES_CADA_DIAS = 7              # se actualiza una vez por semana (gasta muchos tokens de Keepa)
 MAX_POSTS_MARCA_DIA = 1            # no repetir la misma marca más de 1 vez al día
 
+# Puntuación de 0 a 100 (descuento, precio, ranking de ventas, marca, valoración). Sin comisión.
+PUNTUACION_MIN = 50                # por debajo de esta nota el producto se descarta
+ROTACION = True                    # evita que una categoría monopolice las publicaciones
+ROT_VENTANA = 10                   # se mira la variedad en las últimas 10 publicaciones
+ROT_PENAL = 6                      # puntos que se restan por cada vez que la categoría ya salió en la ventana
+ROT_BONUS_NUEVA = 5                # puntos extra a una categoría que no ha salido en la ventana
+ROT_SALTA = 95                     # una oferta con esta nota o más se salta la rotación
+
 # "Sin variaciones de precio extrañas" (se miran los últimos 90 días)
 SALTO_BRUSCO = 0.15                # un cambio de precio de un día a otro se considera brusco si llega a este %
 MAX_OSCILACIONES = 10              # nº máximo de cambios bruscos permitidos en 90 días
@@ -65,8 +74,8 @@ VENDEDOR_VALORACIONES_MIN = 100    # nº mínimo de valoraciones
 MAX_CANDIDATOS = 40                # productos NUEVOS que se analizan en cada búsqueda
 RECORDAR_RECHAZADOS_HORAS = 6      # un producto rechazado no se vuelve a analizar hasta pasado este tiempo
 PAGINAS_MAX = 3                    # páginas de ofertas de Keepa que se pueden pedir (150 productos cada una)
-MAX_POSTS_DIA = 12                 # tope de seguridad (no hay mínimo)
-MIN_MINUTOS_ENTRE_POSTS = 45       # separación mínima entre posts
+MAX_POSTS_DIA = 28                 # 10:00-24:00 cada 30 min = 28 posts como máximo (no hay mínimo)
+MIN_MINUTOS_ENTRE_POSTS = 28       # separación mínima entre posts
 REPETIR_DIAS = 7                   # no repetir un producto en estos días
 HORA_INICIO, HORA_FIN = 10, 24     # publica de 10:00 a 00:00 (hora de Madrid)
 BUSQUEDA_INICIO, BUSQUEDA_FIN = 9, 23   # se busca de 9:00 a 23:00 (hora de Madrid)
@@ -87,7 +96,8 @@ FLASH_MAX_CANDIDATOS = 30          # relámpagas nuevas que se analizan por bús
 # Buffer (X y otras redes). Las relámpagas NO se envían a Buffer.
 BUFFER_REDES = ["x"]               # redes a las que se envía: "x", "threads", "facebook", "bluesky"...
 BUFFER_PUBLICAR = True             # False = solo anota en el registro lo que enviaría; True = lo envía de verdad
-BUFFER_MAX_DIA = 8                 # máximo de posts al día por red
+BUFFER_MAX_DIA = 14                # máximo de posts al día por red
+BUFFER_MIN_NOTA = 70               # solo van a X los chollos con esta nota (0-100) o más; baja la cifra para enviar más
 BUFFER_MIN_DESCUENTO = 35          # solo se envían a Buffer los chollos con al menos este % (sube la cifra para enviar solo los mejores)
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
@@ -271,6 +281,103 @@ def serie_diaria(csv, dias=90):
     return serie
 
 
+# ------------------------- Puntuación de ofertas ---------------------------
+MARCAS_LIDER = [   # marcas líderes muy reconocidas: 10 puntos
+    "apple", "samsung", "sony", "nike", "adidas", "dyson", "bosch", "philips", "lego", "lg", "bose",
+    "xiaomi", "nintendo", "microsoft", "garmin", "l oreal", "nivea", "logitech", "braun", "makita",
+    "dewalt", "jbl", "oral b", "the north face", "levi s",
+]
+MARCAS_CONOCIDAS = [   # resto de tu lista de marcas prioritarias: 8 puntos
+    "lenovo", "asus", "acer", "hp", "dell", "tp link", "anker", "kingston", "crucial", "sandisk",
+    "western digital", "cecotec", "de longhi", "ninja", "moulinex", "tefal", "rowenta", "krups", "taurus",
+    "karcher", "russell hobbs", "cerave", "la roche posay", "the ordinary", "garnier", "maybelline",
+    "remington", "foreo", "puma", "new balance", "asics", "skechers", "under armour", "tommy hilfiger",
+    "calvin klein", "columbia", "salomon", "sennheiser", "marshall", "soundcore", "einhell",
+    "black decker", "stanley", "worx", "metabo", "playmobil", "mattel", "hasbro", "fisher price",
+    "ravensburger", "nerf", "coleman", "decathlon", "royal canin", "purina", "pedigree",
+    "philips avent", "chicco", "maxi cosi", "dodot", "samsonite", "american tourister", "eastpak",
+    "travelite", "cabin max",
+]
+
+
+def _norm(t):
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", t).split())
+
+
+def _en_lista(marca, lista):
+    n = " " + _norm(marca) + " "
+    return any(" " + m + " " in n for m in lista)
+
+
+def pts_descuento(d):
+    for lim, pts in ((50, 25), (40, 23), (30, 20), (25, 17), (20, 14), (15, 9), (10, 4)):
+        if d >= lim:
+            return pts
+    return 0
+
+
+def pts_precio(euros):
+    if euros < 15:
+        return 5
+    if euros < 30:
+        return 14
+    if euros < 50:
+        return 17
+    if euros < 300:
+        return 20
+    if euros < 500:
+        return 18
+    if euros < 800:
+        return 15
+    if euros < 1000:
+        return 12
+    return 8
+
+
+def pts_ranking(rango, top, ventas):
+    if rango and rango > 0:
+        pts = 3
+        for lim, p in ((10, 18), (50, 16), (100, 14), (500, 11), (1000, 8), (5000, 6)):
+            if rango <= lim:
+                pts = p
+                break
+        else:
+            pts = 4                                  # tiene ranking, pero bajo
+    else:
+        pts = 5 if ventas else 3                     # sin ranking: se baja la prioridad, no se descarta
+    return max(pts, 14) if top else pts              # estar en los 200 más vendidos de su categoría
+
+
+def pts_marca(marca, resenas):
+    if _en_lista(marca, MARCAS_LIDER):
+        return 10
+    if _en_lista(marca, MARCAS_CONOCIDAS):
+        return 8
+    return 3 if resenas >= 1000 else 1               # no está en la lista: emergente o desconocida
+
+
+def pts_valoracion(r):
+    for lim, pts in ((4.7, 5), (4.5, 4), (4.2, 3), (4.0, 2)):
+        if r >= lim:
+            return pts
+    return 0
+
+
+def etiqueta(score):
+    for lim, txt in ((90, "EXCEPCIONAL"), (80, "MUY BUENA"), (70, "INTERESANTE"), (60, "SECUNDARIA")):
+        if score >= lim:
+            return txt
+    return "FLOJA"
+
+
+def categoria_principal(p):
+    arbol = p.get("categoryTree") or []
+    if arbol and isinstance(arbol[0], dict) and arbol[0].get("name"):
+        return arbol[0]["name"]
+    return ""
+
+
 def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
     """Aplica todos los filtros. Devuelve (oferta, None) o (None, motivo_de_rechazo)."""
     st = p.get("stats") or {}
@@ -360,14 +467,23 @@ def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
 
     imagenes = (p.get("imagesCSV") or "").split(",")
     imagen = "https://m.media-amazon.com/images/I/" + imagenes[0] if imagenes and imagenes[0] else ""
-    score = (descuento * math.log10(max(ventas or 100, 10)) + rating * 2
-             + 8 * tendencia + (15 if top else 0))
+    puntos = {
+        "descuento": pts_descuento(descuento),
+        "precio": pts_precio(actual / 100),
+        "ranking": pts_ranking(rango, top, ventas),
+        "marca": pts_marca(p.get("brand") or "", resenas),
+        "valoracion": pts_valoracion(rating),
+    }
+    score = round(sum(puntos.values()) * 100 / 80, 1)     # el máximo posible es 80: se pasa a escala 0-100
+    if descuento_min is None and score < PUNTUACION_MIN:
+        return None, "puntuación baja (menos de %d)" % PUNTUACION_MIN
     return {
         "asin": p["asin"], "titulo": p.get("title") or p["asin"], "imagen": imagen,
         "marca": (p.get("brand") or "").strip(),
         "descuento": descuento, "rating": rating, "resenas": resenas, "ventas": ventas,
         "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor, "minimo90": minimo90,
-        "score": round(score, 2),
+        "score": score, "puntos": puntos, "categoria": categoria_principal(p),
+        "rango": rango if rango and rango > 0 else None, "precio": round(actual / 100, 2),
     }, None
 
 
@@ -561,8 +677,11 @@ def escanear(e, ahora):
         print("   rechazados (%d): %s" % (n, m))
     actualizar_mejores(e, ahora)
     for o in nuevas:
-        print("   ✔ %s  -%d%%  ventas/mes=%s  tendencia=%.1f%s  %s" % (
-            o["asin"], o["descuento"], o["ventas"], o["tendencia"], " TOP" if o["top"] else "", o["titulo"][:50]))
+        pt = o["puntos"]
+        print("   ✔ %s  -%d%%  %.1f€  nota=%.0f (%s)  [dto %d, precio %d, ranking %d, marca %d, valor. %d]  %s · %s" % (
+            o["asin"], o["descuento"], o["precio"], o["score"], etiqueta(o["score"]),
+            pt["descuento"], pt["precio"], pt["ranking"], pt["marca"], pt["valoracion"],
+            o["categoria"] or "?", o["titulo"][:40]))
 
 
 # ------------------------------ Ofertas relámpago -------------------------
@@ -866,6 +985,9 @@ def enviar_buffer(o, e, ahora, solo_registro):
     for red in BUFFER_REDES:
         if o["descuento"] < BUFFER_MIN_DESCUENTO:
             continue
+        if o.get("score", 100) < BUFFER_MIN_NOTA:
+            print("Buffer: no se envía a %s (nota %.0f, mínimo %d)." % (red, o["score"], BUFFER_MIN_NOTA))
+            continue
         if dia.get(red, 0) >= BUFFER_MAX_DIA:
             print("Buffer: tope diario de %s alcanzado." % red)
             continue
@@ -898,6 +1020,22 @@ def revalidar(asin, mejores=frozenset()):
     return o
 
 
+def ordenar_cola(cola, e):
+    """Ordena la cola: mejor nota primero, con rotación de categorías y desempates."""
+    recientes = (e.get("ultimas_cats") or [])[-ROT_VENTANA:]
+    ultimas2 = recientes[-2:]
+
+    def clave(x):
+        s, c = x["score"], x.get("categoria") or ""
+        bloqueada = False
+        if ROTACION and c and s < ROT_SALTA:
+            s = s - ROT_PENAL * recientes.count(c) + (ROT_BONUS_NUEVA if c not in recientes else 0)
+            bloqueada = len(ultimas2) == 2 and ultimas2[0] == ultimas2[1] == c
+        rango = x.get("rango") or 10 ** 9
+        return (not bloqueada, s, -rango, x["descuento"], (x.get("puntos") or {}).get("marca", 0))
+    cola.sort(key=clave, reverse=True)
+
+
 def publicar(e, ahora, prueba):
     local = ahora.astimezone(ZONA)
     if not (HORA_INICIO <= local.hour < HORA_FIN):
@@ -914,13 +1052,18 @@ def publicar(e, ahora, prueba):
         return
 
     e["cola"] = [o for o in e["cola"]
-                 if minutos_desde(o["añadido"], ahora) < CADUCA_COLA_HORAS * 60]
+                 if minutos_desde(o["añadido"], ahora) < CADUCA_COLA_HORAS * 60
+                 and "puntos" in o]                     # se descartan los de la puntuación antigua
     marcas_hoy = e["dia"].setdefault("marcas", [])
     for _ in range(3):
         if not e["cola"]:
             print("Cola vacía: nada que publicar.")
             return
-        e["cola"].sort(key=lambda x: x["score"], reverse=True)
+        ordenar_cola(e["cola"], e)
+        if _ == 0:
+            for x in e["cola"][:5]:
+                print("   cola: %s  nota=%.0f  %s  -%d%%  %s" % (
+                    x["asin"], x["score"], x.get("categoria") or "?", x["descuento"], x["titulo"][:35]))
         elegibles = [x for x in e["cola"]
                      if not x.get("marca") or marcas_hoy.count(x["marca"]) < MAX_POSTS_MARCA_DIA]
         if not elegibles:
@@ -952,10 +1095,14 @@ def publicar(e, ahora, prueba):
         e["cola"].remove(viejo)
         if o.get("marca"):
             marcas_hoy.append(o["marca"])
+        cats = e.setdefault("ultimas_cats", [])
+        cats.append(o.get("categoria") or "")
+        del cats[:-ROT_VENTANA]
         e["publicados"][o["asin"]] = ahora.isoformat()
         e["ultimo_post"] = ahora.isoformat()
         e["dia"]["n"] += 1
-        print("Publicado: %s (-%d%%)" % (o["asin"], o["descuento"]))
+        print("Publicado: %s (-%d%%) nota=%.0f %s · %s" % (
+            o["asin"], o["descuento"], o["score"], etiqueta(o["score"]), o.get("categoria") or "?"))
         try:
             enviar_buffer(o, e, ahora, solo_registro=not BUFFER_PUBLICAR)
         except Exception as err:
