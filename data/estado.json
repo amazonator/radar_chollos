@@ -421,60 +421,6 @@
    "añadido": "2026-12-29T19:57:40.540689+00:00"
   },
   {
-   "asin": "B00HX19JMO",
-   "titulo": "Brennenstuhl Premium-Line regleta de enchufes 8 Tomas, 5m",
-   "imagen": "",
-   "marca": "Brennenstuhl",
-   "descuento": 35,
-   "rating": 4.7,
-   "resenas": 1975,
-   "ventas": 100,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 66.2,
-   "puntos": {
-    "descuento": 20,
-    "precio": 14,
-    "ranking": 11,
-    "marca": 3,
-    "valoracion": 5
-   },
-   "categoria": "Electrónica",
-   "rango": 393,
-   "precio": 15.97,
-   "añadido": "2026-12-29T14:27:08.739840+00:00"
-  },
-  {
-   "asin": "B0GGHKXWS7",
-   "titulo": "Calvin Klein Calzoncillos bóxer Hombre Pack de 3 Trunks Ropa Interior, Verde (Black W Blue Nights Wb/ Black W Ash), L",
-   "imagen": "",
-   "marca": "Calvin Klein",
-   "descuento": 24,
-   "rating": 4.4,
-   "resenas": 66335,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 65.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 4,
-    "ranking": 23,
-    "marca": 17,
-    "valoracion": 7
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 1,
-   "precio": 29.35,
-   "precio_antes": 38.53,
-   "añadido": "2026-12-29T19:57:40.540689+00:00"
-  },
-  {
    "asin": "B07NJ9GH51",
    "titulo": "Jack & Jones Jjiglenn Jjoriginal Am 815 Noos Vaqueros slim, Hombre, Blue Denim, 28W / 32L",
    "imagen": "",
@@ -555,6 +501,32 @@
    "precio": 27.5,
    "precio_antes": 34.95,
    "añadido": "2026-12-29T21:22:46.518151+00:00"
+  },
+  {
+   "asin": "B00HX19JMO",
+   "titulo": "Brennenstuhl Premium-Line regleta de enchufes 8 Tomas, 5m",
+   "imagen": "",
+   "marca": "Brennenstuhl",
+   "descuento": 35,
+   "rating": 4.7,
+   "resenas": 1975,
+   "ventas": 100,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 66.2,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 3,
+    "valoracion": 5
+   },
+   "categoria": "Electrónica",
+   "rango": 393,
+   "precio": 15.97,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
   }
  ],
  "publicados": {
@@ -577,14 +549,15 @@
   "B0DP1HDP4W": "2026-12-29T19:57:40.540689+00:00",
   "B0CX8MQF7R": "2026-12-29T20:39:35.988950+00:00",
   "B07D3Z1S7H": "2026-12-29T21:22:46.518151+00:00",
-  "B0F38FCHD2": "2026-12-29T22:04:30.889541+00:00"
+  "B0F38FCHD2": "2026-12-29T22:04:30.889541+00:00",
+  "B0GGHKXWS7": "2026-12-29T22:44:58.713001+00:00"
  },
  "ultimo_scan": "2026-12-29T21:22:46.518151+00:00",
- "ultimo_post": "2026-12-29T22:04:30.889541+00:00",
+ "ultimo_post": "2026-12-29T22:44:58.713001+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 15,
+  "n": 16,
   "marcas": [
    "Levi's",
    "Skechers",
@@ -600,7 +573,8 @@
    "Oral-B",
    "Amazon",
    "Hasbro Gaming",
-   "Garmin"
+   "Garmin",
+   "Calvin Klein"
   ],
   "buffer": {
    "x": 9
@@ -3072,7 +3046,6 @@
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Hogar y cocina",
   "Electrónica",
   "Juguetes y juegos",
   "Moda",
@@ -3081,7 +3054,8 @@
   "Salud y cuidado personal",
   "Electrónica",
   "Juguetes y juegos",
-  "Electrónica"
+  "Electrónica",
+  "Moda"
  ],
  "tokens_keepa": 1008
 }
