@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+
+   #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Bot de chollos de Amazon (amazon.es) -> canal de Telegram.
@@ -33,14 +34,14 @@ DOMINIO_KEEPA = 9                  # 9 = amazon.es
 
 # Categorías que se vigilan (nombre tal y como aparece en amazon.es)
 CATEGORIAS = [
-    "Hogar y cocina", "Electrónica", "Ropa", "Zapatos y complementos", "Juguetes y juegos",
-    "Bricolaje y herramientas", "Informática", "Videojuegos", "Iluminación",
-    "Belleza", "Salud y cuidado personal", "Deportes y aire libre", "Coche y moto",
-]                                  # bicicletas y patines están dentro de Deportes
+    "Hogar y cocina", "Electrónica", "Informática", "Ropa", "Zapatos y complementos", "Relojes",
+    "Belleza", "Salud y cuidado personal", "Deportes y aire libre", "Juguetes y juegos", "Muebles",
+]                                  # dentro de algunas se admiten solo ciertos tipos de producto (ver SUBTIPOS)
 
-DESCUENTO_MIN = 35                 # % mínimo de bajada sobre su precio habitual
-PRECIO_MIN = 15                    # euros: por debajo no compensa la comisión
-PRECIO_MAX = 1500                  # euros
+DESCUENTO_MIN = 21                 # % mínimo de bajada: se exige MÁS del 20 %
+DESCUENTO_SOSPECHOSO = 75          # por encima de este % se considera un precio anormalmente bajo y se descarta
+PRECIO_MIN = 25                    # euros: el precio final tiene que ser SUPERIOR a esto
+PRECIO_MAX = 3000                  # euros
 RATING_MIN = 4.0                   # estrellas mínimas del producto
 RESENAS_MIN = 100                  # reseñas mínimas del producto
 EXIGIR_MARCA = True                # descarta productos sin marca (más riesgo de falsificación)
@@ -79,8 +80,12 @@ MIN_MINUTOS_ENTRE_POSTS = 28       # separación mínima entre posts
 REPETIR_DIAS = 7                   # no repetir un producto en estos días
 HORA_INICIO, HORA_FIN = 10, 24     # publica de 10:00 a 00:00 (hora de Madrid)
 BUSQUEDA_INICIO, BUSQUEDA_FIN = 9, 23   # se busca de 9:00 a 23:00 (hora de Madrid)
-SCAN_MIN_MINUTOS = 60              # se busca cada hora
+SCAN_MIN_MINUTOS = 60              # se busca cada hora cuando la cola está bien surtida
 SCAN_MAX_MINUTOS = 60              # sin espaciado: se busca cada hora aunque no haya ofertas
+SCAN_RAPIDO_MINUTOS = 30           # si la cola se queda corta, se busca cada media hora
+COLA_OBJETIVO = 3                  # "cola corta" = menos de estos productos esperando para publicar
+MAX_CANDIDATOS_COLA_VACIA = 60     # con la cola vacía se analizan más productos nuevos en cada búsqueda
+TOKENS_MIN_RAPIDO = 250            # si a Keepa le quedan menos tokens que esto, no se acelera la búsqueda
 CADUCA_COLA_HORAS = 12             # una oferta no publicada en 12 h se descarta
 
 # Ofertas relámpago (solo Telegram)
@@ -98,7 +103,7 @@ BUFFER_REDES = ["x"]               # redes a las que se envía: "x", "threads", 
 BUFFER_PUBLICAR = True             # False = solo anota en el registro lo que enviaría; True = lo envía de verdad
 BUFFER_MAX_DIA = 14                # máximo de posts al día por red
 BUFFER_MIN_NOTA = 70               # solo van a X los chollos con esta nota (0-100) o más; baja la cifra para enviar más
-BUFFER_MIN_DESCUENTO = 35          # solo se envían a Buffer los chollos con al menos este % (sube la cifra para enviar solo los mejores)
+BUFFER_MIN_DESCUENTO = 21          # solo se envían a Buffer los chollos con al menos este % (sube la cifra para enviar solo los mejores)
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
 # ==========================================================================
@@ -149,6 +154,7 @@ _AVISOS = set()
 SINONIMOS = {
     "Ropa": ["ropa", "moda"],
     "Zapatos y complementos": ["zapatos", "calzado", "complementos"],
+    "Muebles": ["muebles"],
 }
 
 
@@ -205,7 +211,7 @@ def actualizar_mejores(e, ahora):
     if mv.get("fecha") and minutos_desde(mv["fecha"], ahora) < MEJORES_CADA_DIAS * 24 * 60:
         return
     asins = set()
-    for nombre, cid in e["categorias"].items():
+    for nombre, cid in [(n, c) for n, c in e["categorias"].items() if n in CATEGORIAS]:
         try:
             url = "https://api.keepa.com/bestsellers?" + urllib.parse.urlencode({
                 "key": KEEPA_KEY, "domain": DOMINIO_KEEPA, "category": cid})
@@ -217,6 +223,28 @@ def actualizar_mejores(e, ahora):
     if asins:
         e["mejores"] = {"fecha": ahora.isoformat(), "asins": sorted(asins)}
         print("Más vendidos actualizados: %d productos." % len(asins))
+
+
+_TOKENS = {"n": None}
+
+
+def _anota_tokens(r):
+    n = r.get("tokensLeft")
+    if isinstance(n, int):
+        _TOKENS["n"] = n
+
+
+def intervalo_busqueda(e):
+    """Cada cuántos minutos toca buscar: más seguido si la cola está corta y quedan tokens de Keepa."""
+    tokens = e.get("tokens_keepa")
+    if len(e.get("cola") or []) < COLA_OBJETIVO and (tokens is None or tokens >= TOKENS_MIN_RAPIDO):
+        return SCAN_RAPIDO_MINUTOS
+    return SCAN_MIN_MINUTOS
+
+
+def ids_vigilados(e):
+    ids = e.get("categorias") or {}
+    return list(dict.fromkeys(ids[n] for n in CATEGORIAS if n in ids))
 
 
 def keepa_ofertas(ids_categorias, pagina=0):
@@ -240,6 +268,7 @@ def keepa_ofertas(ids_categorias, pagina=0):
     if ids_categorias:
         seleccion["includeCategories"] = list(ids_categorias)
     r = http("https://api.keepa.com/deal?" + urllib.parse.urlencode({"key": KEEPA_KEY}), seleccion)
+    _anota_tokens(r)
     lista = (r.get("deals") or {}).get("dr") or []
     print("Keepa (página %d): %d ofertas preseleccionadas (tokens restantes: %s)" % (pagina + 1, len(lista), r.get("tokensLeft")))
     return [d["asin"] for d in lista if d.get("asin")]
@@ -297,6 +326,16 @@ MARCAS_CONOCIDAS = [   # resto de tu lista de marcas prioritarias: 8 puntos
     "ravensburger", "nerf", "coleman", "decathlon", "royal canin", "purina", "pedigree",
     "philips avent", "chicco", "maxi cosi", "dodot", "samsonite", "american tourister", "eastpak",
     "travelite", "cabin max",
+    "jack jones", "guess", "lacoste", "ralph lauren", "hugo boss", "champion", "reebok", "vans", "converse",
+    "timberland", "hoka", "crocs", "birkenstock", "superdry", "pepe jeans", "wrangler", "lee", "fila",
+    "kappa", "umbro", "mizuno", "brooks", "huawei", "oppo", "realme", "oneplus", "google", "hisense",
+    "tcl", "panasonic", "jabra", "beats", "amazon", "canon", "nikon", "gopro", "dji", "siemens", "balay",
+    "aeg", "electrolux", "whirlpool", "candy", "beko", "haier", "roborock", "irobot", "eufy", "ecovacs",
+    "dreame", "shark", "miele", "bissell", "kenwood", "smeg", "nespresso", "ghd", "babyliss", "wilson",
+    "head", "babolat", "fitbit", "polar", "suunto", "bowflex", "ikea", "flexispot", "songmics", "funko",
+    "schleich", "clementoni", "educa", "bandai", "hot wheels", "barbie", "pokemon", "casio", "seiko",
+    "fossil", "citizen", "tissot", "amazfit", "oral b", "revlon", "paco rabanne", "carolina herrera",
+    "calvin klein", "hugo boss", "dior", "chanel", "yves saint laurent",
 ]
 
 
@@ -310,55 +349,104 @@ def _en_lista(marca, lista):
     return any(" " + m + " " in n for m in lista)
 
 
+# ------------------- Categorías permitidas y exclusiones --------------------
+# Dentro de estas categorías solo se admiten productos cuyo árbol de categorías (sin la raíz)
+# contenga alguna de estas palabras. Las que no aparecen aquí se admiten enteras.
+SUBTIPOS = {
+    "hogar y cocina": ["mueble", "electrodomestic", "aspirad", "robot", "cafeter", "freidora", "cocina de",
+                       "pequeno electro", "batidora", "microondas", "plancha", "ventilador", "climatiz",
+                       "purificador", "humidificador", "lavadora", "frigorific", "nevera", "lavavajillas"],
+    "belleza": ["perfum", "fragancia", "secador", "plancha", "depilad", "afeitad", "cepillo", "moldeador",
+                "rizador", "styler", "cuidado del cabello", "cuidado personal"],
+    "salud y cuidado personal": ["cepillo", "afeitad", "depilad", "maquinill", "dental", "irrigador",
+                                 "cuidado personal"],
+    "juguetes y juegos": ["juegos de mesa", "construccion", "coleccion", "figura", "lego", "pokemon", "harry potter"],
+}
+MARCAS_JUGUETES = ["lego", "playmobil", "mattel", "hasbro", "ravensburger", "nintendo", "pokemon", "funko",
+                   "schleich", "clementoni", "educa", "bandai", "hot wheels", "barbie", "disney", "fisher price"]
+PALABRAS_EXCLUIDAS = [   # si aparece en el árbol de categorías del producto, se descarta
+    "libros", "kindle", "alimentacion", "bebidas", "papeleria", "oficina y papeleria", "fundas",
+    "carcasas", "cables", "adaptadores", "termos", "botellas", "decoracion", "higiene", "merchandising",
+    "protectores de pantalla", "pilas", "bolis", "boligrafos", "accesorios para movil",
+]
+
+
+def _arbol(p):
+    return [_norm(n.get("name", "")) for n in (p.get("categoryTree") or []) if isinstance(n, dict)]
+
+
+def categoria_permitida(p):
+    """Devuelve (True, '') o (False, motivo) según las categorías autorizadas y las exclusiones."""
+    arbol = _arbol(p)
+    if not arbol:
+        return True, ""                      # Keepa no dio categorías: no se descarta por esto
+    for nodo in arbol:
+        for palabra in PALABRAS_EXCLUIDAS:
+            if palabra in nodo:
+                return False, "categoría excluida (%s)" % palabra
+    raiz = arbol[0]
+    marca = p.get("brand") or ""
+    if raiz in ("ropa", "zapatos y complementos"):
+        if not (_en_lista(marca, MARCAS_LIDER) or _en_lista(marca, MARCAS_CONOCIDAS)):
+            return False, "ropa o calzado de marca poco reconocida"
+        return True, ""
+    palabras = SUBTIPOS.get(raiz)
+    if palabras:
+        resto = arbol[1:]
+        titulo = _norm(p.get("title") or "")
+        if raiz == "juguetes y juegos" and (_en_lista(marca, MARCAS_JUGUETES) or "pokemon" in titulo
+                                             or "harry potter" in titulo or " lego " in " " + titulo + " "):
+            return True, ""
+        if not resto:
+            return True, ""                  # no sabemos el subtipo: no se descarta por esto
+        if not any(w in nodo for nodo in resto for w in palabras):
+            return False, "tipo de producto no autorizado en %s" % raiz
+    return True, ""
+
+
 def pts_descuento(d):
-    for lim, pts in ((50, 25), (40, 23), (30, 20), (25, 17), (20, 14), (15, 9), (10, 4)):
+    for lim, pts in ((60, 35), (50, 32), (40, 29), (35, 26), (30, 23), (25, 19), (21, 14)):
         if d >= lim:
             return pts
     return 0
 
 
 def pts_precio(euros):
-    if euros < 15:
-        return 5
-    if euros < 30:
-        return 14
-    if euros < 50:
-        return 17
-    if euros < 300:
-        return 20
-    if euros < 500:
-        return 18
-    if euros < 800:
-        return 15
-    if euros < 1000:
-        return 12
-    return 8
+    if euros >= 1000:
+        return 7
+    if euros >= 500:
+        return 9
+    if euros >= 100:
+        return 10
+    if euros >= 50:
+        return 9
+    if euros >= 30:
+        return 7
+    return 4
 
 
 def pts_ranking(rango, top, ventas):
     if rango and rango > 0:
-        pts = 3
-        for lim, p in ((10, 18), (50, 16), (100, 14), (500, 11), (1000, 8), (5000, 6)):
+        pts = 5                                      # tiene ranking, pero bajo
+        for lim, p in ((10, 23), (50, 21), (100, 18), (500, 14), (1000, 10), (5000, 7)):
             if rango <= lim:
                 pts = p
                 break
-        else:
-            pts = 4                                  # tiene ranking, pero bajo
     else:
-        pts = 5 if ventas else 3                     # sin ranking: se baja la prioridad, no se descarta
-    return max(pts, 14) if top else pts              # estar en los 200 más vendidos de su categoría
+        pts = 4                                      # sin ranking verificable
+    return max(pts, 16) if top else pts              # estar en los 200 más vendidos de su categoría
 
 
 def pts_marca(marca, resenas):
     if _en_lista(marca, MARCAS_LIDER):
-        return 10
+        return 20
     if _en_lista(marca, MARCAS_CONOCIDAS):
-        return 8
-    return 3 if resenas >= 1000 else 1               # no está en la lista: emergente o desconocida
+        return 17
+    return 8 if resenas >= 1000 else 2               # no está en la lista: emergente o desconocida
 
 
 def pts_valoracion(r):
-    for lim, pts in ((4.7, 5), (4.5, 4), (4.2, 3), (4.0, 2)):
+    for lim, pts in ((4.7, 10), (4.5, 9), (4.3, 7), (4.0, 5)):
         if r >= lim:
             return pts
     return 0
@@ -387,6 +475,9 @@ def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
         return None, "producto para adultos"
     if EXIGIR_MARCA and not p.get("brand"):
         return None, "producto sin marca"
+    permitida, motivo_cat = categoria_permitida(p)
+    if not permitida:
+        return None, motivo_cat
 
     # --- Historial de precio NUEVO (tipo 1) ---
     a30, a90, a180 = (_v(st, k, 1) for k in ("avg30", "avg90", "avg180"))
@@ -430,8 +521,10 @@ def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
         return None, "posible subida de precio previa"
     if a30 < ref * 0.85:
         return None, "no es una bajada reciente"
-    if not (PRECIO_MIN <= actual / 100 <= PRECIO_MAX):
-        return None, "fuera de rango de precio"
+    if not (PRECIO_MIN < actual / 100 <= PRECIO_MAX):
+        return None, "fuera de rango de precio (hay que superar %d €)" % PRECIO_MIN
+    if descuento > DESCUENTO_SOSPECHOSO:
+        return None, "descuento sospechoso (más de %d %%)" % DESCUENTO_SOSPECHOSO
 
     # --- Producto real y valorado ---
     rating = _v(st, "current", 16) / 10
@@ -474,7 +567,7 @@ def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
         "marca": pts_marca(p.get("brand") or "", resenas),
         "valoracion": pts_valoracion(rating),
     }
-    score = round(sum(puntos.values()) * 100 / 80, 1)     # el máximo posible es 80: se pasa a escala 0-100
+    score = float(sum(puntos.values()))                  # máximo 100
     if descuento_min is None and score < PUNTUACION_MIN:
         return None, "puntuación baja (menos de %d)" % PUNTUACION_MIN
     return {
@@ -483,7 +576,9 @@ def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
         "descuento": descuento, "rating": rating, "resenas": resenas, "ventas": ventas,
         "tendencia": round(tendencia, 2), "top": top, "vendedor": vendedor, "minimo90": minimo90,
         "score": score, "puntos": puntos, "categoria": categoria_principal(p),
+        "confianza": 3 if vendedor == "Amazon" else (2 if _norm(p.get("brand") or "") and _norm(p.get("brand") or "") in _norm(vendedor) else 1),
         "rango": rango if rango and rango > 0 else None, "precio": round(actual / 100, 2),
+        "precio_antes": round(ref / 100, 2),
     }, None
 
 
@@ -549,6 +644,28 @@ def _corto(texto, n=90):
     return texto[:n].rsplit(" ", 1)[0] + "…"
 
 
+def euros(x):
+    """1299.9 -> '1.299,90 €' (formato español)."""
+    t = "{:,.2f}".format(x).replace(",", "X").replace(".", ",").replace("X", ".")
+    return t + " €"
+
+
+def precio_antes(o):
+    if o.get("precio_antes"):
+        return o["precio_antes"]
+    return round(o["precio"] / (1 - o["descuento"] / 100), 2)
+
+
+EMOJI_TITULAR = {"¡¡MEGA REBAJA!!": "💥", "¡¡DESCUENTAZO!!": "🔥", "¡¡OFERTÓN!!": "🚨",
+                 "¡¡CHOLLAZO!!": "🔥", "¡¡SUPEROFERTA!!": "💥", "¡¡OFERTA RELÁMPAGO!!": "⚡"}
+
+
+def titular_emoji(palabra):
+    """La palabra del titular entre DOS emojis (el mismo a cada lado) y nada más."""
+    e = EMOJI_TITULAR.get(palabra, "🔥")
+    return "%s %s %s" % (e, palabra, e)
+
+
 def construir_post(o):
     link = "https://www.amazon.es/dp/%s?tag=%s" % (o["asin"], TAG)
     var = sum(ord(ch) for ch in o["asin"])            # variedad estable por producto
@@ -559,16 +676,15 @@ def construir_post(o):
     else:
         titular = TITULARES_NORMALES[var % len(TITULARES_NORMALES)]
     lineas = [
-        "🚨🔥 <b>%s</b> 🔥🚨" % titular,
+        "<b>%s</b>" % titular_emoji(titular),
         "",
         "<b>%s</b>" % html.escape(_corto(o["titulo"])),
     ]
     gancho = generar_gancho(o) if USAR_IA else None
     if gancho:
         lineas += ["", "<i>%s</i>" % html.escape(gancho)]
-    lineas += ["", "💥 <b>¡¡ -%d%% DE DESCUENTO !!</b> 💥" % o["descuento"]]
-    if o.get("minimo90"):
-        lineas.append("📉 Precio mínimo de los últimos 90 días")
+    lineas += ["", "❌ Antes: <s>%s</s>" % euros(precio_antes(o)),
+               "✅ Ahora: <b>%s</b> (-%d%%)" % (euros(o["precio"]), o["descuento"])]
     lineas += ["", "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"])]
     if o.get("ventas"):
         lineas.append("🛒 %d+ compras el último mes" % o["ventas"])
@@ -629,7 +745,7 @@ def escanear(e, ahora):
     rechazados = e.setdefault("rechazados", {})
     for a in [a for a, f in rechazados.items() if minutos_desde(f, ahora) >= RECORDAR_RECHAZADOS_HORAS * 60]:
         del rechazados[a]                       # ya pasó el tiempo: se vuelve a poder analizar
-    ids_cat = list(dict.fromkeys((e.get("categorias") or {}).values()))
+    ids_cat = ids_vigilados(e)
     candidatos, omitidos = [], 0
     for pagina in range(PAGINAS_MAX):
         try:
@@ -648,9 +764,10 @@ def escanear(e, ahora):
                 omitidos += 1
                 continue
             candidatos.append(a)
-        if len(candidatos) >= MAX_CANDIDATOS:
+        if len(candidatos) >= (MAX_CANDIDATOS_COLA_VACIA if not e["cola"] else MAX_CANDIDATOS):
             break
-    candidatos = candidatos[:MAX_CANDIDATOS]
+    limite = MAX_CANDIDATOS_COLA_VACIA if not e["cola"] else MAX_CANDIDATOS
+    candidatos = candidatos[:limite]
     if omitidos:
         print("Se omiten %d productos ya rechazados en las últimas %d horas." % (omitidos, RECORDAR_RECHAZADOS_HORAS))
     nuevas, motivos = [], Counter()
@@ -667,10 +784,7 @@ def escanear(e, ahora):
                 rechazados[p["asin"]] = ahora.isoformat()
     e["cola"].extend(nuevas)
     e["ultimo_scan"] = ahora.isoformat()
-    if nuevas:
-        e["intervalo_scan_min"] = SCAN_MIN_MINUTOS
-    else:  # sin ofertas: buscar cada vez más espaciado
-        e["intervalo_scan_min"] = min(int(e["intervalo_scan_min"] * 1.5), SCAN_MAX_MINUTOS)
+    e["intervalo_scan_min"] = intervalo_busqueda(e)
     print("Búsqueda: %d analizados, %d aprobados. Próxima en ~%d min."
           % (len(candidatos), len(nuevas), e["intervalo_scan_min"]))
     for m, n in motivos.most_common():
@@ -722,6 +836,7 @@ def keepa_ofertas_flash(ids_categorias, pagina=0):
         seleccion["includeCategories"] = list(ids_categorias)
     r = http("https://api.keepa.com/deal?" + urllib.parse.urlencode({"key": KEEPA_KEY}), seleccion)
     lista = (r.get("deals") or {}).get("dr") or []
+    _anota_tokens(r)
     print("Keepa flash (página %d): %d ofertas recientes (tokens restantes: %s)"
           % (pagina + 1, len(lista), r.get("tokensLeft")))
     return lista
@@ -737,7 +852,7 @@ def escanear_flash(e, ahora, forzar=False):
     for a in [a for a, f in vistos.items() if minutos_desde(f, ahora) >= 24 * 60]:
         del vistos[a]
     ya = set(e["publicados"]) | {o["asin"] for o in cola}
-    ids_cat = list(dict.fromkeys((e.get("categorias") or {}).values()))
+    ids_cat = ids_vigilados(e)
     ahora_ts = ahora.timestamp()
     revisadas = relampago = 0
     cands, muestra = {}, None
@@ -805,11 +920,12 @@ def construir_post_flash(o, ahora):
     fin_local = datetime.fromtimestamp(o["fin"], ZONA)
     dia = "hoy" if fin_local.date() == ahora.astimezone(ZONA).date() else "mañana"
     lineas = [
-        "⚡🚨 <b>¡¡OFERTA RELÁMPAGO!!</b> 🚨⚡",
+        "<b>%s</b>" % titular_emoji("¡¡OFERTA RELÁMPAGO!!"),
         "",
         "<b>%s</b>" % html.escape(_corto(o["titulo"])),
         "",
-        "💥 <b>¡¡ -%d%% DE DESCUENTO !!</b> 💥" % o["descuento"],
+        "❌ Antes: <s>%s</s>" % euros(precio_antes(o)),
+        "✅ Ahora: <b>%s</b> (-%d%%)" % (euros(o["precio"]), o["descuento"]),
         "",
         "⏳ <b>¡SOLO QUEDAN %s!</b>" % texto_quedan,
         "🕒 Termina %s a las %s" % (dia, fin_local.strftime("%H:%M")),
@@ -951,8 +1067,10 @@ def texto_red(o, red):
         titulo = _corto(o["titulo"], 70)
         while True:
             cuerpo = "\n".join([
-                "🚨 %s -%d%%" % (_titular_plano(o), o["descuento"]),
+                titular_emoji(_titular_plano(o)),
                 titulo,
+                "❌ Antes: %s" % euros(precio_antes(o)),
+                "✅ Ahora: %s (-%d%%)" % (euros(o["precio"]), o["descuento"]),
                 "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
                 "⏳ ¡Rápido, hasta agotar existencias!",
                 "👉 " + link,
@@ -962,11 +1080,13 @@ def texto_red(o, red):
                 return cuerpo
             titulo = _corto(titulo, len(titulo) - 10)
     return "\n".join([                  # Threads, Facebook, Bluesky...: algo más largo
-        "🚨🔥 %s 🔥🚨" % _titular_plano(o),
+        titular_emoji(_titular_plano(o)),
         "",
         _corto(o["titulo"], 90),
         "",
-        "💥 ¡¡ -%d%% DE DESCUENTO !! 💥" % o["descuento"],
+        "❌ Antes: %s" % euros(precio_antes(o)),
+        "✅ Ahora: %s (-%d%%)" % (euros(o["precio"]), o["descuento"]),
+        "",
         "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
         "🏪 Vendido por %s" % o["vendedor"],
         "",
@@ -1032,7 +1152,8 @@ def ordenar_cola(cola, e):
             s = s - ROT_PENAL * recientes.count(c) + (ROT_BONUS_NUEVA if c not in recientes else 0)
             bloqueada = len(ultimas2) == 2 and ultimas2[0] == ultimas2[1] == c
         rango = x.get("rango") or 10 ** 9
-        return (not bloqueada, s, -rango, x["descuento"], (x.get("puntos") or {}).get("marca", 0))
+        return (not bloqueada, s, x["descuento"], -rango, (x.get("puntos") or {}).get("marca", 0),
+                x.get("confianza", 1), -x.get("precio", 0))
     cola.sort(key=clave, reverse=True)
 
 
@@ -1131,7 +1252,7 @@ def main():
         hora = ahora.astimezone(ZONA).hour
         de_dia = BUSQUEDA_INICIO <= hora < BUSQUEDA_FIN   # fuera de este horario no se busca
         toca = forzar or (de_dia and (not e["ultimo_scan"]
-                or minutos_desde(e["ultimo_scan"], ahora) >= e["intervalo_scan_min"] - 10))
+                or minutos_desde(e["ultimo_scan"], ahora) >= intervalo_busqueda(e) - 10))
         if toca:
             try:
                 escanear(e, ahora)
@@ -1152,6 +1273,8 @@ def main():
             print("ERROR en ofertas flash:", err)
         publicar(e, ahora, prueba)
     finally:
+        if _TOKENS["n"] is not None:
+            e["tokens_keepa"] = _TOKENS["n"]
         guardar(e)
 
 
