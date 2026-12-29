@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0CX8MQF7R",
-   "titulo": "Amazon Kindle Colorsoft (modelo de 2024), 16 GB, Negro",
-   "imagen": "",
-   "marca": "Amazon",
-   "descuento": 32,
-   "rating": 4.6,
-   "resenas": 3319,
-   "ventas": 2000,
-   "tendencia": 1.4,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 80.0,
-   "puntos": {
-    "descuento": 23,
-    "precio": 10,
-    "ranking": 21,
-    "marca": 17,
-    "valoracion": 9
-   },
-   "categoria": "Electrónica",
-   "confianza": 3,
-   "rango": 15,
-   "precio": 164.0,
-   "precio_antes": 241.5,
-   "añadido": "2026-12-29T19:57:40.540689+00:00"
-  },
-  {
    "asin": "B0CK3FH8H8",
    "titulo": "Skechers Go Walk Flex Grand Entry, Zapatillas Mujer, Azul, 43 EU",
    "imagen": "",
@@ -602,14 +574,15 @@
   "B095HWF6R9": "2026-12-29T17:15:21.356327+00:00",
   "B0CRZ1SX24": "2026-12-29T18:07:16.753609+00:00",
   "B0H3T94GJB": "2026-12-29T19:01:57.639642+00:00",
-  "B0DP1HDP4W": "2026-12-29T19:57:40.540689+00:00"
+  "B0DP1HDP4W": "2026-12-29T19:57:40.540689+00:00",
+  "B0CX8MQF7R": "2026-12-29T20:39:35.988950+00:00"
  },
  "ultimo_scan": "2026-12-29T19:57:40.540689+00:00",
- "ultimo_post": "2026-12-29T19:57:40.540689+00:00",
+ "ultimo_post": "2026-12-29T20:39:35.988950+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 12,
+  "n": 13,
   "marcas": [
    "Levi's",
    "Skechers",
@@ -622,10 +595,11 @@
    "Helly Hansen",
    "Super Sparrow",
    "Vielit",
-   "Oral-B"
+   "Oral-B",
+   "Amazon"
   ],
   "buffer": {
-   "x": 7
+   "x": 8
   }
  },
  "categorias": {
@@ -3122,7 +3096,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-29T19:57:40.540689+00:00",
+ "flash_ultimo_scan": "2026-12-29T20:39:35.988950+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -3133,7 +3107,8 @@
   "Moda",
   "Hogar y cocina",
   "Hogar y cocina",
-  "Salud y cuidado personal"
+  "Salud y cuidado personal",
+  "Electrónica"
  ],
- "tokens_keepa": 1012
+ "tokens_keepa": 1190
 }
