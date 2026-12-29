@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B0CX8MQF7R",
+   "titulo": "Amazon Kindle Colorsoft (modelo de 2024), 16 GB, Negro",
+   "imagen": "",
+   "marca": "Amazon",
+   "descuento": 32,
+   "rating": 4.6,
+   "resenas": 3319,
+   "ventas": 2000,
+   "tendencia": 1.4,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 80.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 10,
+    "ranking": 21,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Electrónica",
+   "confianza": 3,
+   "rango": 15,
+   "precio": 164.0,
+   "precio_antes": 241.5,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
+  },
+  {
    "asin": "B0CK3FH8H8",
    "titulo": "Skechers Go Walk Flex Grand Entry, Zapatillas Mujer, Azul, 43 EU",
    "imagen": "",
@@ -79,30 +107,60 @@
    "añadido": "2026-12-29T16:15:58.756833+00:00"
   },
   {
-   "asin": "B0G352HNP6",
-   "titulo": "502 Taper Rainy Afternoon",
+   "asin": "B083JKPCFB",
+   "titulo": "Kérastase Genesis Sérum Anti-chute Tratamiento Anticaída Profesional 90ml",
    "imagen": "",
-   "marca": "Levi's",
-   "descuento": 37,
-   "rating": 4.3,
-   "resenas": 7648,
-   "ventas": null,
-   "tendencia": 0.66,
+   "marca": "KÉRASTASE",
+   "descuento": 29,
+   "rating": 4.5,
+   "resenas": 13272,
+   "ventas": 7000,
+   "tendencia": 1.52,
    "top": false,
    "vendedor": "Amazon",
    "minimo90": true,
-   "score": 76.2,
+   "score": 61.0,
    "puntos": {
-    "descuento": 20,
-    "precio": 17,
-    "ranking": 11,
-    "marca": 10,
-    "valoracion": 3
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 8,
+    "valoracion": 9
    },
-   "categoria": "Moda",
-   "rango": 122,
-   "precio": 40.83,
-   "añadido": "2026-12-29T19:01:57.639642+00:00"
+   "categoria": "Belleza",
+   "confianza": 3,
+   "rango": 21,
+   "precio": 27.95,
+   "precio_antes": 39.35,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
+  },
+  {
+   "asin": "B0F38FCHD2",
+   "titulo": "Garmin Vívoactive 6, Smartwatch con GPS, Blanco",
+   "imagen": "",
+   "marca": "Garmin",
+   "descuento": 21,
+   "rating": 4.4,
+   "resenas": 4359,
+   "ventas": 400,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 72.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 10,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Electrónica",
+   "confianza": 3,
+   "rango": 38,
+   "precio": 201.19,
+   "precio_antes": 254.18,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
   },
   {
    "asin": "B0FTZ6DPL7",
@@ -129,6 +187,32 @@
    "rango": 427,
    "precio": 15.99,
    "añadido": "2026-12-29T18:07:16.753609+00:00"
+  },
+  {
+   "asin": "B0G352HNP6",
+   "titulo": "502 Taper Rainy Afternoon",
+   "imagen": "",
+   "marca": "Levi's",
+   "descuento": 37,
+   "rating": 4.3,
+   "resenas": 7648,
+   "ventas": null,
+   "tendencia": 0.66,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 76.2,
+   "puntos": {
+    "descuento": 20,
+    "precio": 17,
+    "ranking": 11,
+    "marca": 10,
+    "valoracion": 3
+   },
+   "categoria": "Moda",
+   "rango": 122,
+   "precio": 40.83,
+   "añadido": "2026-12-29T19:01:57.639642+00:00"
   },
   {
    "asin": "B0FT3ZPNT6",
@@ -209,32 +293,6 @@
    "añadido": "2026-12-29T14:27:08.739840+00:00"
   },
   {
-   "asin": "B08LR6LQ91",
-   "titulo": "Skechers Flex Appeal 4.0 Brilliant View Regular, Zapatillas Mujer, Black Mesh Trim, 37 EU",
-   "imagen": "",
-   "marca": "Skechers",
-   "descuento": 35,
-   "rating": 4.6,
-   "resenas": 15764,
-   "ventas": null,
-   "tendencia": 1.93,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 75.0,
-   "puntos": {
-    "descuento": 20,
-    "precio": 17,
-    "ranking": 11,
-    "marca": 8,
-    "valoracion": 4
-   },
-   "categoria": "Moda",
-   "rango": 356,
-   "precio": 40.95,
-   "añadido": "2026-12-29T19:01:57.639642+00:00"
-  },
-  {
    "asin": "B0CSGBG8TL",
    "titulo": "Skechers Mujer Bobs Squad Chaos IN Color Zapatillas, Sage Mesh, 37 EU",
    "imagen": "",
@@ -259,6 +317,32 @@
    "rango": 432,
    "precio": 46.95,
    "añadido": "2026-12-29T16:15:58.756833+00:00"
+  },
+  {
+   "asin": "B08LR6LQ91",
+   "titulo": "Skechers Flex Appeal 4.0 Brilliant View Regular, Zapatillas Mujer, Black Mesh Trim, 37 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 35,
+   "rating": 4.6,
+   "resenas": 15764,
+   "ventas": null,
+   "tendencia": 1.93,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 75.0,
+   "puntos": {
+    "descuento": 20,
+    "precio": 17,
+    "ranking": 11,
+    "marca": 8,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 356,
+   "precio": 40.95,
+   "añadido": "2026-12-29T19:01:57.639642+00:00"
   },
   {
    "asin": "B0DJM9T2RJ",
@@ -313,32 +397,6 @@
    "añadido": "2026-12-29T14:27:08.739840+00:00"
   },
   {
-   "asin": "B0F54VJPRV",
-   "titulo": "adidas Hombre Workout Essentials Base Shirt, Pure Ruby, S",
-   "imagen": "",
-   "marca": "adidas",
-   "descuento": 35,
-   "rating": 4.4,
-   "resenas": 389,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 72.5,
-   "puntos": {
-    "descuento": 20,
-    "precio": 14,
-    "ranking": 11,
-    "marca": 10,
-    "valoracion": 3
-   },
-   "categoria": "Moda",
-   "rango": 427,
-   "precio": 17.99,
-   "añadido": "2026-12-29T17:15:21.356327+00:00"
-  },
-  {
    "asin": "B0GJFTXK89",
    "titulo": "314 Shaping Straight We Have Arrived",
    "imagen": "",
@@ -365,6 +423,32 @@
    "añadido": "2026-12-29T15:19:45.071662+00:00"
   },
   {
+   "asin": "B0F54VJPRV",
+   "titulo": "adidas Hombre Workout Essentials Base Shirt, Pure Ruby, S",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 35,
+   "rating": 4.4,
+   "resenas": 389,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 72.5,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 10,
+    "valoracion": 3
+   },
+   "categoria": "Moda",
+   "rango": 427,
+   "precio": 17.99,
+   "añadido": "2026-12-29T17:15:21.356327+00:00"
+  },
+  {
    "asin": "B00HX19JMO",
    "titulo": "Brennenstuhl Premium-Line regleta de enchufes 8 Tomas, 5m",
    "imagen": "",
@@ -389,6 +473,90 @@
    "rango": 393,
    "precio": 15.97,
    "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B07D3Z1S7H",
+   "titulo": "Juego de Mesa Trivial Pursuit Edición Familiar, Juego de Preguntas para Noche de Juegos en Familia, Juegos de Mesa a Partir de 8 Años",
+   "imagen": "",
+   "marca": "Hasbro Gaming",
+   "descuento": 21,
+   "rating": 4.7,
+   "resenas": 2594,
+   "ventas": 3000,
+   "tendencia": 3.0,
+   "top": true,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 66.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 17,
+    "valoracion": 10
+   },
+   "categoria": "Juguetes y juegos",
+   "confianza": 3,
+   "rango": 27,
+   "precio": 26.49,
+   "precio_antes": 33.66,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
+  },
+  {
+   "asin": "B0FWKVFC2M",
+   "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Dark Blue/FTWR White/Bright Royal, 38 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.6,
+   "resenas": 2048,
+   "ventas": null,
+   "tendencia": 1.39,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 18,
+   "precio": 26.75,
+   "precio_antes": 33.95,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
+  },
+  {
+   "asin": "B0GGHKXWS7",
+   "titulo": "Calvin Klein Calzoncillos bóxer Hombre Pack de 3 Trunks Ropa Interior, Verde (Black W Blue Nights Wb/ Black W Ash), L",
+   "imagen": "",
+   "marca": "Calvin Klein",
+   "descuento": 24,
+   "rating": 4.4,
+   "resenas": 66335,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 65.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 23,
+    "marca": 17,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 1,
+   "precio": 29.35,
+   "precio_antes": 38.53,
+   "añadido": "2026-12-29T19:57:40.540689+00:00"
   },
   {
    "asin": "B07NJ9GH51",
@@ -433,14 +601,15 @@
   "B0G2N9K1KV": "2026-12-29T16:15:58.756833+00:00",
   "B095HWF6R9": "2026-12-29T17:15:21.356327+00:00",
   "B0CRZ1SX24": "2026-12-29T18:07:16.753609+00:00",
-  "B0H3T94GJB": "2026-12-29T19:01:57.639642+00:00"
+  "B0H3T94GJB": "2026-12-29T19:01:57.639642+00:00",
+  "B0DP1HDP4W": "2026-12-29T19:57:40.540689+00:00"
  },
- "ultimo_scan": "2026-12-29T19:01:57.639642+00:00",
- "ultimo_post": "2026-12-29T19:01:57.639642+00:00",
+ "ultimo_scan": "2026-12-29T19:57:40.540689+00:00",
+ "ultimo_post": "2026-12-29T19:57:40.540689+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 11,
+  "n": 12,
   "marcas": [
    "Levi's",
    "Skechers",
@@ -452,10 +621,11 @@
    "Furby",
    "Helly Hansen",
    "Super Sparrow",
-   "Vielit"
+   "Vielit",
+   "Oral-B"
   ],
   "buffer": {
-   "x": 6
+   "x": 7
   }
  },
  "categorias": {
@@ -2682,46 +2852,11 @@
   "Zapatos y complementos"
  ],
  "sin_categoria_2": [
-  "Zapatos y complementos"
+  "Zapatos y complementos",
+  "Relojes",
+  "Muebles"
  ],
  "rechazados": {
-  "B0B9BPD94Z": "2026-12-29T13:31:51.991918+00:00",
-  "B0G1LKHWQK": "2026-12-29T13:31:51.991918+00:00",
-  "B0HVZWZB4B": "2026-12-29T13:31:51.991918+00:00",
-  "B0HL8YTVJ2": "2026-12-29T13:31:51.991918+00:00",
-  "B0GSGSNLYF": "2026-12-29T13:31:51.991918+00:00",
-  "B0BK99HCLB": "2026-12-29T13:31:51.991918+00:00",
-  "B095HY4L8L": "2026-12-29T13:31:51.991918+00:00",
-  "B0FKTLNW5J": "2026-12-29T13:31:51.991918+00:00",
-  "B0D235PD8W": "2026-12-29T13:31:51.991918+00:00",
-  "B0BBGBHS6J": "2026-12-29T13:31:51.991918+00:00",
-  "B01N10H1IY": "2026-12-29T13:31:51.991918+00:00",
-  "B0G25MSG76": "2026-12-29T13:31:51.991918+00:00",
-  "B0HNNQ7DRR": "2026-12-29T13:31:51.991918+00:00",
-  "B07NS6YXDT": "2026-12-29T13:31:51.991918+00:00",
-  "B0HJH125WX": "2026-12-29T13:31:51.991918+00:00",
-  "B0BLCPMNNM": "2026-12-29T13:31:51.991918+00:00",
-  "B0HKSVLGHP": "2026-12-29T13:31:51.991918+00:00",
-  "B0063K4TD0": "2026-12-29T13:31:51.991918+00:00",
-  "B0HRTS1F88": "2026-12-29T13:31:51.991918+00:00",
-  "B0F4RLWQSM": "2026-12-29T13:31:51.991918+00:00",
-  "B0G594B19V": "2026-12-29T13:31:51.991918+00:00",
-  "B0FT6T9MY2": "2026-12-29T13:31:51.991918+00:00",
-  "B0HJPK9SZG": "2026-12-29T13:31:51.991918+00:00",
-  "B0D8PSWS6F": "2026-12-29T13:31:51.991918+00:00",
-  "B0HPKG4FLN": "2026-12-29T13:31:51.991918+00:00",
-  "B0HJ5P7BFX": "2026-12-29T13:31:51.991918+00:00",
-  "B0CLT2C4JS": "2026-12-29T13:31:51.991918+00:00",
-  "B0124UD2OO": "2026-12-29T13:31:51.991918+00:00",
-  "B0HKN11F4D": "2026-12-29T13:31:51.991918+00:00",
-  "B0H87TH48C": "2026-12-29T13:31:51.991918+00:00",
-  "B0F6WYVPD8": "2026-12-29T13:31:51.991918+00:00",
-  "B0HMHNLF2M": "2026-12-29T13:31:51.991918+00:00",
-  "B0FSTCK68Q": "2026-12-29T13:31:51.991918+00:00",
-  "B08Q6C4KR5": "2026-12-29T13:31:51.991918+00:00",
-  "B0BSNX9TBP": "2026-12-29T13:31:51.991918+00:00",
-  "B08L3R1LTP": "2026-12-29T13:31:51.991918+00:00",
-  "B0084AXLIQ": "2026-12-29T13:31:51.991918+00:00",
   "B0CB22NJL4": "2026-12-29T14:27:08.739840+00:00",
   "B0HMD1R6T7": "2026-12-29T14:27:08.739840+00:00",
   "B0HJR43MNG": "2026-12-29T14:27:08.739840+00:00",
@@ -2941,7 +3076,40 @@
   "B0GZ4G8JL9": "2026-12-29T19:01:57.639642+00:00",
   "B0H7WQS33C": "2026-12-29T19:01:57.639642+00:00",
   "B0F2FDBCJ2": "2026-12-29T19:01:57.639642+00:00",
-  "B0HD7KG7L3": "2026-12-29T19:01:57.639642+00:00"
+  "B0HD7KG7L3": "2026-12-29T19:01:57.639642+00:00",
+  "B0HCVDHGC7": "2026-12-29T19:57:40.540689+00:00",
+  "B07FF2CNZ1": "2026-12-29T19:57:40.540689+00:00",
+  "B0DNHSYFXP": "2026-12-29T19:57:40.540689+00:00",
+  "B0GZHTTP3W": "2026-12-29T19:57:40.540689+00:00",
+  "B0CB23YZN2": "2026-12-29T19:57:40.540689+00:00",
+  "B0DKLVWZPF": "2026-12-29T19:57:40.540689+00:00",
+  "B0DTQWYZFF": "2026-12-29T19:57:40.540689+00:00",
+  "B0CL7DVJBM": "2026-12-29T19:57:40.540689+00:00",
+  "B09B2R276Z": "2026-12-29T19:57:40.540689+00:00",
+  "B09HXY3Y6G": "2026-12-29T19:57:40.540689+00:00",
+  "B0FTZK31MY": "2026-12-29T19:57:40.540689+00:00",
+  "B0GMK3F8B6": "2026-12-29T19:57:40.540689+00:00",
+  "B0BTDKMV1M": "2026-12-29T19:57:40.540689+00:00",
+  "B0DL7MS8FB": "2026-12-29T19:57:40.540689+00:00",
+  "B0BGJ84G29": "2026-12-29T19:57:40.540689+00:00",
+  "B0CJFTJ8LR": "2026-12-29T19:57:40.540689+00:00",
+  "B0CLZ3KL9V": "2026-12-29T19:57:40.540689+00:00",
+  "B0GVG59DQJ": "2026-12-29T19:57:40.540689+00:00",
+  "B0F2FRZXZR": "2026-12-29T19:57:40.540689+00:00",
+  "B0BW7TMKYM": "2026-12-29T19:57:40.540689+00:00",
+  "B0G356T8S4": "2026-12-29T19:57:40.540689+00:00",
+  "B0GFYDJ6R7": "2026-12-29T19:57:40.540689+00:00",
+  "B0FN3S5126": "2026-12-29T19:57:40.540689+00:00",
+  "B0G355HQY8": "2026-12-29T19:57:40.540689+00:00",
+  "B0HWJDGR83": "2026-12-29T19:57:40.540689+00:00",
+  "B0DQ9L728F": "2026-12-29T19:57:40.540689+00:00",
+  "B0CWB6N2WM": "2026-12-29T19:57:40.540689+00:00",
+  "B0F5FLXDXB": "2026-12-29T19:57:40.540689+00:00",
+  "B0F2FF7C86": "2026-12-29T19:57:40.540689+00:00",
+  "B0C7XHY6YS": "2026-12-29T19:57:40.540689+00:00",
+  "B0HG7ZL51Q": "2026-12-29T19:57:40.540689+00:00",
+  "B0FG2RNTX6": "2026-12-29T19:57:40.540689+00:00",
+  "B0DCK5THZL": "2026-12-29T19:57:40.540689+00:00"
  },
  "buffer": {
   "canales": {
@@ -2954,7 +3122,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-29T19:01:57.639642+00:00",
+ "flash_ultimo_scan": "2026-12-29T19:57:40.540689+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2964,6 +3132,8 @@
   "Juguetes y juegos",
   "Moda",
   "Hogar y cocina",
-  "Hogar y cocina"
- ]
+  "Hogar y cocina",
+  "Salud y cuidado personal"
+ ],
+ "tokens_keepa": 1012
 }
