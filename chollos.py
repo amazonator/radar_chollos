@@ -73,6 +73,16 @@ BUSQUEDA_INICIO, BUSQUEDA_FIN = 9, 23   # se busca de 9:00 a 23:00 (hora de Madr
 SCAN_MIN_MINUTOS = 60              # se busca cada hora
 SCAN_MAX_MINUTOS = 60              # sin espaciado: se busca cada hora aunque no haya ofertas
 CADUCA_COLA_HORAS = 12             # una oferta no publicada en 12 h se descarta
+
+# Ofertas relámpago (solo Telegram)
+FLASH_PUBLICAR = False             # False = solo las anota en el registro; True = las publica de verdad
+FLASH_DESCUENTO_MIN = 30           # % mínimo de bajada para una oferta relámpago
+FLASH_MAX_DIA = 5                  # máximo de relámpagas publicadas al día
+FLASH_MIN_RESTANTE_MIN = 30        # solo se publican si les quedan al menos estos minutos
+FLASH_MIN_ENTRE_POSTS_MIN = 10     # separación mínima entre relámpagas (no cuentan los 45 min de las normales)
+FLASH_SCAN_MINUTOS = 30            # cada cuánto se buscan relámpagas
+FLASH_PAGINAS = 2                  # páginas de Keepa (150 ofertas cada una) que se miran por búsqueda
+FLASH_MAX_CANDIDATOS = 30          # relámpagas nuevas que se analizan por búsqueda
 USAR_IA = False                    # True = una frase extra escrita por IA (necesita ANTHROPIC_API_KEY)
 MODELO_IA = os.environ.get("MODELO_IA", "claude-haiku-5-5")
 # ==========================================================================
@@ -254,7 +264,7 @@ def serie_diaria(csv, dias=90):
     return serie
 
 
-def evaluar(p, vendedores, mejores=frozenset()):
+def evaluar(p, vendedores, mejores=frozenset(), descuento_min=None):
     """Aplica todos los filtros. Devuelve (oferta, None) o (None, motivo_de_rechazo)."""
     st = p.get("stats") or {}
     if not st:
@@ -300,7 +310,7 @@ def evaluar(p, vendedores, mejores=frozenset()):
     # --- Bajada real: contra la referencia MÁS BAJA (evita precios inflados) ---
     ref = min(a90, a180, mediana or a90)
     descuento = round((1 - actual / ref) * 100)
-    if descuento < DESCUENTO_MIN:
+    if descuento < (DESCUENTO_MIN if descuento_min is None else descuento_min):
         return None, "descuento insuficiente"
     if a30 > ref * 1.2:
         return None, "posible subida de precio previa"
@@ -548,6 +558,203 @@ def escanear(e, ahora):
             o["asin"], o["descuento"], o["ventas"], o["tendencia"], " TOP" if o["top"] else "", o["titulo"][:50]))
 
 
+# ------------------------------ Ofertas relámpago -------------------------
+def _ts_keepa(minutos):
+    """Minutos de Keepa -> segundos Unix."""
+    return (minutos + KEEPA_EPOCH_MIN) * 60
+
+
+def _reclamado(d):
+    """% de unidades ya reclamadas de una oferta relámpago, si Keepa lo envía (si no, None)."""
+    for fuente in (d, d.get("dealDetails"), d.get("lightningDeal")):
+        if isinstance(fuente, dict):
+            v = fuente.get("percentClaimed")
+            if isinstance(v, (int, float)) and 0 <= v <= 100:
+                return int(v)
+    return None
+
+
+def keepa_ofertas_flash(ids_categorias, pagina=0):
+    """Ofertas recientes (últimas 24 h) con bajada mínima; luego nos quedamos con las relámpago."""
+    seleccion = {
+        "page": pagina,
+        "domainId": DOMINIO_KEEPA,
+        "priceTypes": [1],
+        "deltaPercentRange": [FLASH_DESCUENTO_MIN, 100],
+        "currentRange": [PRECIO_MIN * 100, PRECIO_MAX * 100],
+        "salesRankRange": [1, RANGO_VENTAS_MAX],
+        "minRating": int(RATING_MIN * 10),
+        "dateRange": 0,                                      # últimas 24 horas
+        "sortType": 1,                                       # lo más reciente primero
+        "isRangeEnabled": True,
+        "isFilterEnabled": True,
+        "hasReviews": True,
+        "filterErotic": True,
+        "singleVariation": True,
+    }
+    if ids_categorias:
+        seleccion["includeCategories"] = list(ids_categorias)
+    r = http("https://api.keepa.com/deal?" + urllib.parse.urlencode({"key": KEEPA_KEY}), seleccion)
+    lista = (r.get("deals") or {}).get("dr") or []
+    print("Keepa flash (página %d): %d ofertas recientes (tokens restantes: %s)"
+          % (pagina + 1, len(lista), r.get("tokensLeft")))
+    return lista
+
+
+def escanear_flash(e, ahora, forzar=False):
+    ult = e.get("flash_ultimo_scan")
+    if not forzar and ult and minutos_desde(ult, ahora) < FLASH_SCAN_MINUTOS - 10:
+        return
+    e["flash_ultimo_scan"] = ahora.isoformat()
+    cola = e.setdefault("flash_cola", [])
+    vistos = e.setdefault("flash_vistos", {})
+    for a in [a for a, f in vistos.items() if minutos_desde(f, ahora) >= 24 * 60]:
+        del vistos[a]
+    ya = set(e["publicados"]) | {o["asin"] for o in cola}
+    ids_cat = list(dict.fromkeys((e.get("categorias") or {}).values()))
+    ahora_ts = ahora.timestamp()
+    revisadas = relampago = 0
+    cands, muestra = {}, None
+    for pagina in range(FLASH_PAGINAS):
+        try:
+            lista = keepa_ofertas_flash(ids_cat, pagina)
+        except Exception as err:
+            if pagina == 0:
+                raise
+            print("No pude pedir más páginas de ofertas flash:", err)
+            break
+        if not lista:
+            break
+        for d in lista:
+            if not isinstance(d, dict) or not d.get("asin"):
+                continue
+            revisadas += 1
+            fin = d.get("lightningEnd") or 0
+            if fin <= 0:
+                continue                                     # no es una oferta relámpago
+            relampago += 1
+            if muestra is None:
+                muestra = sorted(d.keys())
+            if (_ts_keepa(fin) - ahora_ts) / 60 < FLASH_MIN_RESTANTE_MIN:
+                continue                                     # le queda muy poco tiempo
+            a = d["asin"]
+            if a in ya or a in vistos or a in cands:
+                continue
+            cands[a] = {"fin": _ts_keepa(fin), "reclamado": _reclamado(d)}
+        if len(lista) < 150:
+            break
+    print("Flash: %d ofertas revisadas, %d son relámpago, %d nuevas con tiempo suficiente."
+          % (revisadas, relampago, len(cands)))
+    if muestra:
+        print("   campos que envía Keepa en una relámpago: %s" % ", ".join(muestra))
+    if not cands:
+        return
+    lote = list(cands)[:FLASH_MAX_CANDIDATOS]
+    for a in lote:
+        vistos[a] = ahora.isoformat()
+    prods = keepa_productos(lote)
+    vend = keepa_vendedores(ids_vendedores(prods))
+    mejores = set((e.get("mejores") or {}).get("asins", []))
+    motivos = Counter()
+    for p in prods:
+        o, motivo = evaluar(p, vend, mejores, FLASH_DESCUENTO_MIN)
+        if not o:
+            motivos[motivo] += 1
+            continue
+        dato = cands[p["asin"]]
+        o.update(flash=True, fin=dato["fin"], reclamado=dato["reclamado"], añadido=ahora.isoformat())
+        cola.append(o)
+        print("   ⚡ %s  -%d%%  termina %s  reclamado=%s  %s" % (
+            o["asin"], o["descuento"], datetime.fromtimestamp(o["fin"], ZONA).strftime("%H:%M"),
+            o["reclamado"], o["titulo"][:50]))
+    for m, n in motivos.most_common():
+        print("   flash rechazadas (%d): %s" % (n, m))
+
+
+def construir_post_flash(o, ahora):
+    link = "https://www.amazon.es/dp/%s?tag=%s" % (o["asin"], TAG)
+    quedan = max(int((o["fin"] - ahora.timestamp()) / 60), 0)
+    h, m = divmod(quedan, 60)
+    texto_quedan = ("%d h %02d min" % (h, m)) if h else ("%d min" % m)
+    fin_local = datetime.fromtimestamp(o["fin"], ZONA)
+    dia = "hoy" if fin_local.date() == ahora.astimezone(ZONA).date() else "mañana"
+    lineas = [
+        "⚡🚨 <b>¡¡OFERTA RELÁMPAGO!!</b> 🚨⚡",
+        "",
+        "<b>%s</b>" % html.escape(_corto(o["titulo"])),
+        "",
+        "💥 <b>¡¡ -%d%% DE DESCUENTO !!</b> 💥" % o["descuento"],
+        "",
+        "⏳ <b>¡SOLO QUEDAN %s!</b>" % texto_quedan,
+        "🕒 Termina %s a las %s" % (dia, fin_local.strftime("%H:%M")),
+    ]
+    unidades = "📦 <b>¡UNIDADES LIMITADAS!</b>"
+    if o.get("reclamado") is not None:
+        unidades += " · %d%% ya reclamado" % o["reclamado"]
+    lineas += [unidades, "<i>Si se agota el stock, la oferta termina antes.</i>", "",
+               "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"])]
+    if o.get("ventas"):
+        lineas.append("🛒 %d+ compras el último mes" % o["ventas"])
+    lineas += [
+        "🏪 Vendido por %s" % html.escape(o["vendedor"]),
+        "",
+        '👉 <a href="%s">¡COMPRAR AHORA EN AMAZON!</a>' % link,
+        "",
+        "<i>Enlace afiliado. El precio puede cambiar.</i>",
+    ]
+    return "\n".join(lineas)
+
+
+def publicar_flash(e, ahora, prueba):
+    cola = e.setdefault("flash_cola", [])
+    ahora_ts = ahora.timestamp()
+    cola[:] = [o for o in cola if (o["fin"] - ahora_ts) / 60 >= FLASH_MIN_RESTANTE_MIN]
+    if not cola:
+        return
+    local = ahora.astimezone(ZONA)
+    if not (HORA_INICIO <= local.hour < HORA_FIN):
+        return
+    fecha = local.strftime("%Y-%m-%d")
+    if e["dia"].get("fecha") != fecha:
+        e["dia"] = {"fecha": fecha, "n": 0, "marcas": []}
+    solo_registro = prueba or not FLASH_PUBLICAR
+    if not solo_registro:
+        if e["dia"].get("flash", 0) >= FLASH_MAX_DIA:
+            print("Flash: tope diario alcanzado.")
+            return
+        ult = e.get("flash_ultimo_post")
+        if ult and minutos_desde(ult, ahora) < FLASH_MIN_ENTRE_POSTS_MIN:
+            return
+    mejores = set((e.get("mejores") or {}).get("asins", []))
+    for _ in range(3):
+        if not cola:
+            return
+        cola.sort(key=lambda x: x["score"], reverse=True)
+        item = cola[0]
+        prods = keepa_productos([item["asin"]])
+        o = None
+        if prods:
+            vend = keepa_vendedores(ids_vendedores(prods))
+            o, _motivo = evaluar(prods[0], vend, mejores, FLASH_DESCUENTO_MIN)
+        if not o:
+            print("Flash descartada (ya no es chollo o se ha agotado): %s" % item["asin"])
+            cola.remove(item)
+            continue
+        o.update(flash=True, fin=item["fin"], reclamado=item.get("reclamado"))
+        texto = construir_post_flash(o, ahora)
+        cola.remove(item)
+        if solo_registro:
+            print("\n===== FLASH (solo registro, no se publica): este post se habría enviado =====\n%s\n=====\n" % texto)
+            return
+        telegram_enviar(o, texto)
+        e["cola"] = [x for x in e["cola"] if x["asin"] != o["asin"]]
+        e["publicados"][o["asin"]] = ahora.isoformat()
+        e["flash_ultimo_post"] = ahora.isoformat()
+        e["dia"]["flash"] = e["dia"].get("flash", 0) + 1
+        print("Publicada oferta relámpago: %s (-%d%%)" % (o["asin"], o["descuento"]))
+        return
+
+
 def revalidar(asin, mejores=frozenset()):
     prods = keepa_productos([asin])
     if not prods:
@@ -643,6 +850,12 @@ def main():
                 print("ERROR en la búsqueda:", err)
         else:
             print("No toca buscar ahora (horario o intervalo).")
+        try:
+            if de_dia or forzar:
+                escanear_flash(e, ahora, forzar)
+            publicar_flash(e, ahora, prueba)
+        except Exception as err:
+            print("ERROR en ofertas flash:", err)
         publicar(e, ahora, prueba)
     finally:
         guardar(e)
