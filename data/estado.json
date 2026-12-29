@@ -1,84 +1,56 @@
 {
  "cola": [
   {
-   "asin": "B08BLRYWXT",
-   "titulo": "Levi's Casual Classics Hunte Coin Bifold - Batwin Unisex, Regular Black, UN",
+   "asin": "B00HHIEQM6",
+   "titulo": "Brennenstuhl Premium-Line regleta de enchufes 6 Tomas, 5m",
    "imagen": "",
-   "marca": "Levi's",
-   "descuento": 36,
-   "rating": 4.5,
-   "resenas": 2188,
-   "ventas": 500,
+   "marca": "Brennenstuhl",
+   "descuento": 40,
+   "rating": 4.8,
+   "resenas": 1445,
+   "ventas": 100,
    "tendencia": 3.0,
    "top": false,
    "vendedor": "Amazon",
    "minimo90": true,
-   "score": 130.16,
-   "añadido": "2026-12-29T12:16:32.547674+00:00"
+   "score": 70.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 3,
+    "valoracion": 5
+   },
+   "categoria": "Electrónica",
+   "rango": 321,
+   "precio": 15.0,
+   "añadido": "2026-12-29T13:31:51.991918+00:00"
   },
   {
-   "asin": "B0CDY4Q6G5",
-   "titulo": "Skechers Mujer Summits At 180147 Zapatillas, Burgundy Synthetic/Mesh/Multi Trim, 36.5 EU",
+   "asin": "B0G2N9K1KV",
+   "titulo": "Furby Vibes, Peluche electrónico Interactivo Blue Razz para niños y niñas, A Partir de 6 años",
    "imagen": "",
-   "marca": "Skechers",
-   "descuento": 46,
-   "rating": 4.6,
-   "resenas": 86057,
-   "ventas": null,
+   "marca": "Furby",
+   "descuento": 35,
+   "rating": 4.5,
+   "resenas": 109,
+   "ventas": 1000,
    "tendencia": 3.0,
    "top": false,
    "vendedor": "Amazon",
    "minimo90": true,
-   "score": 125.2,
-   "añadido": "2026-12-29T11:26:07.542464+00:00"
-  },
-  {
-   "asin": "B0H3T94GJB",
-   "titulo": "Vielit Funda de Almohada de satén tamaño Queen, 4 Piezas, Similar a la",
-   "imagen": "",
-   "marca": "Vielit",
-   "descuento": 41,
-   "rating": 4.3,
-   "resenas": 7288,
-   "ventas": null,
-   "tendencia": 1.24,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 100.49,
-   "añadido": "2026-12-29T11:26:07.542464+00:00"
-  },
-  {
-   "asin": "B0CK3FH8H8",
-   "titulo": "Skechers Go Walk Flex Grand Entry, Zapatillas Mujer, Azul, 43 EU",
-   "imagen": "",
-   "marca": "Skechers",
-   "descuento": 36,
-   "rating": 4.6,
-   "resenas": 16644,
-   "ventas": null,
-   "tendencia": 1.63,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 94.27,
-   "añadido": "2026-12-29T11:26:07.542464+00:00"
-  },
-  {
-   "asin": "B0DJM9T2RJ",
-   "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 36 2/3 EU",
-   "imagen": "",
-   "marca": "adidas",
-   "descuento": 38,
-   "rating": 4.5,
-   "resenas": 3450,
-   "ventas": null,
-   "tendencia": 1.12,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 93.97,
-   "añadido": "2026-12-29T12:16:32.547674+00:00"
+   "score": 62.5,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 1,
+    "valoracion": 4
+   },
+   "categoria": "Juguetes y juegos",
+   "rango": 271,
+   "precio": 19.15,
+   "añadido": "2026-12-29T13:31:51.991918+00:00"
   }
  ],
  "publicados": {
@@ -90,22 +62,24 @@
   "B0FCFYQXVJ": "2026-12-29T09:44:29.173377+00:00",
   "B0CK3G729X": "2026-12-29T10:34:11.277079+00:00",
   "B0GD6B1R8B": "2026-12-29T11:26:07.542464+00:00",
-  "B0BGHRQBWM": "2026-12-29T12:16:32.547674+00:00"
+  "B0BGHRQBWM": "2026-12-29T12:16:32.547674+00:00",
+  "B0FT3M117W": "2026-12-29T13:31:51.991918+00:00"
  },
- "ultimo_scan": "2026-12-29T12:16:32.547674+00:00",
- "ultimo_post": "2026-12-29T12:16:32.547674+00:00",
+ "ultimo_scan": "2026-12-29T13:31:51.991918+00:00",
+ "ultimo_post": "2026-12-29T13:31:51.991918+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 4,
+  "n": 5,
   "marcas": [
    "Levi's",
    "Skechers",
    "CUTEBEE",
-   "JACK & JONES"
+   "JACK & JONES",
+   "adidas"
   ],
   "buffer": {
-   "x": 1
+   "x": 2
   }
  },
  "categorias": {
@@ -2485,7 +2459,44 @@
   "B0G35CLXPR": "2026-12-29T12:16:32.547674+00:00",
   "B0HPJ89V9W": "2026-12-29T12:16:32.547674+00:00",
   "B0GWDFMP42": "2026-12-29T12:16:32.547674+00:00",
-  "B0HRJCKJWM": "2026-12-29T12:16:32.547674+00:00"
+  "B0HRJCKJWM": "2026-12-29T12:16:32.547674+00:00",
+  "B0B9BPD94Z": "2026-12-29T13:31:51.991918+00:00",
+  "B0G1LKHWQK": "2026-12-29T13:31:51.991918+00:00",
+  "B0HVZWZB4B": "2026-12-29T13:31:51.991918+00:00",
+  "B0HL8YTVJ2": "2026-12-29T13:31:51.991918+00:00",
+  "B0GSGSNLYF": "2026-12-29T13:31:51.991918+00:00",
+  "B0BK99HCLB": "2026-12-29T13:31:51.991918+00:00",
+  "B095HY4L8L": "2026-12-29T13:31:51.991918+00:00",
+  "B0FKTLNW5J": "2026-12-29T13:31:51.991918+00:00",
+  "B0D235PD8W": "2026-12-29T13:31:51.991918+00:00",
+  "B0BBGBHS6J": "2026-12-29T13:31:51.991918+00:00",
+  "B01N10H1IY": "2026-12-29T13:31:51.991918+00:00",
+  "B0G25MSG76": "2026-12-29T13:31:51.991918+00:00",
+  "B0HNNQ7DRR": "2026-12-29T13:31:51.991918+00:00",
+  "B07NS6YXDT": "2026-12-29T13:31:51.991918+00:00",
+  "B0HJH125WX": "2026-12-29T13:31:51.991918+00:00",
+  "B0BLCPMNNM": "2026-12-29T13:31:51.991918+00:00",
+  "B0HKSVLGHP": "2026-12-29T13:31:51.991918+00:00",
+  "B0063K4TD0": "2026-12-29T13:31:51.991918+00:00",
+  "B0HRTS1F88": "2026-12-29T13:31:51.991918+00:00",
+  "B0F4RLWQSM": "2026-12-29T13:31:51.991918+00:00",
+  "B0G594B19V": "2026-12-29T13:31:51.991918+00:00",
+  "B0FT6T9MY2": "2026-12-29T13:31:51.991918+00:00",
+  "B0HJPK9SZG": "2026-12-29T13:31:51.991918+00:00",
+  "B0D8PSWS6F": "2026-12-29T13:31:51.991918+00:00",
+  "B0HPKG4FLN": "2026-12-29T13:31:51.991918+00:00",
+  "B0HJ5P7BFX": "2026-12-29T13:31:51.991918+00:00",
+  "B0CLT2C4JS": "2026-12-29T13:31:51.991918+00:00",
+  "B0124UD2OO": "2026-12-29T13:31:51.991918+00:00",
+  "B0HKN11F4D": "2026-12-29T13:31:51.991918+00:00",
+  "B0H87TH48C": "2026-12-29T13:31:51.991918+00:00",
+  "B0F6WYVPD8": "2026-12-29T13:31:51.991918+00:00",
+  "B0HMHNLF2M": "2026-12-29T13:31:51.991918+00:00",
+  "B0FSTCK68Q": "2026-12-29T13:31:51.991918+00:00",
+  "B08Q6C4KR5": "2026-12-29T13:31:51.991918+00:00",
+  "B0BSNX9TBP": "2026-12-29T13:31:51.991918+00:00",
+  "B08L3R1LTP": "2026-12-29T13:31:51.991918+00:00",
+  "B0084AXLIQ": "2026-12-29T13:31:51.991918+00:00"
  },
  "buffer": {
   "canales": {
@@ -2498,7 +2509,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-29T12:16:32.547674+00:00",
+ "flash_ultimo_scan": "2026-12-29T13:31:51.991918+00:00",
  "flash_cola": [],
- "flash_vistos": {}
+ "flash_vistos": {},
+ "ultimas_cats": [
+  "Moda"
+ ]
 }
