@@ -1,6 +1,32 @@
 {
  "cola": [
   {
+   "asin": "B0CK3FH8H8",
+   "titulo": "Skechers Go Walk Flex Grand Entry, Zapatillas Mujer, Azul, 43 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 36,
+   "rating": 4.6,
+   "resenas": 16644,
+   "ventas": null,
+   "tendencia": 1.63,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 81.2,
+   "puntos": {
+    "descuento": 20,
+    "precio": 17,
+    "ranking": 16,
+    "marca": 8,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 30,
+   "precio": 47.99,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
    "asin": "B00HHIEQM6",
    "titulo": "Brennenstuhl Premium-Line regleta de enchufes 6 Tomas, 5m",
    "imagen": "",
@@ -27,6 +53,162 @@
    "añadido": "2026-12-29T13:31:51.991918+00:00"
   },
   {
+   "asin": "B0H3T94GJB",
+   "titulo": "Vielit Funda de Almohada de satén tamaño Queen, 4 Piezas, Similar a la",
+   "imagen": "",
+   "marca": "Vielit",
+   "descuento": 41,
+   "rating": 4.3,
+   "resenas": 7288,
+   "ventas": null,
+   "tendencia": 1.29,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 67.5,
+   "puntos": {
+    "descuento": 23,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 3,
+    "valoracion": 3
+   },
+   "categoria": "Hogar y cocina",
+   "rango": 146,
+   "precio": 19.27,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B00HX19JMO",
+   "titulo": "Brennenstuhl Premium-Line regleta de enchufes 8 Tomas, 5m",
+   "imagen": "",
+   "marca": "Brennenstuhl",
+   "descuento": 35,
+   "rating": 4.7,
+   "resenas": 1975,
+   "ventas": 100,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 66.2,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 3,
+    "valoracion": 5
+   },
+   "categoria": "Electrónica",
+   "rango": 393,
+   "precio": 15.97,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B0CDY4Q6G5",
+   "titulo": "Skechers Mujer Summits At 180147 Zapatillas, Burgundy Synthetic/Mesh/Multi Trim, 36.5 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 46,
+   "rating": 4.6,
+   "resenas": 86057,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 75.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 8,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 101,
+   "precio": 28.95,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B08Y67G8FN",
+   "titulo": "Skechers Flex Appeal 4.0 Brilliant View Regular, Zapatillas Mujer, Navy Blue, 42 EU",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 39,
+   "rating": 4.6,
+   "resenas": 15765,
+   "ventas": null,
+   "tendencia": 2.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 75.0,
+   "puntos": {
+    "descuento": 20,
+    "precio": 17,
+    "ranking": 11,
+    "marca": 8,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 356,
+   "precio": 43.99,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B0DJM9T2RJ",
+   "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 36 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 38,
+   "rating": 4.5,
+   "resenas": 3478,
+   "ventas": null,
+   "tendencia": 1.12,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 73.8,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 10,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 197,
+   "precio": 27.99,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B08BLRYWXT",
+   "titulo": "Levi's Casual Classics Hunte Coin Bifold - Batwin Unisex, Regular Black, UN",
+   "imagen": "",
+   "marca": "Levi's",
+   "descuento": 36,
+   "rating": 4.5,
+   "resenas": 2189,
+   "ventas": 500,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 73.8,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 10,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 248,
+   "precio": 23.54,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
    "asin": "B0G2N9K1KV",
    "titulo": "Furby Vibes, Peluche electrónico Interactivo Blue Razz para niños y niñas, A Partir de 6 años",
    "imagen": "",
@@ -51,6 +233,58 @@
    "rango": 271,
    "precio": 19.15,
    "añadido": "2026-12-29T13:31:51.991918+00:00"
+  },
+  {
+   "asin": "B095HWF6R9",
+   "titulo": "Helly Hansen Hombres Cuero Pinehurst, Trigo miel, 40",
+   "imagen": "",
+   "marca": "Helly Hansen",
+   "descuento": 37,
+   "rating": 4.5,
+   "resenas": 783,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 70.0,
+   "puntos": {
+    "descuento": 20,
+    "precio": 20,
+    "ranking": 11,
+    "marca": 1,
+    "valoracion": 4
+   },
+   "categoria": "Moda",
+   "rango": 171,
+   "precio": 50.06,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
+  },
+  {
+   "asin": "B07NJ9GH51",
+   "titulo": "Jack & Jones Jjiglenn Jjoriginal Am 815 Noos Vaqueros slim, Hombre, Blue Denim, 28W / 32L",
+   "imagen": "",
+   "marca": "JACK & JONES",
+   "descuento": 35,
+   "rating": 4.4,
+   "resenas": 8479,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 63.8,
+   "puntos": {
+    "descuento": 20,
+    "precio": 14,
+    "ranking": 11,
+    "marca": 3,
+    "valoracion": 3
+   },
+   "categoria": "Moda",
+   "rango": 390,
+   "precio": 16.34,
+   "añadido": "2026-12-29T14:27:08.739840+00:00"
   }
  ],
  "publicados": {
@@ -63,23 +297,25 @@
   "B0CK3G729X": "2026-12-29T10:34:11.277079+00:00",
   "B0GD6B1R8B": "2026-12-29T11:26:07.542464+00:00",
   "B0BGHRQBWM": "2026-12-29T12:16:32.547674+00:00",
-  "B0FT3M117W": "2026-12-29T13:31:51.991918+00:00"
+  "B0FT3M117W": "2026-12-29T13:31:51.991918+00:00",
+  "B0GXWDR6TK": "2026-12-29T14:27:08.739840+00:00"
  },
- "ultimo_scan": "2026-12-29T13:31:51.991918+00:00",
- "ultimo_post": "2026-12-29T13:31:51.991918+00:00",
+ "ultimo_scan": "2026-12-29T14:27:08.739840+00:00",
+ "ultimo_post": "2026-12-29T14:27:08.739840+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-29",
-  "n": 5,
+  "n": 6,
   "marcas": [
    "Levi's",
    "Skechers",
    "CUTEBEE",
    "JACK & JONES",
-   "adidas"
+   "adidas",
+   "STANLEY"
   ],
   "buffer": {
-   "x": 2
+   "x": 3
   }
  },
  "categorias": {
@@ -2496,7 +2732,37 @@
   "B08Q6C4KR5": "2026-12-29T13:31:51.991918+00:00",
   "B0BSNX9TBP": "2026-12-29T13:31:51.991918+00:00",
   "B08L3R1LTP": "2026-12-29T13:31:51.991918+00:00",
-  "B0084AXLIQ": "2026-12-29T13:31:51.991918+00:00"
+  "B0084AXLIQ": "2026-12-29T13:31:51.991918+00:00",
+  "B0CB22NJL4": "2026-12-29T14:27:08.739840+00:00",
+  "B0HMD1R6T7": "2026-12-29T14:27:08.739840+00:00",
+  "B0HJR43MNG": "2026-12-29T14:27:08.739840+00:00",
+  "B0DHVRYFX7": "2026-12-29T14:27:08.739840+00:00",
+  "B0DND57RLJ": "2026-12-29T14:27:08.739840+00:00",
+  "B0HKS84N9Q": "2026-12-29T14:27:08.739840+00:00",
+  "B0F1XF9CQN": "2026-12-29T14:27:08.739840+00:00",
+  "B0B2BHJ82F": "2026-12-29T14:27:08.739840+00:00",
+  "B0H5QBL47Z": "2026-12-29T14:27:08.739840+00:00",
+  "B09GG7VD4N": "2026-12-29T14:27:08.739840+00:00",
+  "B0CDH4H4WP": "2026-12-29T14:27:08.739840+00:00",
+  "B0DQ97D822": "2026-12-29T14:27:08.739840+00:00",
+  "B0DJ2P7SFV": "2026-12-29T14:27:08.739840+00:00",
+  "B09432LVKK": "2026-12-29T14:27:08.739840+00:00",
+  "B0HV46X2ZC": "2026-12-29T14:27:08.739840+00:00",
+  "B0GQ3ZVJ8T": "2026-12-29T14:27:08.739840+00:00",
+  "B00Q7B3GPM": "2026-12-29T14:27:08.739840+00:00",
+  "B0HPK4NRG2": "2026-12-29T14:27:08.739840+00:00",
+  "B0DC9M8YPB": "2026-12-29T14:27:08.739840+00:00",
+  "B0GSQHD71M": "2026-12-29T14:27:08.739840+00:00",
+  "B07FF92ND3": "2026-12-29T14:27:08.739840+00:00",
+  "B0G83TMWBR": "2026-12-29T14:27:08.739840+00:00",
+  "B0FC2VFF28": "2026-12-29T14:27:08.739840+00:00",
+  "B0C6MNP27S": "2026-12-29T14:27:08.739840+00:00",
+  "B0HN5184QK": "2026-12-29T14:27:08.739840+00:00",
+  "B0CXSWCNM7": "2026-12-29T14:27:08.739840+00:00",
+  "B0G6ZHJ9X9": "2026-12-29T14:27:08.739840+00:00",
+  "B0BRNJFS5S": "2026-12-29T14:27:08.739840+00:00",
+  "B0GWC5Z8SY": "2026-12-29T14:27:08.739840+00:00",
+  "B0F336NX5R": "2026-12-29T14:27:08.739840+00:00"
  },
  "buffer": {
   "canales": {
@@ -2509,10 +2775,11 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-29T13:31:51.991918+00:00",
+ "flash_ultimo_scan": "2026-12-29T14:27:08.739840+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda"
+  "Moda",
+  "Hogar y cocina"
  ]
 }
