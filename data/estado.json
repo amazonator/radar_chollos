@@ -57,62 +57,6 @@
    "añadido": "2026-12-30T14:35:06.393229+00:00"
   },
   {
-   "asin": "B09QMB7V2T",
-   "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
-   "imagen": "",
-   "marca": "SPC",
-   "descuento": 25,
-   "rating": 4.1,
-   "resenas": 3142,
-   "ventas": 1000,
-   "tendencia": 1.5,
-   "top": true,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 57.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 4,
-    "ranking": 21,
-    "marca": 8,
-    "valoracion": 5
-   },
-   "categoria": "Electrónica",
-   "confianza": 3,
-   "rango": 44,
-   "precio": 25.89,
-   "precio_antes": 34.5,
-   "añadido": "2026-12-30T11:14:28.082931+00:00"
-  },
-  {
-   "asin": "B0DQWC5399",
-   "titulo": "Braun Recortadora Todo en Uno Series 7, AIO7565, Azul",
-   "imagen": "",
-   "marca": "Braun",
-   "descuento": 22,
-   "rating": 4.2,
-   "resenas": 1557,
-   "ventas": 400,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 62.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 9,
-    "ranking": 14,
-    "marca": 20,
-    "valoracion": 5
-   },
-   "categoria": "Belleza",
-   "confianza": 3,
-   "rango": 198,
-   "precio": 69.99,
-   "precio_antes": 90.04,
-   "añadido": "2026-12-30T17:13:56.235768+00:00"
-  },
-  {
    "asin": "B07SFMBV48",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 48 EU",
    "imagen": "",
@@ -928,14 +872,15 @@
   "B0CNJZSJZP": "2026-12-30T14:35:06.393229+00:00",
   "B0FTP3MNQD": "2026-12-30T15:30:08.455904+00:00",
   "B0GRJZZ885": "2026-12-30T16:21:28.084797+00:00",
-  "B09TLGRNJK": "2026-12-30T17:13:56.235768+00:00"
+  "B09TLGRNJK": "2026-12-30T17:13:56.235768+00:00",
+  "B0DQWC5399": "2026-12-30T17:55:51.233625+00:00"
  },
  "ultimo_scan": "2026-12-30T17:13:56.235768+00:00",
- "ultimo_post": "2026-12-30T17:13:56.235768+00:00",
+ "ultimo_post": "2026-12-30T17:55:51.233625+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 10,
+  "n": 11,
   "marcas": [
    "Crocs",
    "adidas",
@@ -946,7 +891,8 @@
    "Levi's",
    "PUMA",
    "OURA",
-   "Taurus"
+   "Taurus",
+   "Braun"
   ],
   "buffer": {
    "x": 6
@@ -3435,11 +3381,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T17:13:56.235768+00:00",
+ "flash_ultimo_scan": "2026-12-30T17:55:51.233625+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Moda",
   "Belleza",
   "Salud y cuidado personal",
@@ -3448,7 +3393,8 @@
   "Moda",
   "Moda",
   "Deportes y aire libre",
-  "Hogar y cocina"
+  "Hogar y cocina",
+  "Belleza"
  ],
- "tokens_keepa": 1006
+ "tokens_keepa": 1190
 }
