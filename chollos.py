@@ -1,5 +1,4 @@
-
-   #!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Bot de chollos de Amazon (amazon.es) -> canal de Telegram.
@@ -1074,7 +1073,7 @@ def texto_red(o, red):
                 "⭐ %.1f/5 · %d reseñas" % (o["rating"], o["resenas"]),
                 "⏳ ¡Rápido, hasta agotar existencias!",
                 "👉 " + link,
-                "(enlace afiliado)",
+                "Enlace afiliado. El precio puede cambiar.",
             ])
             if len(cuerpo) - len(link) + 23 <= 265 or len(titulo) <= 20:
                 return cuerpo
