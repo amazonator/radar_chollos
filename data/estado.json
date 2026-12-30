@@ -197,6 +197,34 @@
    "añadido": "2026-12-30T09:42:18.736864+00:00"
   },
   {
+   "asin": "B09QMB7V2T",
+   "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
+   "imagen": "",
+   "marca": "SPC",
+   "descuento": 25,
+   "rating": 4.1,
+   "resenas": 3142,
+   "ventas": 1000,
+   "tendencia": 1.5,
+   "top": true,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 57.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 8,
+    "valoracion": 5
+   },
+   "categoria": "Electrónica",
+   "confianza": 3,
+   "rango": 44,
+   "precio": 25.89,
+   "precio_antes": 34.5,
+   "añadido": "2026-12-30T11:14:28.082931+00:00"
+  },
+  {
    "asin": "B0F1XLMGH3",
    "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 35.5 EU",
    "imagen": "",
@@ -309,6 +337,34 @@
    "añadido": "2026-12-30T09:42:18.736864+00:00"
   },
   {
+   "asin": "B0CB1STJT3",
+   "titulo": "adidas Hombre Strutter Shoes, FTWR White/Dark Blue/Matte Silver, 36 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 22,
+   "rating": 4.4,
+   "resenas": 17562,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 66.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 20,
+   "precio": 29.94,
+   "precio_antes": 38.6,
+   "añadido": "2026-12-30T15:30:08.455904+00:00"
+  },
+  {
    "asin": "B0CB1S4HR1",
    "titulo": "Skechers Mujer Bobs Squad Chaos Face Off Trainers, Sage Engineered Knit, 36 EU",
    "imagen": "",
@@ -365,6 +421,34 @@
    "añadido": "2026-12-30T13:42:43.255767+00:00"
   },
   {
+   "asin": "B0FHJJPJLB",
+   "titulo": "PUMA Zapatillas Club II Era Unisex, White-Mauve Mist, 45 EU",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 22,
+   "rating": 4.5,
+   "resenas": 4324,
+   "ventas": null,
+   "tendencia": 2.51,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 18,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 59,
+   "precio": 29.59,
+   "precio_antes": 38.12,
+   "añadido": "2026-12-30T15:30:08.455904+00:00"
+  },
+  {
    "asin": "B00NA5TMC4",
    "titulo": "Calvin Klein Calzoncillos Hip Briefs Hombre Pack de 3 Ropa Interior, Blanco (White), S",
    "imagen": "",
@@ -393,6 +477,34 @@
    "añadido": "2026-12-30T11:14:28.082931+00:00"
   },
   {
+   "asin": "B0FSSYQDJR",
+   "titulo": "adidas Unisex niños Runfalcon 6 Children Shoes, Night Indigo/Pure Turbo/Legend Ink, 29 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.8,
+   "resenas": 458,
+   "ventas": null,
+   "tendencia": 1.55,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 10
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 170,
+   "precio": 26.0,
+   "precio_antes": 33.0,
+   "añadido": "2026-12-30T15:30:08.455904+00:00"
+  },
+  {
    "asin": "B0CKS1XYGZ",
    "titulo": "adidas Hombre Runfalcon 5 Running Shoes, Cloud White/Cloud White/Cloud White, 40 EU",
    "imagen": "",
@@ -419,34 +531,6 @@
    "precio": 33.0,
    "precio_antes": 41.76,
    "añadido": "2026-12-30T14:35:06.393229+00:00"
-  },
-  {
-   "asin": "B09QMB7V2T",
-   "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
-   "imagen": "",
-   "marca": "SPC",
-   "descuento": 25,
-   "rating": 4.1,
-   "resenas": 3142,
-   "ventas": 1000,
-   "tendencia": 1.5,
-   "top": true,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 57.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 4,
-    "ranking": 21,
-    "marca": 8,
-    "valoracion": 5
-   },
-   "categoria": "Electrónica",
-   "confianza": 3,
-   "rango": 44,
-   "precio": 25.89,
-   "precio_antes": 34.5,
-   "añadido": "2026-12-30T11:14:28.082931+00:00"
   },
   {
    "asin": "B095HXNBSC",
@@ -561,14 +645,15 @@
   "B0DP1MRNXM": "2026-12-30T11:55:37.795488+00:00",
   "B0FCG4B4C7": "2026-12-30T12:42:09.841309+00:00",
   "B083JKPCFB": "2026-12-30T13:42:43.255767+00:00",
-  "B0CNJZSJZP": "2026-12-30T14:35:06.393229+00:00"
+  "B0CNJZSJZP": "2026-12-30T14:35:06.393229+00:00",
+  "B0FTP3MNQD": "2026-12-30T15:30:08.455904+00:00"
  },
- "ultimo_scan": "2026-12-30T14:35:06.393229+00:00",
- "ultimo_post": "2026-12-30T14:35:06.393229+00:00",
+ "ultimo_scan": "2026-12-30T15:30:08.455904+00:00",
+ "ultimo_post": "2026-12-30T15:30:08.455904+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 7,
+  "n": 8,
   "marcas": [
    "Crocs",
    "adidas",
@@ -576,10 +661,11 @@
    "Oral-B",
    "Samsung",
    "KÉRASTASE",
-   "Levi's"
+   "Levi's",
+   "PUMA"
   ],
   "buffer": {
-   "x": 5
+   "x": 6
   }
  },
  "categorias": {
@@ -2811,46 +2897,6 @@
   "Muebles"
  ],
  "rechazados": {
-  "B09B8X9RGM": "2026-12-30T08:46:55.718153+00:00",
-  "B0C815WY3Z": "2026-12-30T08:46:55.718153+00:00",
-  "B0HCVDHGC7": "2026-12-30T08:46:55.718153+00:00",
-  "B0H1M5WYFZ": "2026-12-30T08:46:55.718153+00:00",
-  "B07FF2CNZ1": "2026-12-30T08:46:55.718153+00:00",
-  "B0C2RSK776": "2026-12-30T08:46:55.718153+00:00",
-  "B0DNHSYFXP": "2026-12-30T08:46:55.718153+00:00",
-  "B0GZHTTP3W": "2026-12-30T08:46:55.718153+00:00",
-  "B0CDZQ1KTY": "2026-12-30T08:46:55.718153+00:00",
-  "B0DKLVWZPF": "2026-12-30T08:46:55.718153+00:00",
-  "B0FSG69PRP": "2026-12-30T08:46:55.718153+00:00",
-  "B0DTQF1MQT": "2026-12-30T08:46:55.718153+00:00",
-  "B0CL7DVJBM": "2026-12-30T08:46:55.718153+00:00",
-  "B09B2R276Z": "2026-12-30T08:46:55.718153+00:00",
-  "B0BGJ84G29": "2026-12-30T08:46:55.718153+00:00",
-  "B09HXY3Y6G": "2026-12-30T08:46:55.718153+00:00",
-  "B0BTDKPS3G": "2026-12-30T08:46:55.718153+00:00",
-  "B0GMK3F8B6": "2026-12-30T08:46:55.718153+00:00",
-  "B0FT3VFV3T": "2026-12-30T08:46:55.718153+00:00",
-  "B0F3YQR44M": "2026-12-30T08:46:55.718153+00:00",
-  "B0CJFTJ8LR": "2026-12-30T08:46:55.718153+00:00",
-  "B0GV2229ZF": "2026-12-30T08:46:55.718153+00:00",
-  "B0FWKWFFDB": "2026-12-30T08:46:55.718153+00:00",
-  "B0HJTHFCR5": "2026-12-30T08:46:55.718153+00:00",
-  "B0CLZ3KL9V": "2026-12-30T08:46:55.718153+00:00",
-  "B0GVG1Q5HT": "2026-12-30T08:46:55.718153+00:00",
-  "B0FL9Z8WLN": "2026-12-30T08:46:55.718153+00:00",
-  "B0FN3S5126": "2026-12-30T08:46:55.718153+00:00",
-  "B0G3511Y2L": "2026-12-30T08:46:55.718153+00:00",
-  "B0GFYDJ6R7": "2026-12-30T08:46:55.718153+00:00",
-  "B0GDCH6ZLT": "2026-12-30T08:46:55.718153+00:00",
-  "B0D5HQLC3J": "2026-12-30T08:46:55.718153+00:00",
-  "B0HJYSDHHF": "2026-12-30T08:46:55.718153+00:00",
-  "B0F2G3MVSK": "2026-12-30T08:46:55.718153+00:00",
-  "B0DQ9L728F": "2026-12-30T08:46:55.718153+00:00",
-  "B0CW47WQRX": "2026-12-30T08:46:55.718153+00:00",
-  "B0F5FLXDXB": "2026-12-30T08:46:55.718153+00:00",
-  "B0FSW921C7": "2026-12-30T08:46:55.718153+00:00",
-  "B0HG7ZL51Q": "2026-12-30T08:46:55.718153+00:00",
-  "B0F335V3PV": "2026-12-30T08:46:55.718153+00:00",
   "B0DKLFHZDH": "2026-12-30T09:42:18.736864+00:00",
   "B0BTDHSZ2Q": "2026-12-30T09:42:18.736864+00:00",
   "B0FWKL973V": "2026-12-30T09:42:18.736864+00:00",
@@ -3024,7 +3070,43 @@
   "B001OC6D3Q": "2026-12-30T14:35:06.393229+00:00",
   "B07JRC97JJ": "2026-12-30T14:35:06.393229+00:00",
   "B0CWS1BYJ6": "2026-12-30T14:35:06.393229+00:00",
-  "B0FXMR96RP": "2026-12-30T14:35:06.393229+00:00"
+  "B0FXMR96RP": "2026-12-30T14:35:06.393229+00:00",
+  "B09B8X9RGM": "2026-12-30T15:30:08.455904+00:00",
+  "B0C815WY3Z": "2026-12-30T15:30:08.455904+00:00",
+  "B0DNHSYFXP": "2026-12-30T15:30:08.455904+00:00",
+  "B0H1M5WYFZ": "2026-12-30T15:30:08.455904+00:00",
+  "B0HCVDHGC7": "2026-12-30T15:30:08.455904+00:00",
+  "B0C2RSK776": "2026-12-30T15:30:08.455904+00:00",
+  "B07FF2CNZ1": "2026-12-30T15:30:08.455904+00:00",
+  "B0GZHTTP3W": "2026-12-30T15:30:08.455904+00:00",
+  "B0DKLVWZPF": "2026-12-30T15:30:08.455904+00:00",
+  "B0CL7DVJBM": "2026-12-30T15:30:08.455904+00:00",
+  "B0CDZSK8VM": "2026-12-30T15:30:08.455904+00:00",
+  "B0FTZK31MY": "2026-12-30T15:30:08.455904+00:00",
+  "B0DTQF1MQT": "2026-12-30T15:30:08.455904+00:00",
+  "B0HG7ZL51Q": "2026-12-30T15:30:08.455904+00:00",
+  "B09B2R276Z": "2026-12-30T15:30:08.455904+00:00",
+  "B0BGJ84G29": "2026-12-30T15:30:08.455904+00:00",
+  "B09HXY3Y6G": "2026-12-30T15:30:08.455904+00:00",
+  "B0FT3VFV3T": "2026-12-30T15:30:08.455904+00:00",
+  "B0GV2229ZF": "2026-12-30T15:30:08.455904+00:00",
+  "B0FL9PTJJZ": "2026-12-30T15:30:08.455904+00:00",
+  "B0CJFTJ8LR": "2026-12-30T15:30:08.455904+00:00",
+  "B0GVGCTQ6C": "2026-12-30T15:30:08.455904+00:00",
+  "B0FCFYGXT4": "2026-12-30T15:30:08.455904+00:00",
+  "B0FN3S5126": "2026-12-30T15:30:08.455904+00:00",
+  "B0GDCH6ZLT": "2026-12-30T15:30:08.455904+00:00",
+  "B0D5HQLC3J": "2026-12-30T15:30:08.455904+00:00",
+  "B0DQ9L728F": "2026-12-30T15:30:08.455904+00:00",
+  "B0FSW921C7": "2026-12-30T15:30:08.455904+00:00",
+  "B0F5FLXDXB": "2026-12-30T15:30:08.455904+00:00",
+  "B0HJQXB6DV": "2026-12-30T15:30:08.455904+00:00",
+  "B0GHNKHL8R": "2026-12-30T15:30:08.455904+00:00",
+  "B0CNY6W8NR": "2026-12-30T15:30:08.455904+00:00",
+  "B0D235PD8W": "2026-12-30T15:30:08.455904+00:00",
+  "B08S3GJ7TK": "2026-12-30T15:30:08.455904+00:00",
+  "B0CKS2F2MY": "2026-12-30T15:30:08.455904+00:00",
+  "B0H6GVFGY3": "2026-12-30T15:30:08.455904+00:00"
  },
  "buffer": {
   "canales": {
@@ -3037,11 +3119,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T14:35:06.393229+00:00",
+ "flash_ultimo_scan": "2026-12-30T15:30:08.455904+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Juguetes y juegos",
   "Electrónica",
   "Moda",
   "Moda",
@@ -3050,7 +3131,8 @@
   "Salud y cuidado personal",
   "Electrónica",
   "Belleza",
+  "Moda",
   "Moda"
  ],
- "tokens_keepa": 1005
+ "tokens_keepa": 1009
 }
