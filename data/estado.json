@@ -785,34 +785,6 @@
    "añadido": "2026-12-30T16:21:28.084797+00:00"
   },
   {
-   "asin": "B095HY4BKM",
-   "titulo": "Helly Hansen Hombres Cuero Pinehurst, Negro, 43",
-   "imagen": "",
-   "marca": "Helly Hansen",
-   "descuento": 31,
-   "rating": 4.5,
-   "resenas": 793,
-   "ventas": 100,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 55.0,
-   "puntos": {
-    "descuento": 23,
-    "precio": 7,
-    "ranking": 14,
-    "marca": 2,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 204,
-   "precio": 49.2,
-   "precio_antes": 70.87,
-   "añadido": "2026-12-30T17:13:56.235768+00:00"
-  },
-  {
    "asin": "B095HXNBSC",
    "titulo": "Helly Hansen Botas de Cuero Hombre Pinehurst – Zapatos de Cuero Impermeables con Comodidad Ligera",
    "imagen": "",
@@ -932,14 +904,15 @@
   "B0DQWC5399": "2026-12-30T17:55:51.233625+00:00",
   "B0CB1S4HR1": "2026-12-30T18:39:58.649232+00:00",
   "B00NA5TMC4": "2026-12-30T19:34:12.730544+00:00",
-  "B0BC5V4KR2": "2026-12-30T20:27:28.597098+00:00"
+  "B0BC5V4KR2": "2026-12-30T20:27:28.597098+00:00",
+  "B095HY4BKM": "2026-12-30T21:12:18.016855+00:00"
  },
  "ultimo_scan": "2026-12-30T20:27:28.597098+00:00",
- "ultimo_post": "2026-12-30T20:27:28.597098+00:00",
+ "ultimo_post": "2026-12-30T21:12:18.016855+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 14,
+  "n": 15,
   "marcas": [
    "Crocs",
    "adidas",
@@ -954,7 +927,8 @@
    "Braun",
    "Skechers",
    "Calvin Klein",
-   "Kappa"
+   "Kappa",
+   "Helly Hansen"
   ],
   "buffer": {
    "x": 6
@@ -3453,11 +3427,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T20:27:28.597098+00:00",
+ "flash_ultimo_scan": "2026-12-30T21:12:18.016855+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Electrónica",
   "Belleza",
   "Moda",
   "Moda",
@@ -3466,7 +3439,8 @@
   "Belleza",
   "Moda",
   "Moda",
+  "Moda",
   "Moda"
  ],
- "tokens_keepa": 1002
+ "tokens_keepa": 1190
 }
