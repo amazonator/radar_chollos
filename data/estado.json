@@ -1,6 +1,90 @@
 {
  "cola": [
   {
+   "asin": "B0BWNRTRMQ",
+   "titulo": "Oral-B Pro CrossAction Cabezales de Recambio Originales, Blanco, Pack de 12",
+   "imagen": "",
+   "marca": "Oral-B",
+   "descuento": 30,
+   "rating": 4.6,
+   "resenas": 20187,
+   "ventas": 600,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 77.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Salud y cuidado personal",
+   "confianza": 3,
+   "rango": 35,
+   "precio": 27.95,
+   "precio_antes": 39.86,
+   "añadido": "2026-12-30T12:42:09.841309+00:00"
+  },
+  {
+   "asin": "B07SFMBV48",
+   "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 48 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 30,
+   "rating": 4.4,
+   "resenas": 17581,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 75.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 20,
+   "precio": 29.94,
+   "precio_antes": 42.94,
+   "añadido": "2026-12-30T12:42:09.841309+00:00"
+  },
+  {
+   "asin": "B083JKPCFB",
+   "titulo": "Kérastase Genesis Sérum Anti-chute Tratamiento Anticaída Profesional 90ml",
+   "imagen": "",
+   "marca": "KÉRASTASE",
+   "descuento": 29,
+   "rating": 4.5,
+   "resenas": 13299,
+   "ventas": 7000,
+   "tendencia": 2.36,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 61.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 8,
+    "valoracion": 9
+   },
+   "categoria": "Belleza",
+   "confianza": 3,
+   "rango": 14,
+   "precio": 27.95,
+   "precio_antes": 39.35,
+   "añadido": "2026-12-30T12:42:09.841309+00:00"
+  },
+  {
    "asin": "B0FTP2BCY8",
    "titulo": "PUMA Zapatillas Club II Era Unisex, White-Mauve Mist, 48 EU",
    "imagen": "",
@@ -194,22 +278,24 @@
   "B0DCK6TBZ1": "2026-12-30T09:42:18.736864+00:00",
   "B0FT41H5XW": "2026-12-30T10:29:21.797249+00:00",
   "B0FJM24KXM": "2026-12-30T11:14:28.082931+00:00",
-  "B0DP1MRNXM": "2026-12-30T11:55:37.795488+00:00"
+  "B0DP1MRNXM": "2026-12-30T11:55:37.795488+00:00",
+  "B0FCG4B4C7": "2026-12-30T12:42:09.841309+00:00"
  },
- "ultimo_scan": "2026-12-30T11:14:28.082931+00:00",
- "ultimo_post": "2026-12-30T11:55:37.795488+00:00",
+ "ultimo_scan": "2026-12-30T12:42:09.841309+00:00",
+ "ultimo_post": "2026-12-30T12:42:09.841309+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 4,
+  "n": 5,
   "marcas": [
    "Crocs",
    "adidas",
    "PHILIPS",
-   "Oral-B"
+   "Oral-B",
+   "Samsung"
   ],
   "buffer": {
-   "x": 3
+   "x": 4
   }
  },
  "categorias": {
@@ -2550,7 +2636,43 @@
   "B0CL1HSDT6": "2026-12-30T11:14:28.082931+00:00",
   "B0FJN3BTPV": "2026-12-30T11:14:28.082931+00:00",
   "B0G92BW9MS": "2026-12-30T11:14:28.082931+00:00",
-  "B0FHPXTN4S": "2026-12-30T11:14:28.082931+00:00"
+  "B0FHPXTN4S": "2026-12-30T11:14:28.082931+00:00",
+  "B0GLFTSRWZ": "2026-12-30T12:42:09.841309+00:00",
+  "B0FWKLTJYC": "2026-12-30T12:42:09.841309+00:00",
+  "B0BSQPL2V5": "2026-12-30T12:42:09.841309+00:00",
+  "B0GVG7VJ3S": "2026-12-30T12:42:09.841309+00:00",
+  "B0FCG24KMG": "2026-12-30T12:42:09.841309+00:00",
+  "B0HJZRDTKN": "2026-12-30T12:42:09.841309+00:00",
+  "B0CWB6N2WM": "2026-12-30T12:42:09.841309+00:00",
+  "B0HWJDGR83": "2026-12-30T12:42:09.841309+00:00",
+  "B0F1XB1NCM": "2026-12-30T12:42:09.841309+00:00",
+  "B09TV8XZ66": "2026-12-30T12:42:09.841309+00:00",
+  "B0GHNBV8WS": "2026-12-30T12:42:09.841309+00:00",
+  "B01EB5XTDY": "2026-12-30T12:42:09.841309+00:00",
+  "B0HKSL2HG9": "2026-12-30T12:42:09.841309+00:00",
+  "B0CNH8LW38": "2026-12-30T12:42:09.841309+00:00",
+  "B0D6PT19TF": "2026-12-30T12:42:09.841309+00:00",
+  "B0B5FGHMH2": "2026-12-30T12:42:09.841309+00:00",
+  "B0HM71LS9N": "2026-12-30T12:42:09.841309+00:00",
+  "B0GCMBTP43": "2026-12-30T12:42:09.841309+00:00",
+  "B0HK1FDQKN": "2026-12-30T12:42:09.841309+00:00",
+  "B0HHDZ95JB": "2026-12-30T12:42:09.841309+00:00",
+  "B0BNR3CCYB": "2026-12-30T12:42:09.841309+00:00",
+  "B0HCVM44VS": "2026-12-30T12:42:09.841309+00:00",
+  "B0GFNHVBK6": "2026-12-30T12:42:09.841309+00:00",
+  "B0HTF8TYFD": "2026-12-30T12:42:09.841309+00:00",
+  "B0D2G5X5T9": "2026-12-30T12:42:09.841309+00:00",
+  "B0D4PV3MLB": "2026-12-30T12:42:09.841309+00:00",
+  "B0DBDMPJFB": "2026-12-30T12:42:09.841309+00:00",
+  "B0FMPVGHRD": "2026-12-30T12:42:09.841309+00:00",
+  "B09QLHKQTX": "2026-12-30T12:42:09.841309+00:00",
+  "B0DGL8CVPD": "2026-12-30T12:42:09.841309+00:00",
+  "B0145WDNF2": "2026-12-30T12:42:09.841309+00:00",
+  "B0CT91XF28": "2026-12-30T12:42:09.841309+00:00",
+  "B0C12CPQNG": "2026-12-30T12:42:09.841309+00:00",
+  "B0FR9B3Q5R": "2026-12-30T12:42:09.841309+00:00",
+  "B0GSJSJD81": "2026-12-30T12:42:09.841309+00:00",
+  "B0GFCVDF4Z": "2026-12-30T12:42:09.841309+00:00"
  },
  "buffer": {
   "canales": {
@@ -2563,11 +2685,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T11:55:37.795488+00:00",
+ "flash_ultimo_scan": "2026-12-30T12:42:09.841309+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Hogar y cocina",
   "Salud y cuidado personal",
   "Electrónica",
   "Juguetes y juegos",
@@ -2576,7 +2697,8 @@
   "Moda",
   "Moda",
   "Belleza",
-  "Salud y cuidado personal"
+  "Salud y cuidado personal",
+  "Electrónica"
  ],
- "tokens_keepa": 1190
+ "tokens_keepa": 1015
 }
