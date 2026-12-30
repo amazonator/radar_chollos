@@ -29,6 +29,34 @@
    "añadido": "2026-12-30T12:42:09.841309+00:00"
   },
   {
+   "asin": "B07SL6VFS3",
+   "titulo": "PHILIPS 325E1C Monitor 32 Pulgadas 75Hz Panel VA, 4ms GtG, (2560x1440 HDMI 1x 1.4 DP 1x 1.2) Negro",
+   "imagen": "",
+   "marca": "PHILIPS",
+   "descuento": 22,
+   "rating": 4.4,
+   "resenas": 1717,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 65.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 10,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Informática",
+   "confianza": 3,
+   "rango": 179,
+   "precio": 160.3,
+   "precio_antes": 206.67,
+   "añadido": "2026-12-30T14:35:06.393229+00:00"
+  },
+  {
    "asin": "B07SFMBV48",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 48 EU",
    "imagen": "",
@@ -85,6 +113,34 @@
    "añadido": "2026-12-30T13:42:43.255767+00:00"
   },
   {
+   "asin": "B0DJMD7Z89",
+   "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 35,
+   "rating": 4.5,
+   "resenas": 3483,
+   "ventas": null,
+   "tendencia": 1.39,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 73.0,
+   "puntos": {
+    "descuento": 26,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 160,
+   "precio": 26.99,
+   "precio_antes": 41.47,
+   "añadido": "2026-12-30T14:35:06.393229+00:00"
+  },
+  {
    "asin": "B0FW7LBMMG",
    "titulo": "adidas Hombre Runfalcon 6 Shoes, Olive strata/Shadow Olive/Core Black, 39 1/3 EU",
    "imagen": "",
@@ -139,6 +195,34 @@
    "precio": 25.5,
    "precio_antes": 36.91,
    "añadido": "2026-12-30T09:42:18.736864+00:00"
+  },
+  {
+   "asin": "B0F1XLMGH3",
+   "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 35.5 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.6,
+   "resenas": 2048,
+   "ventas": null,
+   "tendencia": 1.39,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 18,
+   "precio": 26.6,
+   "precio_antes": 33.61,
+   "añadido": "2026-12-30T14:35:06.393229+00:00"
   },
   {
    "asin": "B0FWKPR94L",
@@ -309,6 +393,34 @@
    "añadido": "2026-12-30T11:14:28.082931+00:00"
   },
   {
+   "asin": "B0CKS1XYGZ",
+   "titulo": "adidas Hombre Runfalcon 5 Running Shoes, Cloud White/Cloud White/Cloud White, 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.4,
+   "resenas": 13621,
+   "ventas": null,
+   "tendencia": 1.14,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 276,
+   "precio": 33.0,
+   "precio_antes": 41.76,
+   "añadido": "2026-12-30T14:35:06.393229+00:00"
+  },
+  {
    "asin": "B09QMB7V2T",
    "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
    "imagen": "",
@@ -335,6 +447,34 @@
    "precio": 25.89,
    "precio_antes": 34.5,
    "añadido": "2026-12-30T11:14:28.082931+00:00"
+  },
+  {
+   "asin": "B095HXNBSC",
+   "titulo": "Helly Hansen Botas de Cuero Hombre Pinehurst – Zapatos de Cuero Impermeables con Comodidad Ligera",
+   "imagen": "",
+   "marca": "Helly Hansen",
+   "descuento": 28,
+   "rating": 4.5,
+   "resenas": 793,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 53.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 2,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 204,
+   "precio": 55.2,
+   "precio_antes": 76.38,
+   "añadido": "2026-12-30T14:35:06.393229+00:00"
   },
   {
    "asin": "B08Y3BW8RM",
@@ -420,24 +560,26 @@
   "B0FJM24KXM": "2026-12-30T11:14:28.082931+00:00",
   "B0DP1MRNXM": "2026-12-30T11:55:37.795488+00:00",
   "B0FCG4B4C7": "2026-12-30T12:42:09.841309+00:00",
-  "B083JKPCFB": "2026-12-30T13:42:43.255767+00:00"
+  "B083JKPCFB": "2026-12-30T13:42:43.255767+00:00",
+  "B0CNJZSJZP": "2026-12-30T14:35:06.393229+00:00"
  },
- "ultimo_scan": "2026-12-30T13:42:43.255767+00:00",
- "ultimo_post": "2026-12-30T13:42:43.255767+00:00",
+ "ultimo_scan": "2026-12-30T14:35:06.393229+00:00",
+ "ultimo_post": "2026-12-30T14:35:06.393229+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 6,
+  "n": 7,
   "marcas": [
    "Crocs",
    "adidas",
    "PHILIPS",
    "Oral-B",
    "Samsung",
-   "KÉRASTASE"
+   "KÉRASTASE",
+   "Levi's"
   ],
   "buffer": {
-   "x": 4
+   "x": 5
   }
  },
  "categorias": {
@@ -2848,7 +2990,41 @@
   "B0HN6SYT76": "2026-12-30T13:42:43.255767+00:00",
   "B0HJ5BKXH1": "2026-12-30T13:42:43.255767+00:00",
   "B0CYTBGT78": "2026-12-30T13:42:43.255767+00:00",
-  "B0HPJF9NJC": "2026-12-30T13:42:43.255767+00:00"
+  "B0HPJF9NJC": "2026-12-30T13:42:43.255767+00:00",
+  "B0CB22V5R1": "2026-12-30T14:35:06.393229+00:00",
+  "B0GVG1SRXN": "2026-12-30T14:35:06.393229+00:00",
+  "B0FCFY6WG6": "2026-12-30T14:35:06.393229+00:00",
+  "B0DP1P5RZP": "2026-12-30T14:35:06.393229+00:00",
+  "B0HL8YTVJ2": "2026-12-30T14:35:06.393229+00:00",
+  "B0HQJ2SCG6": "2026-12-30T14:35:06.393229+00:00",
+  "B0GHMZD2DM": "2026-12-30T14:35:06.393229+00:00",
+  "B0CPJHD39R": "2026-12-30T14:35:06.393229+00:00",
+  "B0FT43MZZQ": "2026-12-30T14:35:06.393229+00:00",
+  "B0G6X3MFX9": "2026-12-30T14:35:06.393229+00:00",
+  "B0HJR787ST": "2026-12-30T14:35:06.393229+00:00",
+  "B0FWTB32RF": "2026-12-30T14:35:06.393229+00:00",
+  "B0C5F63C2L": "2026-12-30T14:35:06.393229+00:00",
+  "B0GZZM4CXF": "2026-12-30T14:35:06.393229+00:00",
+  "B0HNMHQV8P": "2026-12-30T14:35:06.393229+00:00",
+  "B0HPT3X4JX": "2026-12-30T14:35:06.393229+00:00",
+  "B0D2JD7MY5": "2026-12-30T14:35:06.393229+00:00",
+  "B0HTSZ4MP7": "2026-12-30T14:35:06.393229+00:00",
+  "B0G7KR88LP": "2026-12-30T14:35:06.393229+00:00",
+  "B0FWTG5DW2": "2026-12-30T14:35:06.393229+00:00",
+  "B0C33R51Z5": "2026-12-30T14:35:06.393229+00:00",
+  "B014GMZJSK": "2026-12-30T14:35:06.393229+00:00",
+  "B0HMD1R6T7": "2026-12-30T14:35:06.393229+00:00",
+  "B08S31G3M1": "2026-12-30T14:35:06.393229+00:00",
+  "B0H81VB3BM": "2026-12-30T14:35:06.393229+00:00",
+  "B0CXPSDM99": "2026-12-30T14:35:06.393229+00:00",
+  "B077MG6DHH": "2026-12-30T14:35:06.393229+00:00",
+  "B0B8N5WNHC": "2026-12-30T14:35:06.393229+00:00",
+  "B0HKN11F4D": "2026-12-30T14:35:06.393229+00:00",
+  "B093LSJJMY": "2026-12-30T14:35:06.393229+00:00",
+  "B001OC6D3Q": "2026-12-30T14:35:06.393229+00:00",
+  "B07JRC97JJ": "2026-12-30T14:35:06.393229+00:00",
+  "B0CWS1BYJ6": "2026-12-30T14:35:06.393229+00:00",
+  "B0FXMR96RP": "2026-12-30T14:35:06.393229+00:00"
  },
  "buffer": {
   "canales": {
@@ -2861,11 +3037,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T13:42:43.255767+00:00",
+ "flash_ultimo_scan": "2026-12-30T14:35:06.393229+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Electrónica",
   "Juguetes y juegos",
   "Electrónica",
   "Moda",
@@ -2874,7 +3049,8 @@
   "Belleza",
   "Salud y cuidado personal",
   "Electrónica",
-  "Belleza"
+  "Belleza",
+  "Moda"
  ],
- "tokens_keepa": 1010
+ "tokens_keepa": 1005
 }
