@@ -1,62 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0DP1MRNXM",
-   "titulo": "Oral-B iO 2 Cepillo de Dientes Eléctrico con 1 Cabezal, Negro Noche",
-   "imagen": "",
-   "marca": "Oral-B",
-   "descuento": 25,
-   "rating": 4.2,
-   "resenas": 3264,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 72.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 7,
-    "ranking": 21,
-    "marca": 20,
-    "valoracion": 5
-   },
-   "categoria": "Salud y cuidado personal",
-   "confianza": 3,
-   "rango": 39,
-   "precio": 44.95,
-   "precio_antes": 60.15,
-   "añadido": "2026-12-30T11:14:28.082931+00:00"
-  },
-  {
-   "asin": "B09QMB7V2T",
-   "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
-   "imagen": "",
-   "marca": "SPC",
-   "descuento": 25,
-   "rating": 4.1,
-   "resenas": 3142,
-   "ventas": 1000,
-   "tendencia": 1.5,
-   "top": true,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 57.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 4,
-    "ranking": 21,
-    "marca": 8,
-    "valoracion": 5
-   },
-   "categoria": "Electrónica",
-   "confianza": 3,
-   "rango": 44,
-   "precio": 25.89,
-   "precio_antes": 34.5,
-   "añadido": "2026-12-30T11:14:28.082931+00:00"
-  },
-  {
    "asin": "B0FTP2BCY8",
    "titulo": "PUMA Zapatillas Club II Era Unisex, White-Mauve Mist, 48 EU",
    "imagen": "",
@@ -169,6 +113,34 @@
    "añadido": "2026-12-30T11:14:28.082931+00:00"
   },
   {
+   "asin": "B09QMB7V2T",
+   "titulo": "SPC Stella 2 - Teléfono móvil para Mayores, Teclas Grandes y Base de Carga",
+   "imagen": "",
+   "marca": "SPC",
+   "descuento": 25,
+   "rating": 4.1,
+   "resenas": 3142,
+   "ventas": 1000,
+   "tendencia": 1.5,
+   "top": true,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 57.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 8,
+    "valoracion": 5
+   },
+   "categoria": "Electrónica",
+   "confianza": 3,
+   "rango": 44,
+   "precio": 25.89,
+   "precio_antes": 34.5,
+   "añadido": "2026-12-30T11:14:28.082931+00:00"
+  },
+  {
    "asin": "B00NA5TMC4",
    "titulo": "Calvin Klein Calzoncillos Hip Briefs Hombre Pack de 3 Ropa Interior, Blanco (White), S",
    "imagen": "",
@@ -221,21 +193,23 @@
   "B0GGHKXWS7": "2026-12-29T22:44:58.713001+00:00",
   "B0DCK6TBZ1": "2026-12-30T09:42:18.736864+00:00",
   "B0FT41H5XW": "2026-12-30T10:29:21.797249+00:00",
-  "B0FJM24KXM": "2026-12-30T11:14:28.082931+00:00"
+  "B0FJM24KXM": "2026-12-30T11:14:28.082931+00:00",
+  "B0DP1MRNXM": "2026-12-30T11:55:37.795488+00:00"
  },
  "ultimo_scan": "2026-12-30T11:14:28.082931+00:00",
- "ultimo_post": "2026-12-30T11:14:28.082931+00:00",
+ "ultimo_post": "2026-12-30T11:55:37.795488+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-30",
-  "n": 3,
+  "n": 4,
   "marcas": [
    "Crocs",
    "adidas",
-   "PHILIPS"
+   "PHILIPS",
+   "Oral-B"
   ],
   "buffer": {
-   "x": 2
+   "x": 3
   }
  },
  "categorias": {
@@ -2589,11 +2563,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-30T11:14:28.082931+00:00",
+ "flash_ultimo_scan": "2026-12-30T11:55:37.795488+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Hogar y cocina",
   "Hogar y cocina",
   "Salud y cuidado personal",
   "Electrónica",
@@ -2602,7 +2575,8 @@
   "Moda",
   "Moda",
   "Moda",
-  "Belleza"
+  "Belleza",
+  "Salud y cuidado personal"
  ],
- "tokens_keepa": 1009
+ "tokens_keepa": 1190
 }
