@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B07MC3LJ93",
-   "titulo": "Skechers Mujer Graceful Get Connected Zapatillas, Lavender Mesh, 38.5 EU",
-   "imagen": "",
-   "marca": "Skechers",
-   "descuento": 32,
-   "rating": 4.6,
-   "resenas": 76943,
-   "ventas": null,
-   "tendencia": 1.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 79.0,
-   "puntos": {
-    "descuento": 23,
-    "precio": 7,
-    "ranking": 23,
-    "marca": 17,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 4,
-   "precio": 36.95,
-   "precio_antes": 54.6,
-   "añadido": "2026-12-31T10:31:47.263608+00:00"
-  },
-  {
    "asin": "B07S9WFQL1",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 40 EU",
    "imagen": "",
@@ -141,6 +113,34 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
+   "asin": "B081BJ4XRX",
+   "titulo": "Columbia Hombre Forro polar Fast Trek II con cremallera completa",
+   "imagen": "",
+   "marca": "Columbia",
+   "descuento": 31,
+   "rating": 4.5,
+   "resenas": 9645,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 70.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 106,
+   "precio": 39.95,
+   "precio_antes": 57.91,
+   "añadido": "2026-12-31T11:28:36.390889+00:00"
+  },
+  {
    "asin": "B0DNNW11WZ",
    "titulo": "Levi's 511 Slim v5, Jeans Hombre, Take It from The Top, 32W / 34L",
    "imagen": "",
@@ -197,6 +197,34 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
+   "asin": "B0CB1STJT3",
+   "titulo": "adidas Hombre Strutter Shoes, FTWR White/Dark Blue/Matte Silver, 36 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 22,
+   "rating": 4.4,
+   "resenas": 17588,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 23,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 9,
+   "precio": 29.94,
+   "precio_antes": 38.42,
+   "añadido": "2026-12-31T11:28:36.390889+00:00"
+  },
+  {
    "asin": "B0F1XLMGH3",
    "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 35.5 EU",
    "imagen": "",
@@ -223,6 +251,34 @@
    "precio": 26.6,
    "precio_antes": 33.61,
    "añadido": "2026-12-31T10:31:47.263608+00:00"
+  },
+  {
+   "asin": "B07BQXDZMV",
+   "titulo": "Skechers - 52631-GYNV_48,5, zapatos para correr , GREY,",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 24,
+   "rating": 4.5,
+   "resenas": 23844,
+   "ventas": null,
+   "tendencia": 1.76,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 63.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 116,
+   "precio": 53.0,
+   "precio_antes": 69.49,
+   "añadido": "2026-12-31T11:28:36.390889+00:00"
   }
  ],
  "publicados": {
@@ -265,20 +321,22 @@
   "B08Y3BW8RM": "2026-12-30T21:53:23.288677+00:00",
   "B0DR6WDG8H": "2026-12-30T22:31:51.681737+00:00",
   "B0FTNHMN28": "2026-12-31T09:36:56.190742+00:00",
-  "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00"
+  "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00",
+  "B07MC3LJ93": "2026-12-31T11:28:36.390889+00:00"
  },
- "ultimo_scan": "2026-12-31T10:31:47.263608+00:00",
- "ultimo_post": "2026-12-31T10:31:47.263608+00:00",
+ "ultimo_scan": "2026-12-31T11:28:36.390889+00:00",
+ "ultimo_post": "2026-12-31T11:28:36.390889+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 2,
+  "n": 3,
   "marcas": [
    "PUMA",
-   "Oral-B"
+   "Oral-B",
+   "Skechers"
   ],
   "buffer": {
-   "x": 2
+   "x": 3
   }
  },
  "categorias": {
@@ -2620,7 +2678,44 @@
   "B0HF4JW86X": "2026-12-31T10:31:47.263608+00:00",
   "B0CL1HJSKS": "2026-12-31T10:31:47.263608+00:00",
   "B0HTF8TYFD": "2026-12-31T10:31:47.263608+00:00",
-  "B0GCMBTP43": "2026-12-31T10:31:47.263608+00:00"
+  "B0GCMBTP43": "2026-12-31T10:31:47.263608+00:00",
+  "B0HCVJT89K": "2026-12-31T11:28:36.390889+00:00",
+  "B0C1J4JCLN": "2026-12-31T11:28:36.390889+00:00",
+  "B08HBF73B1": "2026-12-31T11:28:36.390889+00:00",
+  "B0GVG7VJ3S": "2026-12-31T11:28:36.390889+00:00",
+  "B0FT3Y635C": "2026-12-31T11:28:36.390889+00:00",
+  "B0D54SGK8H": "2026-12-31T11:28:36.390889+00:00",
+  "B0F5FKXFDH": "2026-12-31T11:28:36.390889+00:00",
+  "B0FW9TVP4J": "2026-12-31T11:28:36.390889+00:00",
+  "B0FXXZ3TS2": "2026-12-31T11:28:36.390889+00:00",
+  "B0HM3XQJTH": "2026-12-31T11:28:36.390889+00:00",
+  "B0HHNY9HR9": "2026-12-31T11:28:36.390889+00:00",
+  "B09QLGJ6LW": "2026-12-31T11:28:36.390889+00:00",
+  "B07S6NSZT3": "2026-12-31T11:28:36.390889+00:00",
+  "B0HKN2ZY5M": "2026-12-31T11:28:36.390889+00:00",
+  "B0CB1TGSW1": "2026-12-31T11:28:36.390889+00:00",
+  "B0GFN6V82S": "2026-12-31T11:28:36.390889+00:00",
+  "B0HJR4DCB4": "2026-12-31T11:28:36.390889+00:00",
+  "B0FR9B3Q5R": "2026-12-31T11:28:36.390889+00:00",
+  "B0HFWJVKW1": "2026-12-31T11:28:36.390889+00:00",
+  "B0CYTBGT78": "2026-12-31T11:28:36.390889+00:00",
+  "B0HTQ5GNBC": "2026-12-31T11:28:36.390889+00:00",
+  "B0GQ7YPC4L": "2026-12-31T11:28:36.390889+00:00",
+  "B0FMPVGHRD": "2026-12-31T11:28:36.390889+00:00",
+  "B0DGL8CVPD": "2026-12-31T11:28:36.390889+00:00",
+  "B0G7KR88LP": "2026-12-31T11:28:36.390889+00:00",
+  "B0CT91XF28": "2026-12-31T11:28:36.390889+00:00",
+  "B0HHDZ95JB": "2026-12-31T11:28:36.390889+00:00",
+  "B0C12CPQNG": "2026-12-31T11:28:36.390889+00:00",
+  "B0DMDNLJH9": "2026-12-31T11:28:36.390889+00:00",
+  "B0FDK394R7": "2026-12-31T11:28:36.390889+00:00",
+  "B0GFCH77LS": "2026-12-31T11:28:36.390889+00:00",
+  "B0FPQS8J1X": "2026-12-31T11:28:36.390889+00:00",
+  "B0D2J7C6SN": "2026-12-31T11:28:36.390889+00:00",
+  "B0HJZ11WYJ": "2026-12-31T11:28:36.390889+00:00",
+  "B0HJQKCRH9": "2026-12-31T11:28:36.390889+00:00",
+  "B0FXMR96RP": "2026-12-31T11:28:36.390889+00:00",
+  "B0HJ5BKXH1": "2026-12-31T11:28:36.390889+00:00"
  },
  "buffer": {
   "canales": {
@@ -2633,11 +2728,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T10:31:47.263608+00:00",
+ "flash_ultimo_scan": "2026-12-31T11:28:36.390889+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Hogar y cocina",
   "Belleza",
   "Moda",
   "Moda",
@@ -2646,7 +2740,8 @@
   "Moda",
   "Moda",
   "Moda",
-  "Salud y cuidado personal"
+  "Salud y cuidado personal",
+  "Moda"
  ],
- "tokens_keepa": 1008
+ "tokens_keepa": 1014
 }
