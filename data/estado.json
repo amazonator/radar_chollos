@@ -475,34 +475,6 @@
    "precio": 59.99,
    "precio_antes": 76.87,
    "añadido": "2026-12-31T14:06:29.953684+00:00"
-  },
-  {
-   "asin": "B08S3PK5QR",
-   "titulo": "SAGUARO Hombre Mujer Minimalistas Zapatillas de Trail Running Ligeras y Respirable Zapatos Descalzos Gym Playa Calzado de Deportes Acuaticos para Correr Senderismo, Rubi Rojo 37 EU",
-   "imagen": "",
-   "marca": "SAGUARO",
-   "descuento": 21,
-   "rating": 4.5,
-   "resenas": 9836,
-   "ventas": null,
-   "tendencia": 1.87,
-   "top": false,
-   "vendedor": "Xubrave",
-   "minimo90": true,
-   "score": 52.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 7,
-    "ranking": 14,
-    "marca": 8,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 1,
-   "rango": 161,
-   "precio": 30.86,
-   "precio_antes": 38.87,
-   "añadido": "2026-12-31T14:06:29.953684+00:00"
   }
  ],
  "publicados": {
@@ -552,14 +524,15 @@
   "B0HCVM44VS": "2026-12-31T14:06:29.953684+00:00",
   "B0CHMPNCM4": "2026-12-31T14:59:19.509056+00:00",
   "B0DCKBD9QW": "2026-12-31T15:46:27.346967+00:00",
-  "B0DNNW11WZ": "2026-12-31T16:40:23.758201+00:00"
+  "B0DNNW11WZ": "2026-12-31T16:40:23.758201+00:00",
+  "B08S3PK5QR": "2026-12-31T17:27:45.955904+00:00"
  },
  "ultimo_scan": "2026-12-31T16:40:23.758201+00:00",
- "ultimo_post": "2026-12-31T16:40:23.758201+00:00",
+ "ultimo_post": "2026-12-31T17:27:45.955904+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 9,
+  "n": 10,
   "marcas": [
    "PUMA",
    "Oral-B",
@@ -569,7 +542,8 @@
    "Cecotec",
    "PHILIPS",
    "Crocs",
-   "Levi's"
+   "Levi's",
+   "SAGUARO"
   ],
   "buffer": {
    "x": 7
@@ -2999,11 +2973,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T16:40:23.758201+00:00",
+ "flash_ultimo_scan": "2026-12-31T17:27:45.955904+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Moda",
   "Salud y cuidado personal",
   "Moda",
@@ -3012,7 +2985,8 @@
   "Belleza",
   "Belleza",
   "Moda",
+  "Moda",
   "Moda"
  ],
- "tokens_keepa": 1006
+ "tokens_keepa": 1190
 }
