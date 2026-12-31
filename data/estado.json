@@ -141,34 +141,6 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
-   "asin": "B0DCKBD9QW",
-   "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 28-29",
-   "imagen": "",
-   "marca": "Crocs",
-   "descuento": 28,
-   "rating": 4.8,
-   "resenas": 54539,
-   "ventas": null,
-   "tendencia": 1.11,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 71.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 4,
-    "ranking": 21,
-    "marca": 17,
-    "valoracion": 10
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 36,
-   "precio": 28.53,
-   "precio_antes": 39.69,
-   "añadido": "2026-12-31T14:06:29.953684+00:00"
-  },
-  {
    "asin": "B0DJMD7Z89",
    "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 40 EU",
    "imagen": "",
@@ -578,14 +550,15 @@
   "B07S9WFQL1": "2026-12-31T12:11:36.950162+00:00",
   "B081BJ4XRX": "2026-12-31T13:07:24.815146+00:00",
   "B0HCVM44VS": "2026-12-31T14:06:29.953684+00:00",
-  "B0CHMPNCM4": "2026-12-31T14:59:19.509056+00:00"
+  "B0CHMPNCM4": "2026-12-31T14:59:19.509056+00:00",
+  "B0DCKBD9QW": "2026-12-31T15:46:27.346967+00:00"
  },
  "ultimo_scan": "2026-12-31T14:59:19.509056+00:00",
- "ultimo_post": "2026-12-31T14:59:19.509056+00:00",
+ "ultimo_post": "2026-12-31T15:46:27.346967+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 7,
+  "n": 8,
   "marcas": [
    "PUMA",
    "Oral-B",
@@ -593,10 +566,11 @@
    "adidas",
    "Columbia",
    "Cecotec",
-   "PHILIPS"
+   "PHILIPS",
+   "Crocs"
   ],
   "buffer": {
-   "x": 6
+   "x": 7
   }
  },
  "categorias": {
@@ -3057,11 +3031,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T14:59:19.509056+00:00",
+ "flash_ultimo_scan": "2026-12-31T15:46:27.346967+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Moda",
   "Moda",
   "Moda",
@@ -3070,7 +3043,8 @@
   "Moda",
   "Moda",
   "Belleza",
-  "Belleza"
+  "Belleza",
+  "Moda"
  ],
- "tokens_keepa": 1008
+ "tokens_keepa": 1190
 }
