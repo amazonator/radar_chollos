@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B0BWNV5VT2",
+   "titulo": "Oral-B Sensitive Clean Cabezales de Recambio Originales, Blanco, Pack de 12",
+   "imagen": "",
+   "marca": "Oral-B",
+   "descuento": 26,
+   "rating": 4.6,
+   "resenas": 15932,
+   "ventas": 100,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 66.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Salud y cuidado personal",
+   "confianza": 3,
+   "rango": 151,
+   "precio": 27.95,
+   "precio_antes": 37.95,
+   "añadido": "2026-12-31T13:07:24.815146+00:00"
+  },
+  {
    "asin": "B07SD3W9SN",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 42 EU",
    "imagen": "",
@@ -85,32 +113,32 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
-   "asin": "B081BJ4XRX",
-   "titulo": "Columbia Hombre Forro polar Fast Trek II con cremallera completa",
+   "asin": "B0DCK5THZL",
+   "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 33-34",
    "imagen": "",
-   "marca": "Columbia",
-   "descuento": 31,
-   "rating": 4.5,
-   "resenas": 9645,
+   "marca": "Crocs",
+   "descuento": 22,
+   "rating": 4.8,
+   "resenas": 53786,
    "ventas": null,
-   "tendencia": 3.0,
+   "tendencia": 1.11,
    "top": false,
    "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 70.0,
+   "minimo90": true,
+   "score": 69.0,
    "puntos": {
-    "descuento": 23,
+    "descuento": 14,
     "precio": 7,
-    "ranking": 14,
+    "ranking": 21,
     "marca": 17,
-    "valoracion": 9
+    "valoracion": 10
    },
    "categoria": "Moda",
    "confianza": 3,
-   "rango": 106,
-   "precio": 39.95,
-   "precio_antes": 57.91,
-   "añadido": "2026-12-31T11:28:36.390889+00:00"
+   "rango": 36,
+   "precio": 31.36,
+   "precio_antes": 40.28,
+   "añadido": "2026-12-31T13:07:24.815146+00:00"
   },
   {
    "asin": "B0DNNW11WZ",
@@ -225,6 +253,34 @@
    "añadido": "2026-12-31T10:31:47.263608+00:00"
   },
   {
+   "asin": "B0DJC6R9H3",
+   "titulo": "PUMA Zapatillas Club II Era Unisex, Mauve Mist-Wild Green, 44 EU",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 28,
+   "rating": 4.5,
+   "resenas": 4337,
+   "ventas": null,
+   "tendencia": 2.94,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 67.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 18,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 54,
+   "precio": 28.51,
+   "precio_antes": 39.39,
+   "añadido": "2026-12-31T13:07:24.815146+00:00"
+  },
+  {
    "asin": "B07BQXDZMV",
    "titulo": "Skechers - 52631-GYNV_48,5, zapatos para correr , GREY,",
    "imagen": "",
@@ -295,22 +351,24 @@
   "B0FTNHMN28": "2026-12-31T09:36:56.190742+00:00",
   "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00",
   "B07MC3LJ93": "2026-12-31T11:28:36.390889+00:00",
-  "B07S9WFQL1": "2026-12-31T12:11:36.950162+00:00"
+  "B07S9WFQL1": "2026-12-31T12:11:36.950162+00:00",
+  "B081BJ4XRX": "2026-12-31T13:07:24.815146+00:00"
  },
- "ultimo_scan": "2026-12-31T11:28:36.390889+00:00",
- "ultimo_post": "2026-12-31T12:11:36.950162+00:00",
+ "ultimo_scan": "2026-12-31T13:07:24.815146+00:00",
+ "ultimo_post": "2026-12-31T13:07:24.815146+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 4,
+  "n": 5,
   "marcas": [
    "PUMA",
    "Oral-B",
    "Skechers",
-   "adidas"
+   "adidas",
+   "Columbia"
   ],
   "buffer": {
-   "x": 4
+   "x": 5
   }
  },
  "categorias": {
@@ -2689,7 +2747,44 @@
   "B0HJZ11WYJ": "2026-12-31T11:28:36.390889+00:00",
   "B0HJQKCRH9": "2026-12-31T11:28:36.390889+00:00",
   "B0FXMR96RP": "2026-12-31T11:28:36.390889+00:00",
-  "B0HJ5BKXH1": "2026-12-31T11:28:36.390889+00:00"
+  "B0HJ5BKXH1": "2026-12-31T11:28:36.390889+00:00",
+  "B07DY4ZWYR": "2026-12-31T13:07:24.815146+00:00",
+  "B08HBXC63L": "2026-12-31T13:07:24.815146+00:00",
+  "B0HKVNKL1B": "2026-12-31T13:07:24.815146+00:00",
+  "B0F5FDCJ4H": "2026-12-31T13:07:24.815146+00:00",
+  "B0HKN4Y5DS": "2026-12-31T13:07:24.815146+00:00",
+  "B0HK1FDQKN": "2026-12-31T13:07:24.815146+00:00",
+  "B07S9S5DG3": "2026-12-31T13:07:24.815146+00:00",
+  "B0HJR787ST": "2026-12-31T13:07:24.815146+00:00",
+  "B0872N2JWV": "2026-12-31T13:07:24.815146+00:00",
+  "B0FDJYVVSW": "2026-12-31T13:07:24.815146+00:00",
+  "B0GVYYTNQ8": "2026-12-31T13:07:24.815146+00:00",
+  "B07CRG94G3": "2026-12-31T13:07:24.815146+00:00",
+  "B0HPJ89V9W": "2026-12-31T13:07:24.815146+00:00",
+  "B0DR6WCPVH": "2026-12-31T13:07:24.815146+00:00",
+  "B0F1KHQ3S6": "2026-12-31T13:07:24.815146+00:00",
+  "B0CNJZZXVM": "2026-12-31T13:07:24.815146+00:00",
+  "B0GHN2CXGN": "2026-12-31T13:07:24.815146+00:00",
+  "B0BLCP95R4": "2026-12-31T13:07:24.815146+00:00",
+  "B09KZV5LW8": "2026-12-31T13:07:24.815146+00:00",
+  "B0FP4V7P64": "2026-12-31T13:07:24.815146+00:00",
+  "B0DBDMPJFB": "2026-12-31T13:07:24.815146+00:00",
+  "B0GFNHVBK6": "2026-12-31T13:07:24.815146+00:00",
+  "B0FW31CHQG": "2026-12-31T13:07:24.815146+00:00",
+  "B0C5F63C2L": "2026-12-31T13:07:24.815146+00:00",
+  "B0HJH125WX": "2026-12-31T13:07:24.815146+00:00",
+  "B07JYTYFTD": "2026-12-31T13:07:24.815146+00:00",
+  "B0HN6PPGP8": "2026-12-31T13:07:24.815146+00:00",
+  "B0FS1JFDVG": "2026-12-31T13:07:24.815146+00:00",
+  "B0GGHPX5KM": "2026-12-31T13:07:24.815146+00:00",
+  "B0HHWG7PXQ": "2026-12-31T13:07:24.815146+00:00",
+  "B0FSSZP9VP": "2026-12-31T13:07:24.815146+00:00",
+  "B0HTSZ4MP7": "2026-12-31T13:07:24.815146+00:00",
+  "B0HJZDWRKV": "2026-12-31T13:07:24.815146+00:00",
+  "B0FNHKHTWK": "2026-12-31T13:07:24.815146+00:00",
+  "B0HN6SYT76": "2026-12-31T13:07:24.815146+00:00",
+  "B0HJGN7PTN": "2026-12-31T13:07:24.815146+00:00",
+  "B0HNMHQV8P": "2026-12-31T13:07:24.815146+00:00"
  },
  "buffer": {
   "canales": {
@@ -2702,7 +2797,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T12:11:36.950162+00:00",
+ "flash_ultimo_scan": "2026-12-31T13:07:24.815146+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2712,10 +2807,10 @@
   "Moda",
   "Moda",
   "Moda",
-  "Moda",
   "Salud y cuidado personal",
+  "Moda",
   "Moda",
   "Moda"
  ],
- "tokens_keepa": 1190
+ "tokens_keepa": 1019
 }
