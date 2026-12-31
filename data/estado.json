@@ -141,34 +141,6 @@
    "añadido": "2026-12-31T16:40:23.758201+00:00"
   },
   {
-   "asin": "B0FWDF9Q3Y",
-   "titulo": "adidas Hombre Galaxy 8 Running Shoes, Frozen Lemon/Grey Four/Frozen Lemon, 46 2/3 EU",
-   "imagen": "",
-   "marca": "adidas",
-   "descuento": 23,
-   "rating": 4.7,
-   "resenas": 1610,
-   "ventas": null,
-   "tendencia": 0.68,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 72.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 7,
-    "ranking": 21,
-    "marca": 20,
-    "valoracion": 10
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 22,
-   "precio": 35.93,
-   "precio_antes": 46.52,
-   "añadido": "2026-12-31T09:36:56.190742+00:00"
-  },
-  {
    "asin": "B0DJMD7Z89",
    "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 40 EU",
    "imagen": "",
@@ -251,34 +223,6 @@
    "precio": 34.93,
    "precio_antes": 43.98,
    "añadido": "2026-12-31T14:06:29.953684+00:00"
-  },
-  {
-   "asin": "B0DCKB7HW8",
-   "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 30-31",
-   "imagen": "",
-   "marca": "Crocs",
-   "descuento": 21,
-   "rating": 4.8,
-   "resenas": 53786,
-   "ventas": null,
-   "tendencia": 1.08,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 69.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 7,
-    "ranking": 21,
-    "marca": 17,
-    "valoracion": 10
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 37,
-   "precio": 34.3,
-   "precio_antes": 43.31,
-   "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
    "asin": "B0CB1STJT3",
@@ -2949,7 +2893,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T21:05:41.986671+00:00",
+ "flash_ultimo_scan": "2026-12-31T21:46:13.588290+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2964,5 +2908,5 @@
   "Informática",
   "Deportes y aire libre"
  ],
- "tokens_keepa": 1014
+ "tokens_keepa": 1190
 }
