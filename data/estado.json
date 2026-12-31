@@ -29,34 +29,6 @@
    "añadido": "2026-12-31T13:07:24.815146+00:00"
   },
   {
-   "asin": "B001OC6D3Q",
-   "titulo": "HUDORA Scooter BigWheel 205 - Rodillo de Aluminio Estable - Patinete Urbano Ajustable y Plegable con Soporte - Patín Deportivo para niños y Adultos hasta 100kg",
-   "imagen": "",
-   "marca": "Hudora",
-   "descuento": 23,
-   "rating": 4.6,
-   "resenas": 22808,
-   "ventas": 100,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 54.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 9,
-    "ranking": 14,
-    "marca": 8,
-    "valoracion": 9
-   },
-   "categoria": "Deportes y aire libre",
-   "confianza": 3,
-   "rango": 147,
-   "precio": 60.2,
-   "precio_antes": 77.86,
-   "añadido": "2026-12-31T19:37:23.795356+00:00"
-  },
-  {
    "asin": "B07WG9RW2V",
    "titulo": "Skechers Uno Stand On Air, Zapatillas Mujer, Blanco 01, 36 EU Ancho",
    "imagen": "",
@@ -582,14 +554,15 @@
   "B0DCKBD9QW": "2026-12-31T15:46:27.346967+00:00",
   "B0DNNW11WZ": "2026-12-31T16:40:23.758201+00:00",
   "B08S3PK5QR": "2026-12-31T17:27:45.955904+00:00",
-  "B07CRG94G3": "2026-12-31T19:37:23.795356+00:00"
+  "B07CRG94G3": "2026-12-31T19:37:23.795356+00:00",
+  "B001OC6D3Q": "2026-12-31T20:20:09.639492+00:00"
  },
  "ultimo_scan": "2026-12-31T19:37:23.795356+00:00",
- "ultimo_post": "2026-12-31T19:37:23.795356+00:00",
+ "ultimo_post": "2026-12-31T20:20:09.639492+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 11,
+  "n": 12,
   "marcas": [
    "PUMA",
    "Oral-B",
@@ -601,7 +574,8 @@
    "Crocs",
    "Levi's",
    "SAGUARO",
-   "Seagate"
+   "Seagate",
+   "Hudora"
   ],
   "buffer": {
    "x": 7
@@ -3034,11 +3008,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T19:37:23.795356+00:00",
+ "flash_ultimo_scan": "2026-12-31T20:20:09.639492+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Salud y cuidado personal",
   "Moda",
   "Moda",
   "Moda",
@@ -3047,7 +3020,8 @@
   "Moda",
   "Moda",
   "Moda",
-  "Informática"
+  "Informática",
+  "Deportes y aire libre"
  ],
- "tokens_keepa": 995
+ "tokens_keepa": 1190
 }
