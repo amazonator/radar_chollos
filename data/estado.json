@@ -1,32 +1,32 @@
 {
  "cola": [
   {
-   "asin": "B09PZB7STZ",
-   "titulo": "Skechers Mujer Uno Stand On Air zapatilla de deporte, Blue Durabuck/ Mesh, 40 EU",
+   "asin": "B07MC3LJ93",
+   "titulo": "Skechers Mujer Graceful Get Connected Zapatillas, Lavender Mesh, 38.5 EU",
    "imagen": "",
    "marca": "Skechers",
-   "descuento": 31,
-   "rating": 4.5,
-   "resenas": 62453,
+   "descuento": 32,
+   "rating": 4.6,
+   "resenas": 76943,
    "ventas": null,
-   "tendencia": 2.25,
+   "tendencia": 1.0,
    "top": false,
    "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 77.0,
+   "minimo90": false,
+   "score": 79.0,
    "puntos": {
     "descuento": 23,
     "precio": 7,
-    "ranking": 21,
+    "ranking": 23,
     "marca": 17,
     "valoracion": 9
    },
    "categoria": "Moda",
    "confianza": 3,
-   "rango": 16,
-   "precio": 39.99,
-   "precio_antes": 58.26,
-   "añadido": "2026-12-30T21:53:23.288677+00:00"
+   "rango": 4,
+   "precio": 36.95,
+   "precio_antes": 54.6,
+   "añadido": "2026-12-31T10:31:47.263608+00:00"
   },
   {
    "asin": "B07S9WFQL1",
@@ -141,6 +141,34 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
+   "asin": "B0DNNW11WZ",
+   "titulo": "Levi's 511 Slim v5, Jeans Hombre, Take It from The Top, 32W / 34L",
+   "imagen": "",
+   "marca": "Levi's",
+   "descuento": 21,
+   "rating": 4.3,
+   "resenas": 18397,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 69.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 34,
+   "precio": 48.25,
+   "precio_antes": 60.91,
+   "añadido": "2026-12-31T10:31:47.263608+00:00"
+  },
+  {
    "asin": "B0DCKB7HW8",
    "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 30-31",
    "imagen": "",
@@ -167,6 +195,34 @@
    "precio": 34.3,
    "precio_antes": 43.31,
    "añadido": "2026-12-31T09:36:56.190742+00:00"
+  },
+  {
+   "asin": "B0F1XLMGH3",
+   "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 35.5 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.6,
+   "resenas": 2048,
+   "ventas": null,
+   "tendencia": 1.32,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 19,
+   "precio": 26.6,
+   "precio_antes": 33.61,
+   "añadido": "2026-12-31T10:31:47.263608+00:00"
   }
  ],
  "publicados": {
@@ -208,19 +264,21 @@
   "B095HY4BKM": "2026-12-30T21:12:18.016855+00:00",
   "B08Y3BW8RM": "2026-12-30T21:53:23.288677+00:00",
   "B0DR6WDG8H": "2026-12-30T22:31:51.681737+00:00",
-  "B0FTNHMN28": "2026-12-31T09:36:56.190742+00:00"
+  "B0FTNHMN28": "2026-12-31T09:36:56.190742+00:00",
+  "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00"
  },
- "ultimo_scan": "2026-12-31T09:36:56.190742+00:00",
- "ultimo_post": "2026-12-31T09:36:56.190742+00:00",
+ "ultimo_scan": "2026-12-31T10:31:47.263608+00:00",
+ "ultimo_post": "2026-12-31T10:31:47.263608+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 1,
+  "n": 2,
   "marcas": [
-   "PUMA"
+   "PUMA",
+   "Oral-B"
   ],
   "buffer": {
-   "x": 1
+   "x": 2
   }
  },
  "categorias": {
@@ -2526,7 +2584,43 @@
   "B0HWJDGR83": "2026-12-31T09:36:56.190742+00:00",
   "B0CNHW7K77": "2026-12-31T09:36:56.190742+00:00",
   "B01MZCCS4X": "2026-12-31T09:36:56.190742+00:00",
-  "B0C3WM7Z8C": "2026-12-31T09:36:56.190742+00:00"
+  "B0C3WM7Z8C": "2026-12-31T09:36:56.190742+00:00",
+  "B09B94956P": "2026-12-31T10:31:47.263608+00:00",
+  "B0HCVSMLL6": "2026-12-31T10:31:47.263608+00:00",
+  "B0CDZQ1KTY": "2026-12-31T10:31:47.263608+00:00",
+  "B0GMKJ31QC": "2026-12-31T10:31:47.263608+00:00",
+  "B0CPJG3XK5": "2026-12-31T10:31:47.263608+00:00",
+  "B0GFXTF9YR": "2026-12-31T10:31:47.263608+00:00",
+  "B0FT36VBP5": "2026-12-31T10:31:47.263608+00:00",
+  "B0HKVSYX5Q": "2026-12-31T10:31:47.263608+00:00",
+  "B0CW4FVMQ2": "2026-12-31T10:31:47.263608+00:00",
+  "B0HKSL2HG9": "2026-12-31T10:31:47.263608+00:00",
+  "B0HHS9GMBG": "2026-12-31T10:31:47.263608+00:00",
+  "B0GDX9CHGV": "2026-12-31T10:31:47.263608+00:00",
+  "B0HP9MTCNZ": "2026-12-31T10:31:47.263608+00:00",
+  "B0DZX8FFT9": "2026-12-31T10:31:47.263608+00:00",
+  "B0FJN3BTPV": "2026-12-31T10:31:47.263608+00:00",
+  "B0HLCP2B8N": "2026-12-31T10:31:47.263608+00:00",
+  "B0HHDZFJ6S": "2026-12-31T10:31:47.263608+00:00",
+  "B0HKH944BB": "2026-12-31T10:31:47.263608+00:00",
+  "B0HN215WLV": "2026-12-31T10:31:47.263608+00:00",
+  "B01EB5XTDY": "2026-12-31T10:31:47.263608+00:00",
+  "B0HJQXH28J": "2026-12-31T10:31:47.263608+00:00",
+  "B0CGDRSN48": "2026-12-31T10:31:47.263608+00:00",
+  "B0BNR3CCYB": "2026-12-31T10:31:47.263608+00:00",
+  "B0FHPXTN4S": "2026-12-31T10:31:47.263608+00:00",
+  "B0D2G5X5T9": "2026-12-31T10:31:47.263608+00:00",
+  "B0CPJHD39R": "2026-12-31T10:31:47.263608+00:00",
+  "B0H5WQ5JH8": "2026-12-31T10:31:47.263608+00:00",
+  "B0FT38L1VL": "2026-12-31T10:31:47.263608+00:00",
+  "B0CJWFXF4G": "2026-12-31T10:31:47.263608+00:00",
+  "B0B2K46KBM": "2026-12-31T10:31:47.263608+00:00",
+  "B09QXMZHV8": "2026-12-31T10:31:47.263608+00:00",
+  "B0CNH8LW38": "2026-12-31T10:31:47.263608+00:00",
+  "B0HF4JW86X": "2026-12-31T10:31:47.263608+00:00",
+  "B0CL1HJSKS": "2026-12-31T10:31:47.263608+00:00",
+  "B0HTF8TYFD": "2026-12-31T10:31:47.263608+00:00",
+  "B0GCMBTP43": "2026-12-31T10:31:47.263608+00:00"
  },
  "buffer": {
   "canales": {
@@ -2539,11 +2633,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T09:36:56.190742+00:00",
+ "flash_ultimo_scan": "2026-12-31T10:31:47.263608+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Deportes y aire libre",
   "Hogar y cocina",
   "Belleza",
   "Moda",
@@ -2552,7 +2645,8 @@
   "Moda",
   "Moda",
   "Moda",
-  "Moda"
+  "Moda",
+  "Salud y cuidado personal"
  ],
- "tokens_keepa": 1012
+ "tokens_keepa": 1008
 }
