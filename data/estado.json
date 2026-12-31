@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B07S9WFQL1",
-   "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 40 EU",
-   "imagen": "",
-   "marca": "adidas",
-   "descuento": 30,
-   "rating": 4.4,
-   "resenas": 17583,
-   "ventas": 100,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 77.0,
-   "puntos": {
-    "descuento": 23,
-    "precio": 4,
-    "ranking": 23,
-    "marca": 20,
-    "valoracion": 7
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 9,
-   "precio": 29.94,
-   "precio_antes": 42.88,
-   "añadido": "2026-12-31T09:36:56.190742+00:00"
-  },
-  {
    "asin": "B07SD3W9SN",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 42 EU",
    "imagen": "",
@@ -322,21 +294,23 @@
   "B0DR6WDG8H": "2026-12-30T22:31:51.681737+00:00",
   "B0FTNHMN28": "2026-12-31T09:36:56.190742+00:00",
   "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00",
-  "B07MC3LJ93": "2026-12-31T11:28:36.390889+00:00"
+  "B07MC3LJ93": "2026-12-31T11:28:36.390889+00:00",
+  "B07S9WFQL1": "2026-12-31T12:11:36.950162+00:00"
  },
  "ultimo_scan": "2026-12-31T11:28:36.390889+00:00",
- "ultimo_post": "2026-12-31T11:28:36.390889+00:00",
+ "ultimo_post": "2026-12-31T12:11:36.950162+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 3,
+  "n": 4,
   "marcas": [
    "PUMA",
    "Oral-B",
-   "Skechers"
+   "Skechers",
+   "adidas"
   ],
   "buffer": {
-   "x": 3
+   "x": 4
   }
  },
  "categorias": {
@@ -2728,11 +2702,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T11:28:36.390889+00:00",
+ "flash_ultimo_scan": "2026-12-31T12:11:36.950162+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Belleza",
   "Moda",
   "Moda",
   "Moda",
@@ -2741,7 +2714,8 @@
   "Moda",
   "Moda",
   "Salud y cuidado personal",
+  "Moda",
   "Moda"
  ],
- "tokens_keepa": 1014
+ "tokens_keepa": 1190
 }
