@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B0CHMPNCM4",
+   "titulo": "Philips Serie 3000 Afeitadora Eléctrica Hombre, Máquina de Afeitar Barba con Cortapatillas, 27 cuchillas, Cuida la piel, 60min de uso, En Seco y Húmedo, Recargable, Funda, S3241/12, Gris",
+   "imagen": "",
+   "marca": "PHILIPS",
+   "descuento": 27,
+   "rating": 4.5,
+   "resenas": 4447,
+   "ventas": 500,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 69.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Belleza",
+   "confianza": 3,
+   "rango": 187,
+   "precio": 49.99,
+   "precio_antes": 68.77,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
+  },
+  {
    "asin": "B0BWNV5VT2",
    "titulo": "Oral-B Sensitive Clean Cabezales de Recambio Originales, Blanco, Pack de 12",
    "imagen": "",
@@ -113,6 +141,62 @@
    "añadido": "2026-12-31T09:36:56.190742+00:00"
   },
   {
+   "asin": "B0DCKBD9QW",
+   "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 28-29",
+   "imagen": "",
+   "marca": "Crocs",
+   "descuento": 28,
+   "rating": 4.8,
+   "resenas": 54539,
+   "ventas": null,
+   "tendencia": 1.11,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 71.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 17,
+    "valoracion": 10
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 36,
+   "precio": 28.53,
+   "precio_antes": 39.69,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
+  },
+  {
+   "asin": "B0DJMD7Z89",
+   "titulo": "adidas Unisex niños Runfalcon 5 Junior Shoes, Grey Six/Crystal White/Bliss Pink, 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 32,
+   "rating": 4.5,
+   "resenas": 3495,
+   "ventas": null,
+   "tendencia": 1.26,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 70.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 177,
+   "precio": 27.99,
+   "precio_antes": 41.46,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
+  },
+  {
    "asin": "B0DCK5THZL",
    "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 33-34",
    "imagen": "",
@@ -139,6 +223,34 @@
    "precio": 31.36,
    "precio_antes": 40.28,
    "añadido": "2026-12-31T13:07:24.815146+00:00"
+  },
+  {
+   "asin": "B0CYQ7P2X4",
+   "titulo": "adidas Mujer VL Court 3.0 Shoes, Preloved Scarlet/Core White/Bright Red, 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.4,
+   "resenas": 10053,
+   "ventas": null,
+   "tendencia": 1.5,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 69.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 24,
+   "precio": 34.93,
+   "precio_antes": 43.98,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
   },
   {
    "asin": "B0DNNW11WZ",
@@ -307,6 +419,90 @@
    "precio": 53.0,
    "precio_antes": 69.49,
    "añadido": "2026-12-31T11:28:36.390889+00:00"
+  },
+  {
+   "asin": "B0FSSRRJTZ",
+   "titulo": "adidas Unisex niños Runfalcon 6 Children Shoes, Night Indigo/Pure Turbo/Legend Ink, 31 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 22,
+   "rating": 4.8,
+   "resenas": 455,
+   "ventas": null,
+   "tendencia": 1.89,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 10
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 151,
+   "precio": 26.0,
+   "precio_antes": 33.31,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
+  },
+  {
+   "asin": "B0FWT5MT4D",
+   "titulo": "adidas Men's Dayready Grey Five/Black S S",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 22,
+   "rating": 4.0,
+   "resenas": 123,
+   "ventas": null,
+   "tendencia": 2.49,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 5
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 162,
+   "precio": 59.99,
+   "precio_antes": 76.87,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
+  },
+  {
+   "asin": "B08S3PK5QR",
+   "titulo": "SAGUARO Hombre Mujer Minimalistas Zapatillas de Trail Running Ligeras y Respirable Zapatos Descalzos Gym Playa Calzado de Deportes Acuaticos para Correr Senderismo, Rubi Rojo 37 EU",
+   "imagen": "",
+   "marca": "SAGUARO",
+   "descuento": 21,
+   "rating": 4.5,
+   "resenas": 9836,
+   "ventas": null,
+   "tendencia": 1.87,
+   "top": false,
+   "vendedor": "Xubrave",
+   "minimo90": true,
+   "score": 52.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 8,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 1,
+   "rango": 161,
+   "precio": 30.86,
+   "precio_antes": 38.87,
+   "añadido": "2026-12-31T14:06:29.953684+00:00"
   }
  ],
  "publicados": {
@@ -352,23 +548,25 @@
   "B0BWNRTRMQ": "2026-12-31T10:31:47.263608+00:00",
   "B07MC3LJ93": "2026-12-31T11:28:36.390889+00:00",
   "B07S9WFQL1": "2026-12-31T12:11:36.950162+00:00",
-  "B081BJ4XRX": "2026-12-31T13:07:24.815146+00:00"
+  "B081BJ4XRX": "2026-12-31T13:07:24.815146+00:00",
+  "B0HCVM44VS": "2026-12-31T14:06:29.953684+00:00"
  },
- "ultimo_scan": "2026-12-31T13:07:24.815146+00:00",
- "ultimo_post": "2026-12-31T13:07:24.815146+00:00",
+ "ultimo_scan": "2026-12-31T14:06:29.953684+00:00",
+ "ultimo_post": "2026-12-31T14:06:29.953684+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2026-12-31",
-  "n": 5,
+  "n": 6,
   "marcas": [
    "PUMA",
    "Oral-B",
    "Skechers",
    "adidas",
-   "Columbia"
+   "Columbia",
+   "Cecotec"
   ],
   "buffer": {
-   "x": 5
+   "x": 6
   }
  },
  "categorias": {
@@ -2784,7 +2982,39 @@
   "B0FNHKHTWK": "2026-12-31T13:07:24.815146+00:00",
   "B0HN6SYT76": "2026-12-31T13:07:24.815146+00:00",
   "B0HJGN7PTN": "2026-12-31T13:07:24.815146+00:00",
-  "B0HNMHQV8P": "2026-12-31T13:07:24.815146+00:00"
+  "B0HNMHQV8P": "2026-12-31T13:07:24.815146+00:00",
+  "B07WJJ9G5H": "2026-12-31T14:06:29.953684+00:00",
+  "B0CKJS1HSF": "2026-12-31T14:06:29.953684+00:00",
+  "B0HN22VM7C": "2026-12-31T14:06:29.953684+00:00",
+  "B09LMDNTQ4": "2026-12-31T14:06:29.953684+00:00",
+  "B0BY1WY6R1": "2026-12-31T14:06:29.953684+00:00",
+  "B0GVG6DBSL": "2026-12-31T14:06:29.953684+00:00",
+  "B0FGN91MKT": "2026-12-31T14:06:29.953684+00:00",
+  "B0BS1M1Y8F": "2026-12-31T14:06:29.953684+00:00",
+  "B0FXGHS3WY": "2026-12-31T14:06:29.953684+00:00",
+  "B0D23825NS": "2026-12-31T14:06:29.953684+00:00",
+  "B077MLKR62": "2026-12-31T14:06:29.953684+00:00",
+  "B0HC9XQ3R7": "2026-12-31T14:06:29.953684+00:00",
+  "B0H81VB3BM": "2026-12-31T14:06:29.953684+00:00",
+  "B0GSJTMDL3": "2026-12-31T14:06:29.953684+00:00",
+  "B0F2G65277": "2026-12-31T14:06:29.953684+00:00",
+  "B0GZZM4CXF": "2026-12-31T14:06:29.953684+00:00",
+  "B0B8N5WNHC": "2026-12-31T14:06:29.953684+00:00",
+  "B0GRK1N94H": "2026-12-31T14:06:29.953684+00:00",
+  "B0HTQ1TQYW": "2026-12-31T14:06:29.953684+00:00",
+  "B0HD7774PW": "2026-12-31T14:06:29.953684+00:00",
+  "B0HCVSRP6W": "2026-12-31T14:06:29.953684+00:00",
+  "B07D7X793D": "2026-12-31T14:06:29.953684+00:00",
+  "B089Y3SS7J": "2026-12-31T14:06:29.953684+00:00",
+  "B0FC7LHS9T": "2026-12-31T14:06:29.953684+00:00",
+  "B07ZP7V4XF": "2026-12-31T14:06:29.953684+00:00",
+  "B07N13CT8B": "2026-12-31T14:06:29.953684+00:00",
+  "B0B59Z1X62": "2026-12-31T14:06:29.953684+00:00",
+  "B0CGZTZWBT": "2026-12-31T14:06:29.953684+00:00",
+  "B0F1XN9LGC": "2026-12-31T14:06:29.953684+00:00",
+  "B0C33R51Z5": "2026-12-31T14:06:29.953684+00:00",
+  "B09V84CJRH": "2026-12-31T14:06:29.953684+00:00",
+  "B0HFWD872W": "2026-12-31T14:06:29.953684+00:00"
  },
  "buffer": {
   "canales": {
@@ -2797,7 +3027,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2026-12-31T13:07:24.815146+00:00",
+ "flash_ultimo_scan": "2026-12-31T14:06:29.953684+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2806,11 +3036,11 @@
   "Moda",
   "Moda",
   "Moda",
-  "Moda",
   "Salud y cuidado personal",
   "Moda",
   "Moda",
-  "Moda"
+  "Moda",
+  "Belleza"
  ],
- "tokens_keepa": 1019
+ "tokens_keepa": 1008
 }
