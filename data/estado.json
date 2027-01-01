@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0DNNZKFDW",
-   "titulo": "Levi's 511 Slim v5, Jeans Hombre, Take It from The Top, 29W / 30L",
-   "imagen": "",
-   "marca": "Levi's",
-   "descuento": 25,
-   "rating": 4.3,
-   "resenas": 18473,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 74.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 7,
-    "ranking": 21,
-    "marca": 20,
-    "valoracion": 7
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 31,
-   "precio": 48.53,
-   "precio_antes": 64.98,
-   "añadido": "2027-01-01T09:37:00.002244+00:00"
-  },
-  {
    "asin": "B0FTP16ZM7",
    "titulo": "Puma Tenis Unisex ST Runner V4 L, Color Blanco-Azul Marino Nuevo, Talla 5.5 de Reino Unido",
    "imagen": "",
@@ -334,21 +306,23 @@
   "B001OC6D3Q": "2026-12-31T20:20:09.639492+00:00",
   "B07TNQXQ6N": "2027-01-01T09:37:00.002244+00:00",
   "B07S8S69ML": "2027-01-01T10:31:39.925661+00:00",
-  "B0GRKBVZNQ": "2027-01-01T11:26:48.035486+00:00"
+  "B0GRKBVZNQ": "2027-01-01T11:26:48.035486+00:00",
+  "B0DNNZKFDW": "2027-01-01T12:07:09.797340+00:00"
  },
  "ultimo_scan": "2027-01-01T11:26:48.035486+00:00",
- "ultimo_post": "2027-01-01T11:26:48.035486+00:00",
+ "ultimo_post": "2027-01-01T12:07:09.797340+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 3,
+  "n": 4,
   "marcas": [
    "Lexar",
    "adidas",
-   "OURA"
+   "OURA",
+   "Levi's"
   ],
   "buffer": {
-   "x": 1
+   "x": 2
   }
  },
  "categorias": {
@@ -2739,11 +2713,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T11:26:48.035486+00:00",
+ "flash_ultimo_scan": "2027-01-01T12:07:09.797340+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Belleza",
   "Belleza",
   "Moda",
   "Moda",
@@ -2752,7 +2725,8 @@
   "Deportes y aire libre",
   "Informática",
   "Moda",
-  "Deportes y aire libre"
+  "Deportes y aire libre",
+  "Moda"
  ],
- "tokens_keepa": 1004
+ "tokens_keepa": 1190
 }
