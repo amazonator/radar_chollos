@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B07S9W9LPP",
+   "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 42 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 30,
+   "rating": 4.4,
+   "resenas": 17590,
+   "ventas": 300,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 77.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 4,
+    "ranking": 23,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 5,
+   "precio": 29.94,
+   "precio_antes": 42.68,
+   "añadido": "2027-01-01T13:01:54.874619+00:00"
+  },
+  {
    "asin": "B0FTP16ZM7",
    "titulo": "Puma Tenis Unisex ST Runner V4 L, Color Blanco-Azul Marino Nuevo, Talla 5.5 de Reino Unido",
    "imagen": "",
@@ -55,6 +83,34 @@
    "precio": 29.94,
    "precio_antes": 39.82,
    "añadido": "2027-01-01T11:26:48.035486+00:00"
+  },
+  {
+   "asin": "B0FTP2BCY8",
+   "titulo": "PUMA Zapatillas Club II Era Unisex, White-Mauve Mist, 48 EU",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 30,
+   "rating": 4.5,
+   "resenas": 4324,
+   "ventas": null,
+   "tendencia": 2.77,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 71.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 4,
+    "ranking": 18,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 53,
+   "precio": 25.5,
+   "precio_antes": 36.6,
+   "añadido": "2027-01-01T13:01:54.874619+00:00"
   },
   {
    "asin": "B0DCKB7HW8",
@@ -167,6 +223,34 @@
    "precio": 53.0,
    "precio_antes": 69.56,
    "añadido": "2027-01-01T10:31:39.925661+00:00"
+  },
+  {
+   "asin": "B0F33J2WXF",
+   "titulo": "adidas Unisex niños VL Court 3.0 Kids Shoes, FTWR White/Team Royal Blue/Clear Pink, 29 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 23,
+   "rating": 4.7,
+   "resenas": 1072,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 10
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 154,
+   "precio": 26.94,
+   "precio_antes": 34.83,
+   "añadido": "2027-01-01T13:01:54.874619+00:00"
   },
   {
    "asin": "B0FSSRRJTZ",
@@ -307,19 +391,21 @@
   "B07TNQXQ6N": "2027-01-01T09:37:00.002244+00:00",
   "B07S8S69ML": "2027-01-01T10:31:39.925661+00:00",
   "B0GRKBVZNQ": "2027-01-01T11:26:48.035486+00:00",
-  "B0DNNZKFDW": "2027-01-01T12:07:09.797340+00:00"
+  "B0DNNZKFDW": "2027-01-01T12:07:09.797340+00:00",
+  "B0BWNV5VT2": "2027-01-01T13:01:54.874619+00:00"
  },
- "ultimo_scan": "2027-01-01T11:26:48.035486+00:00",
- "ultimo_post": "2027-01-01T12:07:09.797340+00:00",
+ "ultimo_scan": "2027-01-01T13:01:54.874619+00:00",
+ "ultimo_post": "2027-01-01T13:01:54.874619+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 4,
+  "n": 5,
   "marcas": [
    "Lexar",
    "adidas",
    "OURA",
-   "Levi's"
+   "Levi's",
+   "Oral-B"
   ],
   "buffer": {
    "x": 2
@@ -2700,7 +2786,43 @@
   "B09KXB8WV9": "2027-01-01T11:26:48.035486+00:00",
   "B0HP5BRDFM": "2027-01-01T11:26:48.035486+00:00",
   "B0HJZDWRKV": "2027-01-01T11:26:48.035486+00:00",
-  "B09B33GMS4": "2027-01-01T11:26:48.035486+00:00"
+  "B09B33GMS4": "2027-01-01T11:26:48.035486+00:00",
+  "B0CLZ3KL9V": "2027-01-01T13:01:54.874619+00:00",
+  "B0CNHW7K77": "2027-01-01T13:01:54.874619+00:00",
+  "B0HRDCSKJG": "2027-01-01T13:01:54.874619+00:00",
+  "B0BK99HCLB": "2027-01-01T13:01:54.874619+00:00",
+  "B0FPQT8G4G": "2027-01-01T13:01:54.874619+00:00",
+  "B0CB1SPMY9": "2027-01-01T13:01:54.874619+00:00",
+  "B0FW4N4GMG": "2027-01-01T13:01:54.874619+00:00",
+  "B0DR6VXJG4": "2027-01-01T13:01:54.874619+00:00",
+  "B0GV549MD5": "2027-01-01T13:01:54.874619+00:00",
+  "B0FW31CHQG": "2027-01-01T13:01:54.874619+00:00",
+  "B0GFCH77LS": "2027-01-01T13:01:54.874619+00:00",
+  "B0HMHCH5J9": "2027-01-01T13:01:54.874619+00:00",
+  "B0GRK1N94H": "2027-01-01T13:01:54.874619+00:00",
+  "B09NQ2WYFZ": "2027-01-01T13:01:54.874619+00:00",
+  "B07JRC97JJ": "2027-01-01T13:01:54.874619+00:00",
+  "B0GZZM4CXF": "2027-01-01T13:01:54.874619+00:00",
+  "B09FL24X75": "2027-01-01T13:01:54.874619+00:00",
+  "B0HPJX8C3Z": "2027-01-01T13:01:54.874619+00:00",
+  "B0FCFYBDWW": "2027-01-01T13:01:54.874619+00:00",
+  "B077MG6DHH": "2027-01-01T13:01:54.874619+00:00",
+  "B0BS1M1Y8F": "2027-01-01T13:01:54.874619+00:00",
+  "B0DTV4GJXT": "2027-01-01T13:01:54.874619+00:00",
+  "B0FWTFKFXD": "2027-01-01T13:01:54.874619+00:00",
+  "B0894RR84C": "2027-01-01T13:01:54.874619+00:00",
+  "B0H81VB3BM": "2027-01-01T13:01:54.874619+00:00",
+  "B08S3QGFFF": "2027-01-01T13:01:54.874619+00:00",
+  "B0FMPVGHRD": "2027-01-01T13:01:54.874619+00:00",
+  "B0GSJTMDL3": "2027-01-01T13:01:54.874619+00:00",
+  "B0FXXF39Z7": "2027-01-01T13:01:54.874619+00:00",
+  "B0HJR6YBQZ": "2027-01-01T13:01:54.874619+00:00",
+  "B0DBDMPJFB": "2027-01-01T13:01:54.874619+00:00",
+  "B0CGZTZWBT": "2027-01-01T13:01:54.874619+00:00",
+  "B0HTDXNXSF": "2027-01-01T13:01:54.874619+00:00",
+  "B089Y8BK3W": "2027-01-01T13:01:54.874619+00:00",
+  "B0C33R51Z5": "2027-01-01T13:01:54.874619+00:00",
+  "B0GVYGJ7JL": "2027-01-01T13:01:54.874619+00:00"
  },
  "buffer": {
   "canales": {
@@ -2713,11 +2835,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T12:07:09.797340+00:00",
+ "flash_ultimo_scan": "2027-01-01T13:01:54.874619+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Belleza",
   "Moda",
   "Moda",
   "Moda",
@@ -2726,7 +2847,8 @@
   "Informática",
   "Moda",
   "Deportes y aire libre",
-  "Moda"
+  "Moda",
+  "Salud y cuidado personal"
  ],
- "tokens_keepa": 1190
+ "tokens_keepa": 1006
 }
