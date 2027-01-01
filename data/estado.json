@@ -29,34 +29,6 @@
    "añadido": "2027-01-01T13:01:54.874619+00:00"
   },
   {
-   "asin": "B0FTP16ZM7",
-   "titulo": "Puma Tenis Unisex ST Runner V4 L, Color Blanco-Azul Marino Nuevo, Talla 5.5 de Reino Unido",
-   "imagen": "",
-   "marca": "PUMA",
-   "descuento": 27,
-   "rating": 4.5,
-   "resenas": 22483,
-   "ventas": null,
-   "tendencia": 2.57,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 73.0,
-   "puntos": {
-    "descuento": 19,
-    "precio": 7,
-    "ranking": 21,
-    "marca": 17,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 35,
-   "precio": 34.0,
-   "precio_antes": 46.32,
-   "añadido": "2027-01-01T10:31:39.925661+00:00"
-  },
-  {
    "asin": "B0CB1V8KC5",
    "titulo": "adidas Hombre Strutter Shoes, FTWR White/Dark Blue/Matte Silver, 37 1/3 EU",
    "imagen": "",
@@ -365,34 +337,6 @@
    "añadido": "2027-01-01T11:26:48.035486+00:00"
   },
   {
-   "asin": "B01NAB8IMD",
-   "titulo": "Hudora 76913, Pro Tect, Portería de Fútbol, Unisex adulto, Multicolor, 180x120 cm",
-   "imagen": "",
-   "marca": "Hudora",
-   "descuento": 21,
-   "rating": 4.1,
-   "resenas": 2342,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 50.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 9,
-    "ranking": 14,
-    "marca": 8,
-    "valoracion": 5
-   },
-   "categoria": "Deportes y aire libre",
-   "confianza": 3,
-   "rango": 223,
-   "precio": 77.63,
-   "precio_antes": 97.91,
-   "añadido": "2027-01-01T14:02:11.565309+00:00"
-  },
-  {
    "asin": "B0FW563HT5",
    "titulo": "adidas Unisex niños Runfalcon 6 Junior Shoes, Night Indigo/Pure Turbo/Silver Met., 40 EU",
    "imagen": "",
@@ -447,6 +391,34 @@
    "precio": 41.44,
    "precio_antes": 52.93,
    "añadido": "2027-01-01T11:26:48.035486+00:00"
+  },
+  {
+   "asin": "B01NAB8IMD",
+   "titulo": "Hudora 76913, Pro Tect, Portería de Fútbol, Unisex adulto, Multicolor, 180x120 cm",
+   "imagen": "",
+   "marca": "Hudora",
+   "descuento": 21,
+   "rating": 4.1,
+   "resenas": 2342,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 50.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 8,
+    "valoracion": 5
+   },
+   "categoria": "Deportes y aire libre",
+   "confianza": 3,
+   "rango": 223,
+   "precio": 77.63,
+   "precio_antes": 97.91,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
   },
   {
    "asin": "B01EOX0B3E",
@@ -534,14 +506,15 @@
   "B0DNNZKFDW": "2027-01-01T12:07:09.797340+00:00",
   "B0BWNV5VT2": "2027-01-01T13:01:54.874619+00:00",
   "B0D9PQD5V4": "2027-01-01T14:02:11.565309+00:00",
-  "B07SL6VFS3": "2027-01-01T14:56:41.167831+00:00"
+  "B07SL6VFS3": "2027-01-01T14:56:41.167831+00:00",
+  "B0FTP16ZM7": "2027-01-01T15:42:36.334238+00:00"
  },
  "ultimo_scan": "2027-01-01T14:56:41.167831+00:00",
- "ultimo_post": "2027-01-01T14:56:41.167831+00:00",
+ "ultimo_post": "2027-01-01T15:42:36.334238+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 7,
+  "n": 8,
   "marcas": [
    "Lexar",
    "adidas",
@@ -549,10 +522,11 @@
    "Levi's",
    "Oral-B",
    "Rowenta",
-   "PHILIPS"
+   "PHILIPS",
+   "PUMA"
   ],
   "buffer": {
-   "x": 2
+   "x": 3
   }
  },
  "categorias": {
@@ -3013,11 +2987,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T14:56:41.167831+00:00",
+ "flash_ultimo_scan": "2027-01-01T15:42:36.334238+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Informática",
   "Deportes y aire libre",
   "Informática",
@@ -3026,7 +2999,8 @@
   "Moda",
   "Salud y cuidado personal",
   "Hogar y cocina",
-  "Informática"
+  "Informática",
+  "Moda"
  ],
- "tokens_keepa": 1028
+ "tokens_keepa": 1190
 }
