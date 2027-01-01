@@ -393,34 +393,6 @@
    "añadido": "2027-01-01T11:26:48.035486+00:00"
   },
   {
-   "asin": "B01NAB8IMD",
-   "titulo": "Hudora 76913, Pro Tect, Portería de Fútbol, Unisex adulto, Multicolor, 180x120 cm",
-   "imagen": "",
-   "marca": "Hudora",
-   "descuento": 21,
-   "rating": 4.1,
-   "resenas": 2342,
-   "ventas": null,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": false,
-   "score": 50.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 9,
-    "ranking": 14,
-    "marca": 8,
-    "valoracion": 5
-   },
-   "categoria": "Deportes y aire libre",
-   "confianza": 3,
-   "rango": 223,
-   "precio": 77.63,
-   "precio_antes": 97.91,
-   "añadido": "2027-01-01T14:02:11.565309+00:00"
-  },
-  {
    "asin": "B01EOX0B3E",
    "titulo": "Helly Hansen Hombres Chaqueta Dubliner, Azul Marino, XL",
    "imagen": "",
@@ -508,14 +480,15 @@
   "B0D9PQD5V4": "2027-01-01T14:02:11.565309+00:00",
   "B07SL6VFS3": "2027-01-01T14:56:41.167831+00:00",
   "B0FTP16ZM7": "2027-01-01T15:42:36.334238+00:00",
-  "B01MUA6K7Y": "2027-01-01T16:29:25.696664+00:00"
+  "B01MUA6K7Y": "2027-01-01T16:29:25.696664+00:00",
+  "B01NAB8IMD": "2027-01-01T17:14:44.470224+00:00"
  },
  "ultimo_scan": "2027-01-01T16:29:25.696664+00:00",
- "ultimo_post": "2027-01-01T16:29:25.696664+00:00",
+ "ultimo_post": "2027-01-01T17:14:44.470224+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 9,
+  "n": 10,
   "marcas": [
    "Lexar",
    "adidas",
@@ -525,7 +498,8 @@
    "Rowenta",
    "PHILIPS",
    "PUMA",
-   "Columbia"
+   "Columbia",
+   "Hudora"
   ],
   "buffer": {
    "x": 4
@@ -2992,11 +2966,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T16:29:25.696664+00:00",
+ "flash_ultimo_scan": "2027-01-01T17:14:44.470224+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Deportes y aire libre",
   "Informática",
   "Moda",
   "Deportes y aire libre",
@@ -3005,7 +2978,8 @@
   "Hogar y cocina",
   "Informática",
   "Moda",
-  "Moda"
+  "Moda",
+  "Deportes y aire libre"
  ],
- "tokens_keepa": 1008
+ "tokens_keepa": 1190
 }
