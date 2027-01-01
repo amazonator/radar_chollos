@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B07SL6VFS3",
+   "titulo": "PHILIPS 325E1C Monitor 32 Pulgadas 75Hz Panel VA, 4ms GtG, (2560x1440 HDMI 1x 1.4 DP 1x 1.2) Negro",
+   "imagen": "",
+   "marca": "PHILIPS",
+   "descuento": 22,
+   "rating": 4.4,
+   "resenas": 1718,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 65.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 10,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Informática",
+   "confianza": 3,
+   "rango": 208,
+   "precio": 160.3,
+   "precio_antes": 205.71,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
+  },
+  {
    "asin": "B07S9W9LPP",
    "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 42 2/3 EU",
    "imagen": "",
@@ -113,6 +141,62 @@
    "añadido": "2027-01-01T13:01:54.874619+00:00"
   },
   {
+   "asin": "B0CKY274TP",
+   "titulo": "adidas Hombre Ownthegame 3.0 Shoes, FTWR White/Core Black/Core Black, 50 2/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 25,
+   "rating": 4.6,
+   "resenas": 2899,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 71.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 191,
+   "precio": 50.99,
+   "precio_antes": 68.32,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
+  },
+  {
+   "asin": "B01MUA6K7Y",
+   "titulo": "Columbia Crestwood, Zapatillas De Senderismo Y Trekking para Hombre, Camo Brown/Heatwave, talla 44.5 EU",
+   "imagen": "",
+   "marca": "Columbia",
+   "descuento": 31,
+   "rating": 4.6,
+   "resenas": 9353,
+   "ventas": null,
+   "tendencia": 1.34,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 70.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 216,
+   "precio": 48.23,
+   "precio_antes": 69.91,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
+  },
+  {
    "asin": "B0DCKB7HW8",
    "titulo": "Crocs Classic Zueco, Azul Estanque, Niños, EU 30-31",
    "imagen": "",
@@ -197,6 +281,34 @@
    "añadido": "2027-01-01T10:31:39.925661+00:00"
   },
   {
+   "asin": "B01NAB8IMD",
+   "titulo": "Hudora 76913, Pro Tect, Portería de Fútbol, Unisex adulto, Multicolor, 180x120 cm",
+   "imagen": "",
+   "marca": "Hudora",
+   "descuento": 21,
+   "rating": 4.1,
+   "resenas": 2342,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 50.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 8,
+    "valoracion": 5
+   },
+   "categoria": "Deportes y aire libre",
+   "confianza": 3,
+   "rango": 223,
+   "precio": 77.63,
+   "precio_antes": 97.91,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
+  },
+  {
    "asin": "B07BQXDZMV",
    "titulo": "Skechers - 52631-GYNV_48,5, zapatos para correr , GREY,",
    "imagen": "",
@@ -223,6 +335,34 @@
    "precio": 53.0,
    "precio_antes": 69.56,
    "añadido": "2027-01-01T10:31:39.925661+00:00"
+  },
+  {
+   "asin": "B0FW4ZHMYC",
+   "titulo": "adidas Unisex niños Runfalcon 6 Junior Shoes, Dark Blue/Bright Royal/Lucid Lemon, 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 23,
+   "rating": 4.5,
+   "resenas": 424,
+   "ventas": null,
+   "tendencia": 0.77,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 64.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 165,
+   "precio": 31.92,
+   "precio_antes": 41.23,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
   },
   {
    "asin": "B0F33J2WXF",
@@ -335,6 +475,34 @@
    "precio": 41.44,
    "precio_antes": 52.93,
    "añadido": "2027-01-01T11:26:48.035486+00:00"
+  },
+  {
+   "asin": "B01EOX0B3E",
+   "titulo": "Helly Hansen Hombres Chaqueta Dubliner, Azul Marino, XL",
+   "imagen": "",
+   "marca": "Helly Hansen",
+   "descuento": 23,
+   "rating": 4.6,
+   "resenas": 4983,
+   "ventas": 100,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 54.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 14,
+    "marca": 8,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 218,
+   "precio": 57.7,
+   "precio_antes": 75.33,
+   "añadido": "2027-01-01T14:02:11.565309+00:00"
   }
  ],
  "publicados": {
@@ -392,20 +560,22 @@
   "B07S8S69ML": "2027-01-01T10:31:39.925661+00:00",
   "B0GRKBVZNQ": "2027-01-01T11:26:48.035486+00:00",
   "B0DNNZKFDW": "2027-01-01T12:07:09.797340+00:00",
-  "B0BWNV5VT2": "2027-01-01T13:01:54.874619+00:00"
+  "B0BWNV5VT2": "2027-01-01T13:01:54.874619+00:00",
+  "B0D9PQD5V4": "2027-01-01T14:02:11.565309+00:00"
  },
- "ultimo_scan": "2027-01-01T13:01:54.874619+00:00",
- "ultimo_post": "2027-01-01T13:01:54.874619+00:00",
+ "ultimo_scan": "2027-01-01T14:02:11.565309+00:00",
+ "ultimo_post": "2027-01-01T14:02:11.565309+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 5,
+  "n": 6,
   "marcas": [
    "Lexar",
    "adidas",
    "OURA",
    "Levi's",
-   "Oral-B"
+   "Oral-B",
+   "Rowenta"
   ],
   "buffer": {
    "x": 2
@@ -2822,7 +2992,40 @@
   "B0HTDXNXSF": "2027-01-01T13:01:54.874619+00:00",
   "B089Y8BK3W": "2027-01-01T13:01:54.874619+00:00",
   "B0C33R51Z5": "2027-01-01T13:01:54.874619+00:00",
-  "B0GVYGJ7JL": "2027-01-01T13:01:54.874619+00:00"
+  "B0GVYGJ7JL": "2027-01-01T13:01:54.874619+00:00",
+  "B0DTQWYZFF": "2027-01-01T14:02:11.565309+00:00",
+  "B0HJR8HC2F": "2027-01-01T14:02:11.565309+00:00",
+  "B0D2JD7MY5": "2027-01-01T14:02:11.565309+00:00",
+  "B0HJZ44CMC": "2027-01-01T14:02:11.565309+00:00",
+  "B0FW2J9XKF": "2027-01-01T14:02:11.565309+00:00",
+  "B0HD76SWJV": "2027-01-01T14:02:11.565309+00:00",
+  "B0GJDDY8FD": "2027-01-01T14:02:11.565309+00:00",
+  "B01N74WUCD": "2027-01-01T14:02:11.565309+00:00",
+  "B0FWT1H4NZ": "2027-01-01T14:02:11.565309+00:00",
+  "B07ZP7V4XF": "2027-01-01T14:02:11.565309+00:00",
+  "B08S3QNCM2": "2027-01-01T14:02:11.565309+00:00",
+  "B0FP4V7P64": "2027-01-01T14:02:11.565309+00:00",
+  "B0HN6SYT76": "2027-01-01T14:02:11.565309+00:00",
+  "B0CN3X8J1K": "2027-01-01T14:02:11.565309+00:00",
+  "B0FRZQBD79": "2027-01-01T14:02:11.565309+00:00",
+  "B0FNHKHTWK": "2027-01-01T14:02:11.565309+00:00",
+  "B0G3XG568H": "2027-01-01T14:02:11.565309+00:00",
+  "B0H6GVFGY3": "2027-01-01T14:02:11.565309+00:00",
+  "B07NPGXJ7G": "2027-01-01T14:02:11.565309+00:00",
+  "B0HNJVC82S": "2027-01-01T14:02:11.565309+00:00",
+  "B0HBKRFZRP": "2027-01-01T14:02:11.565309+00:00",
+  "B09V84CJRH": "2027-01-01T14:02:11.565309+00:00",
+  "B0HHWG7PXQ": "2027-01-01T14:02:11.565309+00:00",
+  "B0HJGN7PTN": "2027-01-01T14:02:11.565309+00:00",
+  "B09T36MNFZ": "2027-01-01T14:02:11.565309+00:00",
+  "B0HCVSRP6W": "2027-01-01T14:02:11.565309+00:00",
+  "B06Y5XDNXF": "2027-01-01T14:02:11.565309+00:00",
+  "B0CXPSDM99": "2027-01-01T14:02:11.565309+00:00",
+  "B0BC5T919V": "2027-01-01T14:02:11.565309+00:00",
+  "B0HMCP5NKZ": "2027-01-01T14:02:11.565309+00:00",
+  "B0DP7HG14N": "2027-01-01T14:02:11.565309+00:00",
+  "B0F2FWLTR5": "2027-01-01T14:02:11.565309+00:00",
+  "B0CKXRPX67": "2027-01-01T14:02:11.565309+00:00"
  },
  "buffer": {
   "canales": {
@@ -2835,20 +3038,20 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T13:01:54.874619+00:00",
+ "flash_ultimo_scan": "2027-01-01T14:02:11.565309+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
   "Moda",
   "Moda",
-  "Moda",
   "Informática",
   "Deportes y aire libre",
   "Informática",
   "Moda",
   "Deportes y aire libre",
   "Moda",
-  "Salud y cuidado personal"
+  "Salud y cuidado personal",
+  "Hogar y cocina"
  ],
- "tokens_keepa": 1006
+ "tokens_keepa": 1003
 }
