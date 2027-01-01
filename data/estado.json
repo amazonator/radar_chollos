@@ -197,34 +197,6 @@
    "añadido": "2027-01-01T10:31:39.925661+00:00"
   },
   {
-   "asin": "B07BQXDZMV",
-   "titulo": "Skechers - 52631-GYNV_48,5, zapatos para correr , GREY,",
-   "imagen": "",
-   "marca": "Skechers",
-   "descuento": 24,
-   "rating": 4.5,
-   "resenas": 24047,
-   "ventas": null,
-   "tendencia": 2.03,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 67.0,
-   "puntos": {
-    "descuento": 14,
-    "precio": 9,
-    "ranking": 18,
-    "marca": 17,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 100,
-   "precio": 53.0,
-   "precio_antes": 69.56,
-   "añadido": "2027-01-01T10:31:39.925661+00:00"
-  },
-  {
    "asin": "B0FW4ZHMYC",
    "titulo": "adidas Unisex niños Runfalcon 6 Junior Shoes, Dark Blue/Bright Royal/Lucid Lemon, 40 EU",
    "imagen": "",
@@ -454,14 +426,15 @@
   "B0FTP16ZM7": "2027-01-01T15:42:36.334238+00:00",
   "B01MUA6K7Y": "2027-01-01T16:29:25.696664+00:00",
   "B01NAB8IMD": "2027-01-01T17:14:44.470224+00:00",
-  "B0DCKB7HW8": "2027-01-01T17:49:51.083743+00:00"
+  "B0DCKB7HW8": "2027-01-01T17:49:51.083743+00:00",
+  "B07BQXDZMV": "2027-01-01T18:34:09.390096+00:00"
  },
  "ultimo_scan": "2027-01-01T17:49:51.083743+00:00",
- "ultimo_post": "2027-01-01T17:49:51.083743+00:00",
+ "ultimo_post": "2027-01-01T18:34:09.390096+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 11,
+  "n": 12,
   "marcas": [
    "Lexar",
    "adidas",
@@ -473,7 +446,8 @@
    "PUMA",
    "Columbia",
    "Hudora",
-   "Crocs"
+   "Crocs",
+   "Skechers"
   ],
   "buffer": {
    "x": 4
@@ -2908,11 +2882,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T17:49:51.083743+00:00",
+ "flash_ultimo_scan": "2027-01-01T18:34:09.390096+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Deportes y aire libre",
   "Moda",
   "Salud y cuidado personal",
@@ -2921,7 +2894,8 @@
   "Moda",
   "Moda",
   "Deportes y aire libre",
+  "Moda",
   "Moda"
  ],
- "tokens_keepa": 1006
+ "tokens_keepa": 1190
 }
