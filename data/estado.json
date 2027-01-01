@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B07S8S69ML",
-   "titulo": "adidas Hombre Strutter Shoes, Ftwr White/Core Black/Active Red, 41 1/3 EU",
-   "imagen": "",
-   "marca": "adidas",
-   "descuento": 33,
-   "rating": 4.4,
-   "resenas": 17586,
-   "ventas": 300,
-   "tendencia": 3.0,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 77.0,
-   "puntos": {
-    "descuento": 23,
-    "precio": 4,
-    "ranking": 23,
-    "marca": 20,
-    "valoracion": 7
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 5,
-   "precio": 29.94,
-   "precio_antes": 44.95,
-   "añadido": "2027-01-01T09:37:00.002244+00:00"
-  },
-  {
    "asin": "B0DNNZKFDW",
    "titulo": "Levi's 511 Slim v5, Jeans Hombre, Take It from The Top, 29W / 30L",
    "imagen": "",
@@ -55,6 +27,34 @@
    "precio": 48.53,
    "precio_antes": 64.98,
    "añadido": "2027-01-01T09:37:00.002244+00:00"
+  },
+  {
+   "asin": "B0FTP16ZM7",
+   "titulo": "Puma Tenis Unisex ST Runner V4 L, Color Blanco-Azul Marino Nuevo, Talla 5.5 de Reino Unido",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 27,
+   "rating": 4.5,
+   "resenas": 22483,
+   "ventas": null,
+   "tendencia": 2.57,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 73.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 7,
+    "ranking": 21,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 35,
+   "precio": 34.0,
+   "precio_antes": 46.32,
+   "añadido": "2027-01-01T10:31:39.925661+00:00"
   },
   {
    "asin": "B0DCKB7HW8",
@@ -111,6 +111,62 @@
    "precio": 34.0,
    "precio_antes": 44.71,
    "añadido": "2027-01-01T09:37:00.002244+00:00"
+  },
+  {
+   "asin": "B0F1XLMGH3",
+   "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 35.5 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 21,
+   "rating": 4.6,
+   "resenas": 2048,
+   "ventas": null,
+   "tendencia": 1.19,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 21,
+   "precio": 26.6,
+   "precio_antes": 33.59,
+   "añadido": "2027-01-01T10:31:39.925661+00:00"
+  },
+  {
+   "asin": "B07BQXDZMV",
+   "titulo": "Skechers - 52631-GYNV_48,5, zapatos para correr , GREY,",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 24,
+   "rating": 4.5,
+   "resenas": 24047,
+   "ventas": null,
+   "tendencia": 2.03,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 67.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 9,
+    "ranking": 18,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 100,
+   "precio": 53.0,
+   "precio_antes": 69.56,
+   "añadido": "2027-01-01T10:31:39.925661+00:00"
   }
  ],
  "publicados": {
@@ -164,18 +220,22 @@
   "B08S3PK5QR": "2026-12-31T17:27:45.955904+00:00",
   "B07CRG94G3": "2026-12-31T19:37:23.795356+00:00",
   "B001OC6D3Q": "2026-12-31T20:20:09.639492+00:00",
-  "B07TNQXQ6N": "2027-01-01T09:37:00.002244+00:00"
+  "B07TNQXQ6N": "2027-01-01T09:37:00.002244+00:00",
+  "B07S8S69ML": "2027-01-01T10:31:39.925661+00:00"
  },
- "ultimo_scan": "2027-01-01T09:37:00.002244+00:00",
- "ultimo_post": "2027-01-01T09:37:00.002244+00:00",
+ "ultimo_scan": "2027-01-01T10:31:39.925661+00:00",
+ "ultimo_post": "2027-01-01T10:31:39.925661+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-01",
-  "n": 1,
+  "n": 2,
   "marcas": [
-   "Lexar"
+   "Lexar",
+   "adidas"
   ],
-  "buffer": {}
+  "buffer": {
+   "x": 1
+  }
  },
  "categorias": {
   "Hogar y cocina": 599391031,
@@ -2480,7 +2540,44 @@
   "B0GQ7YPC4L": "2027-01-01T09:37:00.002244+00:00",
   "B0C3WM7Z8C": "2027-01-01T09:37:00.002244+00:00",
   "B0FHPYTGQT": "2027-01-01T09:37:00.002244+00:00",
-  "B0CGDRSN48": "2027-01-01T09:37:00.002244+00:00"
+  "B0CGDRSN48": "2027-01-01T09:37:00.002244+00:00",
+  "B0G6DWMVLZ": "2027-01-01T10:31:39.925661+00:00",
+  "B0DHVY8WQ6": "2027-01-01T10:31:39.925661+00:00",
+  "B0G351YP4H": "2027-01-01T10:31:39.925661+00:00",
+  "B0G589TVG8": "2027-01-01T10:31:39.925661+00:00",
+  "B0HKRFV5ZN": "2027-01-01T10:31:39.925661+00:00",
+  "B0HK1FDQKN": "2027-01-01T10:31:39.925661+00:00",
+  "B0HLCP2B8N": "2027-01-01T10:31:39.925661+00:00",
+  "B0HN215WLV": "2027-01-01T10:31:39.925661+00:00",
+  "B0FT38L1VL": "2027-01-01T10:31:39.925661+00:00",
+  "B0D2G5X5T9": "2027-01-01T10:31:39.925661+00:00",
+  "B0HKN11F4D": "2027-01-01T10:31:39.925661+00:00",
+  "B0BKB2KWM9": "2027-01-01T10:31:39.925661+00:00",
+  "B0HFWJVKW1": "2027-01-01T10:31:39.925661+00:00",
+  "B09QXMZHV8": "2027-01-01T10:31:39.925661+00:00",
+  "B0CPJHD39R": "2027-01-01T10:31:39.925661+00:00",
+  "B0FDK394R7": "2027-01-01T10:31:39.925661+00:00",
+  "B0HK7X72MJ": "2027-01-01T10:31:39.925661+00:00",
+  "B0CB1SBVBV": "2027-01-01T10:31:39.925661+00:00",
+  "B0G7KR88LP": "2027-01-01T10:31:39.925661+00:00",
+  "B0HTF8TYFD": "2027-01-01T10:31:39.925661+00:00",
+  "B09LMDGXHD": "2027-01-01T10:31:39.925661+00:00",
+  "B0CYTBGT78": "2027-01-01T10:31:39.925661+00:00",
+  "B0DGL8CVPD": "2027-01-01T10:31:39.925661+00:00",
+  "B0HPJF9NJC": "2027-01-01T10:31:39.925661+00:00",
+  "B0DR6W72NC": "2027-01-01T10:31:39.925661+00:00",
+  "B0FW4N7XF8": "2027-01-01T10:31:39.925661+00:00",
+  "B07CZMXW5H": "2027-01-01T10:31:39.925661+00:00",
+  "B0H5WQ5JH8": "2027-01-01T10:31:39.925661+00:00",
+  "B0HJR787ST": "2027-01-01T10:31:39.925661+00:00",
+  "B0GCMBTP43": "2027-01-01T10:31:39.925661+00:00",
+  "B0FR9B3Q5R": "2027-01-01T10:31:39.925661+00:00",
+  "B0B2K46KBM": "2027-01-01T10:31:39.925661+00:00",
+  "B0HP9MTCNZ": "2027-01-01T10:31:39.925661+00:00",
+  "B0CT91XF28": "2027-01-01T10:31:39.925661+00:00",
+  "B08N64CBKG": "2027-01-01T10:31:39.925661+00:00",
+  "B08SQQM4Q5": "2027-01-01T10:31:39.925661+00:00",
+  "B0HF4JW86X": "2027-01-01T10:31:39.925661+00:00"
  },
  "buffer": {
   "canales": {
@@ -2493,11 +2590,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-01T09:37:00.002244+00:00",
+ "flash_ultimo_scan": "2027-01-01T10:31:39.925661+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Moda",
   "Moda",
   "Belleza",
   "Belleza",
@@ -2506,7 +2602,8 @@
   "Moda",
   "Informática",
   "Deportes y aire libre",
-  "Informática"
+  "Informática",
+  "Moda"
  ],
- "tokens_keepa": 1011
+ "tokens_keepa": 1012
 }
