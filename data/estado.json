@@ -1,34 +1,6 @@
 {
  "cola": [
   {
-   "asin": "B0FNS3G1VZ",
-   "titulo": "Skechers Mujer Bobs Squad Chaos Face Off Zapatillas, Black Engineered Knit/Trim, 42 EU Large",
-   "imagen": "",
-   "marca": "Skechers",
-   "descuento": 40,
-   "rating": 4.6,
-   "resenas": 8923,
-   "ventas": null,
-   "tendencia": 0.93,
-   "top": false,
-   "vendedor": "Amazon",
-   "minimo90": true,
-   "score": 80.0,
-   "puntos": {
-    "descuento": 29,
-    "precio": 7,
-    "ranking": 18,
-    "marca": 17,
-    "valoracion": 9
-   },
-   "categoria": "Moda",
-   "confianza": 3,
-   "rango": 58,
-   "precio": 38.95,
-   "precio_antes": 65.43,
-   "añadido": "2027-01-02T13:04:56.032162+00:00"
-  },
-  {
    "asin": "B0FT36NJZY",
    "titulo": "adidas Mujer VL Court Bold Shoes, Off White/Dual Magenta/Gold Met., 40 EU",
    "imagen": "",
@@ -2874,7 +2846,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-02T13:04:56.032162+00:00",
+ "flash_ultimo_scan": "2027-01-02T13:52:21.538857+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2889,5 +2861,5 @@
   "Moda",
   "Deportes y aire libre"
  ],
- "tokens_keepa": 1006
+ "tokens_keepa": 1190
 }
