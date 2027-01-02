@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B0FT36NJZY",
+   "titulo": "adidas Mujer VL Court Bold Shoes, Off White/Dual Magenta/Gold Met., 40 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 30,
+   "rating": 4.6,
+   "resenas": 9327,
+   "ventas": null,
+   "tendencia": 2.15,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 77.0,
+   "puntos": {
+    "descuento": 23,
+    "precio": 7,
+    "ranking": 18,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 89,
+   "precio": 41.93,
+   "precio_antes": 59.95,
+   "añadido": "2027-01-02T10:59:59.581416+00:00"
+  },
+  {
    "asin": "B0FWD1TDH3",
    "titulo": "adidas Hombre Galaxy 8 Running Shoes, Frozen Lemon/Grey Four/Frozen Lemon, 48 EU",
    "imagen": "",
@@ -27,6 +55,34 @@
    "precio": 35.93,
    "precio_antes": 45.68,
    "añadido": "2027-01-02T08:25:25.413335+00:00"
+  },
+  {
+   "asin": "B0FTP28DYP",
+   "titulo": "Puma Tenis Unisex ST Runner V4 L, Color Blanco-Azul Marino Nuevo, Talla 5",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 23,
+   "rating": 4.5,
+   "resenas": 22358,
+   "ventas": null,
+   "tendencia": 2.39,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 7,
+    "ranking": 21,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 36,
+   "precio": 34.0,
+   "precio_antes": 44.4,
+   "añadido": "2027-01-02T10:59:59.581416+00:00"
   },
   {
    "asin": "B0CB1STJT3",
@@ -83,6 +139,34 @@
    "precio": 26.6,
    "precio_antes": 33.58,
    "añadido": "2027-01-02T08:25:25.413335+00:00"
+  },
+  {
+   "asin": "B0F57T3CC2",
+   "titulo": "adidas Hombre Workout Essentials All-Set 3-Stripes Knit Pants, Black/White, L",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 22,
+   "rating": 4.5,
+   "resenas": 1388,
+   "ventas": 100,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 65.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 18,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 84,
+   "precio": 27.99,
+   "precio_antes": 35.81,
+   "añadido": "2027-01-02T10:59:59.581416+00:00"
   }
  ],
  "publicados": {
@@ -152,7 +236,7 @@
   "B0CB1V8V1J": "2027-01-02T09:10:05.432848+00:00",
   "B0FTNRK8YG": "2027-01-02T09:47:55.240604+00:00"
  },
- "ultimo_scan": "2027-01-02T09:47:55.240604+00:00",
+ "ultimo_scan": "2027-01-02T10:59:59.581416+00:00",
  "ultimo_post": "2027-01-02T09:47:55.240604+00:00",
  "intervalo_scan_min": 60,
  "dia": {
@@ -2469,7 +2553,44 @@
   "B0CNHW7K77": "2027-01-02T09:47:55.240604+00:00",
   "B0FJN3BTPV": "2027-01-02T09:47:55.240604+00:00",
   "B0CGDRSN48": "2027-01-02T09:47:55.240604+00:00",
-  "B0HLCP2B8N": "2027-01-02T09:47:55.240604+00:00"
+  "B0HLCP2B8N": "2027-01-02T09:47:55.240604+00:00",
+  "B0DPRB8VBP": "2027-01-02T10:59:59.581416+00:00",
+  "B0F336FRF9": "2027-01-02T10:59:59.581416+00:00",
+  "B0FHPYSQ8N": "2027-01-02T10:59:59.581416+00:00",
+  "B0F2FFMRGM": "2027-01-02T10:59:59.581416+00:00",
+  "B0GGC56KJN": "2027-01-02T10:59:59.581416+00:00",
+  "B0HDZ42SXN": "2027-01-02T10:59:59.581416+00:00",
+  "B0HRDCSKJG": "2027-01-02T10:59:59.581416+00:00",
+  "B0FGD6J4C5": "2027-01-02T10:59:59.581416+00:00",
+  "B0HKN4Y5DS": "2027-01-02T10:59:59.581416+00:00",
+  "B0HN3TS8Q1": "2027-01-02T10:59:59.581416+00:00",
+  "B0D2G5X5T9": "2027-01-02T10:59:59.581416+00:00",
+  "B0HKRFXSGM": "2027-01-02T10:59:59.581416+00:00",
+  "B0FR9B3Q5R": "2027-01-02T10:59:59.581416+00:00",
+  "B0C3WM7Z8C": "2027-01-02T10:59:59.581416+00:00",
+  "B0BNR3CCYB": "2027-01-02T10:59:59.581416+00:00",
+  "B0HJYSDHHF": "2027-01-02T10:59:59.581416+00:00",
+  "B0DGL8CVPD": "2027-01-02T10:59:59.581416+00:00",
+  "B0HXQ1CL95": "2027-01-02T10:59:59.581416+00:00",
+  "B0BK99HCLB": "2027-01-02T10:59:59.581416+00:00",
+  "B0DMDNLJH9": "2027-01-02T10:59:59.581416+00:00",
+  "B0D6PT19TF": "2027-01-02T10:59:59.581416+00:00",
+  "B0HMHCH5J9": "2027-01-02T10:59:59.581416+00:00",
+  "B08Y38YB2D": "2027-01-02T10:59:59.581416+00:00",
+  "B0HJR787ST": "2027-01-02T10:59:59.581416+00:00",
+  "B0F2GN8QXP": "2027-01-02T10:59:59.581416+00:00",
+  "B09QXMZHV8": "2027-01-02T10:59:59.581416+00:00",
+  "B0GVYMX618": "2027-01-02T10:59:59.581416+00:00",
+  "B0D2JD7MY5": "2027-01-02T10:59:59.581416+00:00",
+  "B0D23825NS": "2027-01-02T10:59:59.581416+00:00",
+  "B0FPQS8J1X": "2027-01-02T10:59:59.581416+00:00",
+  "B0GVZ11N2W": "2027-01-02T10:59:59.581416+00:00",
+  "B09LMDGXHD": "2027-01-02T10:59:59.581416+00:00",
+  "B0HTF8TYFD": "2027-01-02T10:59:59.581416+00:00",
+  "B0CT91XF28": "2027-01-02T10:59:59.581416+00:00",
+  "B0CB1RQVT3": "2027-01-02T10:59:59.581416+00:00",
+  "B0B2K46KBM": "2027-01-02T10:59:59.581416+00:00",
+  "B0C8BF2C67": "2027-01-02T10:59:59.581416+00:00"
  },
  "buffer": {
   "canales": {
@@ -2482,7 +2603,7 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-02T10:26:06.500133+00:00",
+ "flash_ultimo_scan": "2027-01-02T10:59:59.581416+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
@@ -2497,5 +2618,5 @@
   "Moda",
   "Moda"
  ],
- "tokens_keepa": 1190
+ "tokens_keepa": 1005
 }
