@@ -1,6 +1,34 @@
 {
  "cola": [
   {
+   "asin": "B0FNS3G1VZ",
+   "titulo": "Skechers Mujer Bobs Squad Chaos Face Off Zapatillas, Black Engineered Knit/Trim, 42 EU Large",
+   "imagen": "",
+   "marca": "Skechers",
+   "descuento": 40,
+   "rating": 4.6,
+   "resenas": 8923,
+   "ventas": null,
+   "tendencia": 0.93,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 80.0,
+   "puntos": {
+    "descuento": 29,
+    "precio": 7,
+    "ranking": 18,
+    "marca": 17,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 58,
+   "precio": 38.95,
+   "precio_antes": 65.43,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
+  },
+  {
    "asin": "B0FT36NJZY",
    "titulo": "adidas Mujer VL Court Bold Shoes, Off White/Dual Magenta/Gold Met., 40 EU",
    "imagen": "",
@@ -27,6 +55,34 @@
    "precio": 41.93,
    "precio_antes": 59.95,
    "añadido": "2027-01-02T10:59:59.581416+00:00"
+  },
+  {
+   "asin": "B0FVXH9PG4",
+   "titulo": "adidas Mujer Breaknet Sleek Shoes, Collegiate Burgundy/Semi Pink Spark/Off White, 37 1/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 25,
+   "rating": 4.2,
+   "resenas": 5957,
+   "ventas": null,
+   "tendencia": 1.52,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": false,
+   "score": 72.0,
+   "puntos": {
+    "descuento": 19,
+    "precio": 7,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 5
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 21,
+   "precio": 49.5,
+   "precio_antes": 65.7,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
   },
   {
    "asin": "B0FWD1TDH3",
@@ -83,6 +139,62 @@
    "precio": 25.5,
    "precio_antes": 36.46,
    "añadido": "2027-01-02T12:14:12.116492+00:00"
+  },
+  {
+   "asin": "B0F1XB68LS",
+   "titulo": "adidas Unisex niños Tensaur Sport 3.0 Kids Shoes, Team Royal Blue/FTWR White/Gum10, 30.5 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 24,
+   "rating": 4.6,
+   "resenas": 2382,
+   "ventas": null,
+   "tendencia": 1.04,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 21,
+    "marca": 20,
+    "valoracion": 9
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 24,
+   "precio": 26.6,
+   "precio_antes": 34.95,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
+  },
+  {
+   "asin": "B0CB1V8KC5",
+   "titulo": "adidas Hombre Strutter Shoes, FTWR White/Dark Blue/Matte Silver, 37 1/3 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 23,
+   "rating": 4.4,
+   "resenas": 17576,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 68.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 23,
+    "marca": 20,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 6,
+   "precio": 29.94,
+   "precio_antes": 38.96,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
   },
   {
    "asin": "B0FTP28DYP",
@@ -195,6 +307,62 @@
    "precio": 27.99,
    "precio_antes": 35.81,
    "añadido": "2027-01-02T10:59:59.581416+00:00"
+  },
+  {
+   "asin": "B0F33YH8BM",
+   "titulo": "adidas Unisex niños VL Court 3.0 Kids Shoes, FTWR White/Team Royal Blue/Clear Pink, 30 EU",
+   "imagen": "",
+   "marca": "adidas",
+   "descuento": 23,
+   "rating": 4.7,
+   "resenas": 1072,
+   "ventas": null,
+   "tendencia": 3.0,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 62.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 20,
+    "valoracion": 10
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 239,
+   "precio": 26.94,
+   "precio_antes": 34.84,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
+  },
+  {
+   "asin": "B077M8W92L",
+   "titulo": "PUMA Zapatillas Smash v2 L Unisex, Black-White, 38 EU",
+   "imagen": "",
+   "marca": "PUMA",
+   "descuento": 22,
+   "rating": 4.4,
+   "resenas": 100933,
+   "ventas": null,
+   "tendencia": 1.84,
+   "top": false,
+   "vendedor": "Amazon",
+   "minimo90": true,
+   "score": 56.0,
+   "puntos": {
+    "descuento": 14,
+    "precio": 4,
+    "ranking": 14,
+    "marca": 17,
+    "valoracion": 7
+   },
+   "categoria": "Moda",
+   "confianza": 3,
+   "rango": 159,
+   "precio": 27.38,
+   "precio_antes": 34.89,
+   "añadido": "2027-01-02T13:04:56.032162+00:00"
   }
  ],
  "publicados": {
@@ -263,18 +431,20 @@
   "B0DWXVSX62": "2027-01-01T20:48:57.133463+00:00",
   "B0CB1V8V1J": "2027-01-02T09:10:05.432848+00:00",
   "B0FTNRK8YG": "2027-01-02T09:47:55.240604+00:00",
-  "B0BTDHRBV8": "2027-01-02T12:14:12.116492+00:00"
+  "B0BTDHRBV8": "2027-01-02T12:14:12.116492+00:00",
+  "B0GRKBD62G": "2027-01-02T13:04:56.032162+00:00"
  },
- "ultimo_scan": "2027-01-02T12:14:12.116492+00:00",
- "ultimo_post": "2027-01-02T12:14:12.116492+00:00",
+ "ultimo_scan": "2027-01-02T13:04:56.032162+00:00",
+ "ultimo_post": "2027-01-02T13:04:56.032162+00:00",
  "intervalo_scan_min": 60,
  "dia": {
   "fecha": "2027-01-02",
-  "n": 3,
+  "n": 4,
   "marcas": [
    "adidas",
    "PUMA",
-   "Joma"
+   "Joma",
+   "OURA"
   ],
   "buffer": {
    "x": 2
@@ -2658,7 +2828,40 @@
   "B0FS1JFDVG": "2027-01-02T12:14:12.116492+00:00",
   "B0H9R7CZB3": "2027-01-02T12:14:12.116492+00:00",
   "B0HK1FDQKN": "2027-01-02T12:14:12.116492+00:00",
-  "B0HJH125WX": "2027-01-02T12:14:12.116492+00:00"
+  "B0HJH125WX": "2027-01-02T12:14:12.116492+00:00",
+  "B0HN26PLV1": "2027-01-02T13:04:56.032162+00:00",
+  "B0FZVMX4N7": "2027-01-02T13:04:56.032162+00:00",
+  "B0C76K3KBX": "2027-01-02T13:04:56.032162+00:00",
+  "B0DP1P5RZP": "2027-01-02T13:04:56.032162+00:00",
+  "B0FCG1Z18Q": "2027-01-02T13:04:56.032162+00:00",
+  "B0CKJFJDN1": "2027-01-02T13:04:56.032162+00:00",
+  "B0CKLXZGM4": "2027-01-02T13:04:56.032162+00:00",
+  "B07S9S7X2X": "2027-01-02T13:04:56.032162+00:00",
+  "B0F2FY6KYK": "2027-01-02T13:04:56.032162+00:00",
+  "B08SMP4X1B": "2027-01-02T13:04:56.032162+00:00",
+  "B0FWT77G7Y": "2027-01-02T13:04:56.032162+00:00",
+  "B0HJZKGCDJ": "2027-01-02T13:04:56.032162+00:00",
+  "B0HY53X67C": "2027-01-02T13:04:56.032162+00:00",
+  "B0HP9MTCNZ": "2027-01-02T13:04:56.032162+00:00",
+  "B0DVZ9G9GD": "2027-01-02T13:04:56.032162+00:00",
+  "B0GCMBTP43": "2027-01-02T13:04:56.032162+00:00",
+  "B09FL24X75": "2027-01-02T13:04:56.032162+00:00",
+  "B0FRZQBD79": "2027-01-02T13:04:56.032162+00:00",
+  "B0BS1M1Y8F": "2027-01-02T13:04:56.032162+00:00",
+  "B0F1KHQ3S6": "2027-01-02T13:04:56.032162+00:00",
+  "B0GFCX8VSX": "2027-01-02T13:04:56.032162+00:00",
+  "B0GR9QCYJG": "2027-01-02T13:04:56.032162+00:00",
+  "B09T36MNFZ": "2027-01-02T13:04:56.032162+00:00",
+  "B0BKGJ9BC4": "2027-01-02T13:04:56.032162+00:00",
+  "B0DTV4GJXT": "2027-01-02T13:04:56.032162+00:00",
+  "B0FCFYBDWW": "2027-01-02T13:04:56.032162+00:00",
+  "B0FW54NPLM": "2027-01-02T13:04:56.032162+00:00",
+  "B0G3XG568H": "2027-01-02T13:04:56.032162+00:00",
+  "B0FP4V7P64": "2027-01-02T13:04:56.032162+00:00",
+  "B0H8NZY488": "2027-01-02T13:04:56.032162+00:00",
+  "B08N64CBKG": "2027-01-02T13:04:56.032162+00:00",
+  "B09KX74KSJ": "2027-01-02T13:04:56.032162+00:00",
+  "B07JYTYFTD": "2027-01-02T13:04:56.032162+00:00"
  },
  "buffer": {
   "canales": {
@@ -2671,11 +2874,10 @@
   },
   "fecha": "2026-12-29T11:26:07.542464+00:00"
  },
- "flash_ultimo_scan": "2027-01-02T12:14:12.116492+00:00",
+ "flash_ultimo_scan": "2027-01-02T13:04:56.032162+00:00",
  "flash_cola": [],
  "flash_vistos": {},
  "ultimas_cats": [
-  "Informática",
   "Moda",
   "Moda",
   "Deportes y aire libre",
@@ -2684,7 +2886,8 @@
   "Belleza",
   "Moda",
   "Moda",
-  "Moda"
+  "Moda",
+  "Deportes y aire libre"
  ],
- "tokens_keepa": 1007
+ "tokens_keepa": 1006
 }
